@@ -26,6 +26,21 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Global default: all Fortran targets write .mod files here (per-target property
 # Fortran_MODULE_DIRECTORY on kwxFortran also sets this, but setting it globally
 # ensures example executables and any future targets never fall back to src/).
+#
+# Fortran invalidates every object that USEs a module when that module's .mod
+# changes, with no per-symbol granularity, so the .mod layout decides how much a
+# kwxFFI change costs: kwxgen emits the raw interfaces as one module per wx area
+# (kwxffi_core, kwxffi_window, kwxffi_controls, ...) and the handle types as one
+# module per area (kwx_types_core, kwx_types_window, ...), and each generated
+# class module USEs only the areas it calls. The umbrella modules kwxffi and
+# kwx_types (wx/kwxffi_gen.f90, wx/kwx_types.f90) re-export every area and are
+# meant for sample/example code, never for the generated bindings.
+# Fortran_MODULE_DIRECTORY does not support $<CONFIG> (CMake would emit the
+# generator expression literally), so Debug and Release in one multi-config tree
+# would share a single modules/ directory and silently invalidate each other.
+# Therefore each configuration gets its own single-config Ninja tree
+# (build-debug/, build-release/) with its own modules/ directory. See
+# CMakePresets.json.
 set(CMAKE_Fortran_MODULE_DIRECTORY "${CMAKE_BINARY_DIR}/modules")
 
 # Default to Release build if not specified
@@ -59,11 +74,12 @@ if(WIN32)
     if(CMAKE_Fortran_COMPILER_ID STREQUAL "Intel" AND NOT KWXF_MSVC_ABI)
         message(FATAL_ERROR
             "ifx on Windows requires cl.exe or clang-cl as the C++ compiler.\n"
-            "Use the ninja-ifx or ninja-ifx-clangcl preset.")
+            "Use the ninja-ifx-debug / ninja-ifx-release preset, or"
+            "ninja-ifx-clangcl-debug / ninja-ifx-clangcl-release.")
     elseif(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU" AND KWXF_MSVC_ABI)
         message(FATAL_ERROR
             "gfortran on Windows requires g++ or clang++ (GNU mode, not clang-cl).\n"
-            "Use the ninja-gfortran preset.")
+            "Use the ninja-gfortran-debug or ninja-gfortran-release preset.")
     endif()
 endif()
 
@@ -245,7 +261,7 @@ endif()
 
 # Samples live in samples/<name>/<name>.f90. Only names whose entry file exists
 # are built, so a sample that has not been ported yet never breaks configure.
-set(SAMPLE_TARGETS access about animate archive artprov aui calendar caret collpane combo config console dataview debugrpt dialogs display dnd docview dragimag font grid minimal notebook
+set(SAMPLE_TARGETS access about animate archive artprov aui calendar caret collpane combo config console dataview debugrpt dialogs display dnd docview dragimag drawing erase event font grid image internat ipc minimal notebook
     preferences richtext widgets wizard)
 
 # Samples that use the wxAppConsole lifecycle (kwxConsoleInitialize /
@@ -256,9 +272,9 @@ set(SAMPLE_CONSOLE_TARGETS archive console)
 
 # Samples are EXCLUDE_FROM_ALL: a plain build of the default target builds the
 # library and the examples but no sample. Build one sample with
-#     cmake --build build --config Debug --target <name>
+#     cmake --build build-debug --target <name>
 # (only that executable is relinked), or every sample on demand with
-#     cmake --build build --config Debug --target all_samples
+#     cmake --build build-debug --target all_samples
 add_custom_target(all_samples)
 
 foreach(sample ${SAMPLE_TARGETS})

@@ -7,19 +7,17 @@
     },
     "configurePresets": [
         {
-            "name": "ninja-gfortran",
-            "displayName": "Ninja Multi-Config (gfortran + clang)",
-            "description": "Default: gfortran + clang/clang++ (GNU ABI), outputs to build/ and bin/",
-            "generator": "Ninja Multi-Config",
-            "binaryDir": "${sourceDir}/build",
+            "name": "base-gfortran",
+            "hidden": true,
+            "description": "gfortran + clang/clang++ (GNU ABI). Single-config Ninja: the configuration is a property of the binary tree.",
+            "generator": "Ninja",
             "toolchainFile": "${sourceDir}/cmake/gfortran-toolchain.cmake"
         },
         {
-            "name": "ninja-ifx",
-            "displayName": "Ninja Multi-Config (ifx + MSVC)",
-            "description": "ifx + cl.exe (MSVC ABI), outputs to build-ifx/ and bin-ifx/",
-            "generator": "Ninja Multi-Config",
-            "binaryDir": "${sourceDir}/build-ifx",
+            "name": "base-ifx",
+            "hidden": true,
+            "description": "ifx + cl.exe (MSVC ABI). Shares build-ifx-<config> with base-ifx-clangcl; reconfigure with --fresh when switching between them.",
+            "generator": "Ninja",
             "cacheVariables": {
                 "CMAKE_Fortran_COMPILER": "ifx",
                 "CMAKE_C_COMPILER": "cl",
@@ -27,11 +25,10 @@
             }
         },
         {
-            "name": "ninja-ifx-clangcl",
-            "displayName": "Ninja Multi-Config (ifx + clang-cl)",
-            "description": "ifx + clang-cl (MSVC ABI), outputs to build-ifx/ and bin-ifx/",
-            "generator": "Ninja Multi-Config",
-            "binaryDir": "${sourceDir}/build-ifx",
+            "name": "base-ifx-clangcl",
+            "hidden": true,
+            "description": "ifx + clang-cl (MSVC ABI). Shares build-ifx-<config> with base-ifx; reconfigure with --fresh when switching between them.",
+            "generator": "Ninja",
             "cacheVariables": {
                 "CMAKE_Fortran_COMPILER": "ifx",
                 "CMAKE_C_COMPILER": "clang-cl",
@@ -39,11 +36,90 @@
             }
         },
         {
-            "name": "ninja-unix",
-            "displayName": "Ninja Multi-Config (Linux/macOS)",
-            "description": "Default for non-Windows platforms",
-            "generator": "Ninja Multi-Config",
-            "binaryDir": "${sourceDir}/build"
+            "name": "base-unix",
+            "hidden": true,
+            "description": "Native compilers on Linux/macOS. Single-config Ninja: the configuration is a property of the binary tree.",
+            "generator": "Ninja"
+        },
+        {
+            "name": "ninja-gfortran-debug",
+            "displayName": "Debug (gfortran + clang)",
+            "description": "Default debug build: gfortran + clang/clang++, build-debug/ tree, bin/Debug output",
+            "inherits": "base-gfortran",
+            "binaryDir": "${sourceDir}/build-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ninja-gfortran-release",
+            "displayName": "Release (gfortran + clang)",
+            "description": "gfortran + clang/clang++, build-release/ tree, bin/Release output",
+            "inherits": "base-gfortran",
+            "binaryDir": "${sourceDir}/build-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ninja-ifx-debug",
+            "displayName": "Debug (ifx + cl.exe)",
+            "description": "ifx + cl.exe (MSVC ABI), build-ifx-debug/ tree, bin-ifx/Debug output",
+            "inherits": "base-ifx",
+            "binaryDir": "${sourceDir}/build-ifx-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ninja-ifx-release",
+            "displayName": "Release (ifx + cl.exe)",
+            "description": "ifx + cl.exe (MSVC ABI), build-ifx-release/ tree, bin-ifx/Release output",
+            "inherits": "base-ifx",
+            "binaryDir": "${sourceDir}/build-ifx-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ninja-ifx-clangcl-debug",
+            "displayName": "Debug (ifx + clang-cl)",
+            "description": "ifx + clang-cl (MSVC ABI), build-ifx-debug/ tree, bin-ifx/Debug output",
+            "inherits": "base-ifx-clangcl",
+            "binaryDir": "${sourceDir}/build-ifx-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ninja-ifx-clangcl-release",
+            "displayName": "Release (ifx + clang-cl)",
+            "description": "ifx + clang-cl (MSVC ABI), build-ifx-release/ tree, bin-ifx/Release output",
+            "inherits": "base-ifx-clangcl",
+            "binaryDir": "${sourceDir}/build-ifx-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ninja-unix-debug",
+            "displayName": "Debug (Linux/macOS)",
+            "description": "Native compilers, build-debug/ tree",
+            "inherits": "base-unix",
+            "binaryDir": "${sourceDir}/build-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "ninja-unix-release",
+            "displayName": "Release (Linux/macOS)",
+            "description": "Native compilers, build-release/ tree",
+            "inherits": "base-unix",
+            "binaryDir": "${sourceDir}/build-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
         }
     ]
 }

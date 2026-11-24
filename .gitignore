@@ -9,12 +9,16 @@ src/version.h
 src/version.rc
 
 build-ifx/
+build-debug/
+build-release/
+build-ifx-debug/
+build-ifx-release/
 bin/
 bin-ifx/
 lib/
 lib-ifx/
 
-# Fortran compiled module interface files — generated in build/modules/, never in src/
+# Fortran compiled module interface files — generated in <build-tree>/modules/, never in src/
 *.mod
 
 tests/

@@ -14,10 +14,13 @@ Fortran language bindings for [wxWidgets](https://www.wxwidgets.org/) via [kwxFF
 
 kwxFortran provides a two-layer binding architecture:
 
-1. **FFI Layer** (`wx/kwxffi_gen.f90`, module `kwxffi`) — Raw `ISO_C_BINDING` interface
-   declarations mapping directly to the kwxFFI C function exports. All pointers are `c_ptr`.
-   Events, keys, constants, class methods and free functions all live in this one module.
-2. **Wrapper Layer** (`wx/wx_*.f90`) — Idiomatic Fortran wrappers with optional parameters, automatic string conversion, type safety, and sensible defaults.
+1. **FFI Layer** (`wx/kwxffi_<area>.f90`, modules `kwxffi_core`, `kwxffi_window`, `kwxffi_controls`, ...) — Raw
+   `ISO_C_BINDING` interface declarations mapping directly to the kwxFFI C function exports. All pointers are `c_ptr`.
+   The interfaces are split by wxWidgets area, so changing one area only invalidates the modules that import it;
+   `wx/kwxffi_gen.f90` declares the umbrella module `kwxffi`, which re-exports every area for convenience.
+2. **Wrapper Layer** (`wx/wx_*.f90` for the classes, `wx/kwx_types_<area>.f90` for the handle types) — Idiomatic
+   Fortran wrappers with optional parameters, automatic string conversion, type safety, and sensible defaults.
+   `wx/kwx_types.f90` declares the umbrella module `kwx_types`, which re-exports every type area.
 
 Users should work with the wrapper layer. The FFI layer is available for direct access when needed.
 

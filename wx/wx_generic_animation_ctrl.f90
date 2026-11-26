@@ -9,7 +9,8 @@ module wx_generic_animation_ctrl
         wxanimationbundle_t, wxbitmap_from_ptr, wxbitmap_t, wxbitmapbundle_from_ptr,  &
         wxbitmapbundle_t, wxcolour_from_ptr, wxcolour_t, wxdc_from_ptr, wxdc_t
     use kwxffi_controls, only: wxGenericAnimationCtrl_Create,  &
-        wxGenericAnimationCtrl_CreateCompatibleAnimation, wxGenericAnimationCtrl_DrawCurrentFrame,  &
+        wxGenericAnimationCtrl_CreateCompatibleAnimation,  &
+        wxGenericAnimationCtrl_CreateWithAnimation, wxGenericAnimationCtrl_DrawCurrentFrame,  &
         wxGenericAnimationCtrl_GetBackingStore, wxGenericAnimationCtrl_Init,  &
         wxGenericAnimationCtrl_IsPlaying, wxGenericAnimationCtrl_IsUsingWindowBackgroundColour,  &
         wxGenericAnimationCtrl_Load, wxGenericAnimationCtrl_LoadFile,  &
@@ -42,6 +43,7 @@ module wx_generic_animation_ctrl
     public :: wx_generic_animation_ctrl_play2
     public :: wx_generic_animation_ctrl_draw_current_frame
     public :: wx_generic_animation_ctrl_get_backing_store
+    public :: wx_generic_animation_ctrl_create_with_animation
 
 contains
 
@@ -124,7 +126,7 @@ contains
     end function wx_generic_animation_ctrl_set_background_colour
 
     function wx_generic_animation_ctrl_create_compatible_animation() result(result_object)
-        type(wxgenericanimationctrl_t) :: result_object
+        type(wxanimation_t) :: result_object
         result_object%ptr = wxGenericAnimationCtrl_CreateCompatibleAnimation()
         result_object%owned = .true.
     end function wx_generic_animation_ctrl_create_compatible_animation
@@ -177,5 +179,23 @@ contains
         type(wxbitmap_t) :: result_object
         result_object = wxbitmap_from_ptr(wxGenericAnimationCtrl_GetBackingStore(self%ptr), .false.)
     end function wx_generic_animation_ctrl_get_backing_store
+
+    function wx_generic_animation_ctrl_create_with_animation(parent, id, anim, x, y, width, height, style, name) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        class(wxanimation_t), intent(in) :: anim
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_long), intent(in) :: style
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: name_ptr
+        type(wxgenericanimationctrl_t) :: result_object
+        name_ptr = to_wxstring(name)
+        result_object%ptr = wxGenericAnimationCtrl_CreateWithAnimation(parent%ptr, id, anim%ptr, x, y, width, height, style, name_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(name_ptr)
+    end function wx_generic_animation_ctrl_create_with_animation
 
 end module wx_generic_animation_ctrl

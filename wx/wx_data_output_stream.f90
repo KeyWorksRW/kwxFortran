@@ -63,32 +63,32 @@ contains
         call wxDataOutputStream_UseBasicPrecisions(self%ptr)
     end subroutine wx_data_output_stream_use_basic_precisions
 
-    subroutine wx_data_output_stream_write32buffer(self, buffer_2, size)
+    subroutine wx_data_output_stream_write32buffer(self, buffer, size)
         class(wxdataoutputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataOutputStream_Write32Buffer(self%ptr, buffer_2, size)
+        call wxDataOutputStream_Write32Buffer(self%ptr, buffer, size)
     end subroutine wx_data_output_stream_write32buffer
 
-    subroutine wx_data_output_stream_write64buffer(self, buffer_2, size)
+    subroutine wx_data_output_stream_write64buffer(self, buffer, size)
         class(wxdataoutputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataOutputStream_Write64Buffer(self%ptr, buffer_2, size)
+        call wxDataOutputStream_Write64Buffer(self%ptr, buffer, size)
     end subroutine wx_data_output_stream_write64buffer
 
-    subroutine wx_data_output_stream_write8buffer(self, buffer_2, size)
+    subroutine wx_data_output_stream_write8buffer(self, buffer, size)
         class(wxdataoutputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataOutputStream_Write8Buffer(self%ptr, buffer_2, size)
+        call wxDataOutputStream_Write8Buffer(self%ptr, buffer, size)
     end subroutine wx_data_output_stream_write8buffer
 
-    subroutine wx_data_output_stream_write_double_buffer(self, buffer_2, size)
+    subroutine wx_data_output_stream_write_double_buffer(self, buffer, size)
         class(wxdataoutputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataOutputStream_WriteDoubleBuffer(self%ptr, buffer_2, size)
+        call wxDataOutputStream_WriteDoubleBuffer(self%ptr, buffer, size)
     end subroutine wx_data_output_stream_write_double_buffer
 
 end module wx_data_output_stream

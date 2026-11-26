@@ -71,11 +71,11 @@ contains
         call wxDataInputStream_UseBasicPrecisions(self%ptr)
     end subroutine wx_data_input_stream_use_basic_precisions
 
-    subroutine wx_data_input_stream_read16buffer(self, buffer_2, size)
+    subroutine wx_data_input_stream_read16buffer(self, buffer, size)
         class(wxdatainputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataInputStream_Read16Buffer(self%ptr, buffer_2, size)
+        call wxDataInputStream_Read16Buffer(self%ptr, buffer, size)
     end subroutine wx_data_input_stream_read16buffer
 
     function wx_data_input_stream_read32(self) result(result_value)
@@ -84,11 +84,11 @@ contains
         result_value = wxDataInputStream_Read32(self%ptr)
     end function wx_data_input_stream_read32
 
-    subroutine wx_data_input_stream_read32buffer(self, buffer_2, size)
+    subroutine wx_data_input_stream_read32buffer(self, buffer, size)
         class(wxdatainputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataInputStream_Read32Buffer(self%ptr, buffer_2, size)
+        call wxDataInputStream_Read32Buffer(self%ptr, buffer, size)
     end subroutine wx_data_input_stream_read32buffer
 
     function wx_data_input_stream_read64(self) result(result_value)
@@ -97,11 +97,11 @@ contains
         result_value = wxDataInputStream_Read64(self%ptr)
     end function wx_data_input_stream_read64
 
-    subroutine wx_data_input_stream_read64buffer(self, buffer_2, size)
+    subroutine wx_data_input_stream_read64buffer(self, buffer, size)
         class(wxdatainputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataInputStream_Read64Buffer(self%ptr, buffer_2, size)
+        call wxDataInputStream_Read64Buffer(self%ptr, buffer, size)
     end subroutine wx_data_input_stream_read64buffer
 
     function wx_data_input_stream_read_ll(self) result(result_object)
@@ -116,18 +116,18 @@ contains
         result_value = wxDataInputStream_Read8(self%ptr)
     end function wx_data_input_stream_read8
 
-    subroutine wx_data_input_stream_read8buffer(self, buffer_2, size)
+    subroutine wx_data_input_stream_read8buffer(self, buffer, size)
         class(wxdatainputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataInputStream_Read8Buffer(self%ptr, buffer_2, size)
+        call wxDataInputStream_Read8Buffer(self%ptr, buffer, size)
     end subroutine wx_data_input_stream_read8buffer
 
-    subroutine wx_data_input_stream_read_double_buffer(self, buffer_2, size)
+    subroutine wx_data_input_stream_read_double_buffer(self, buffer, size)
         class(wxdatainputstream_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer_2
+        type(c_ptr), intent(in), value :: buffer
         integer(c_size_t), intent(in) :: size
-        call wxDataInputStream_ReadDoubleBuffer(self%ptr, buffer_2, size)
+        call wxDataInputStream_ReadDoubleBuffer(self%ptr, buffer, size)
     end subroutine wx_data_input_stream_read_double_buffer
 
     function wx_data_input_stream_read_float(self) result(result_value)

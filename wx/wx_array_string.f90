@@ -61,10 +61,11 @@ contains
         result_object%owned = .true.
     end function wx_array_string_create_from_strings
 
-    function wx_array_string_create_from_array(arg_2) result(result_object)
-        integer(c_int), intent(in), value :: arg_2
+    function wx_array_string_create_from_array(count, strings) result(result_object)
+        integer(c_int), intent(in) :: count
+        type(c_ptr), dimension(:), intent(in), target, contiguous :: strings
         type(wxarraystring_t) :: result_object
-        result_object%ptr = wxArrayString_CreateFromArray(arg_2)
+        result_object%ptr = wxArrayString_CreateFromArray(count, c_loc(strings))
         result_object%owned = .true.
     end function wx_array_string_create_from_array
 

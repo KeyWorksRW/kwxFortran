@@ -88,7 +88,7 @@ contains
         call wxString_Delete(value_ptr)
     end function wx_owner_drawn_combo_box_create
 
-    function wx_owner_drawn_combo_box_create_with_choices(parent, id, value, x, y, width, height, count, choices, style) result(result_value)
+    function wx_owner_drawn_combo_box_create_with_choices(parent, id, value, x, y, width, height, arg, style) result(result_value)
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
         character(len=*), intent(in) :: value
@@ -96,17 +96,25 @@ contains
         integer(c_int), intent(in) :: y
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: height
-        integer(c_int), intent(in) :: count
-        character(len=*), intent(in) :: choices
+        character(len=*), intent(in) :: arg(:)
         integer(c_long), intent(in) :: style
         type(c_ptr) :: value_ptr
-        type(c_ptr) :: choices_ptr
+        integer :: arg_count, arg_index, arg_maxlen
+        character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
+        type(c_ptr), allocatable, target :: arg_ptrs(:)
         type(c_ptr) :: result_value
         value_ptr = to_wxstring(value)
-        choices_ptr = to_wxstring(choices)
-        result_value = wxOwnerDrawnComboBox_CreateWithChoices(parent%ptr, id, value_ptr, x, y, width, height, count, choices_ptr, style)
+        arg_count = int(size(arg), c_int)
+        arg_maxlen = 1
+        if (arg_count > 0) arg_maxlen = maxval(len_trim(arg)) + 1
+        allocate(character(len=arg_maxlen) :: arg_buffer(max(1, arg_count)))
+        allocate(arg_ptrs(max(1, arg_count)))
+        do arg_index = 1, arg_count
+            arg_buffer(arg_index) = trim(arg(arg_index)) // c_null_char
+            arg_ptrs(arg_index) = c_loc(arg_buffer(arg_index))
+        end do
+        result_value = wxOwnerDrawnComboBox_CreateWithChoices(parent%ptr, id, value_ptr, x, y, width, height, arg_count, c_loc(arg_ptrs), style)
         call wxString_Delete(value_ptr)
-        call wxString_Delete(choices_ptr)
     end function wx_owner_drawn_combo_box_create_with_choices
 
     subroutine wx_owner_drawn_combo_box_delete(self, index)

@@ -2,7 +2,8 @@
 module wx_webp_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxversioninfo_from_ptr, wxversioninfo_t
-    use kwx_types_gdi, only: wxwebphandler_from_ptr, wxwebphandler_t
+    use kwx_types_gdi, only: wximagehandler_from_ptr, wximagehandler_t, wxwebphandler_from_ptr,  &
+        wxwebphandler_t
     use kwxffi_gdi, only: wxWEBPHandler_Create, wxWEBPHandler_GetLibraryVersionInfo
     implicit none
     private
@@ -13,7 +14,7 @@ module wx_webp_handler
 contains
 
     function wx_webp_handler_create() result(result_object)
-        type(wxwebphandler_t) :: result_object
+        type(wximagehandler_t) :: result_object
         result_object%ptr = wxWEBPHandler_Create()
         result_object%owned = .true.
     end function wx_webp_handler_create

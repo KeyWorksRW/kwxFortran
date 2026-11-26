@@ -471,6 +471,20 @@ module kwxffi_controls
       type(c_ptr), value :: pObject
     end function
 
+    type(c_ptr) function wxGenericAnimationCtrl_CreateWithAnimation(parent, id, anim, x, y, width, height, style, name) &
+        bind(C, name='wxGenericAnimationCtrl_CreateWithAnimation')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: anim
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+      type(c_ptr), value :: name
+    end function
+
     ! wxGenericTreeCtrl
 
     integer(c_int) function wxGenericTreeCtrl_Create(pObject, parent, id, x, y, width, height, style, validator, name) &
@@ -10007,6 +10021,19 @@ module kwxffi_controls
 
     type(c_ptr) function wxStaticBitmap_Create(parent, id, bitmap, left, top, width, height, style) &
         bind(C, name='wxStaticBitmap_Create')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: bitmap
+      integer(c_int), value :: left
+      integer(c_int), value :: top
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_int), value :: style
+    end function
+
+    type(c_ptr) function wxStaticBitmap_CreateWithBundle(parent, id, bitmap, left, top, width, height, style) &
+        bind(C, name='wxStaticBitmap_CreateWithBundle')
       import :: c_int, c_ptr
       type(c_ptr), value :: parent
       integer(c_int), value :: id

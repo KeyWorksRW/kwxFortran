@@ -989,12 +989,12 @@ contains
         call wxString_Delete(file_ptr)
     end function wx_file_name_get_size_for_path
 
-    function wx_file_name_get_volume_string(drive_2, flags) result(result_text)
-        integer(c_int), intent(in), value :: drive_2
+    function wx_file_name_get_volume_string(drive, flags) result(result_text)
+        character(c_char), intent(in) :: drive
         integer(c_int), intent(in) :: flags
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
-        result_text_ptr = wxFileName_GetVolumeString(drive_2, flags)
+        result_text_ptr = wxFileName_GetVolumeString(drive, flags)
         result_text = from_cstring(result_text_ptr)
         call free_cstring(result_text_ptr)
     end function wx_file_name_get_volume_string

@@ -3,14 +3,17 @@ module wx_static_bitmap
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxstaticbitmap_from_ptr, wxstaticbitmap_t, wxwindow_from_ptr,  &
         wxwindow_t
-    use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t, wxicon_from_ptr, wxicon_t
-    use kwxffi_controls, only: wxStaticBitmap_Create, wxStaticBitmap_Delete,  &
-        wxStaticBitmap_GetBitmap, wxStaticBitmap_GetIcon, wxStaticBitmap_GetScaleMode,  &
-        wxStaticBitmap_SetBitmap, wxStaticBitmap_SetIcon, wxStaticBitmap_SetScaleMode
+    use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t, wxbitmapbundle_from_ptr,  &
+        wxbitmapbundle_t, wxicon_from_ptr, wxicon_t
+    use kwxffi_controls, only: wxStaticBitmap_Create, wxStaticBitmap_CreateWithBundle,  &
+        wxStaticBitmap_Delete, wxStaticBitmap_GetBitmap, wxStaticBitmap_GetIcon,  &
+        wxStaticBitmap_GetScaleMode, wxStaticBitmap_SetBitmap, wxStaticBitmap_SetIcon,  &
+        wxStaticBitmap_SetScaleMode
     implicit none
     private
 
     public :: wx_static_bitmap_create
+    public :: wx_static_bitmap_create_with_bundle
     public :: wx_static_bitmap_delete
     public :: wx_static_bitmap_get_bitmap
     public :: wx_static_bitmap_get_icon
@@ -34,6 +37,20 @@ contains
         result_object%ptr = wxStaticBitmap_Create(parent%ptr, id, bitmap%ptr, left, top, width, height, style)
         result_object%owned = .true.
     end function wx_static_bitmap_create
+
+    function wx_static_bitmap_create_with_bundle(parent, id, bitmap, left, top, width, height, style) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        class(wxbitmapbundle_t), intent(in) :: bitmap
+        integer(c_int), intent(in) :: left
+        integer(c_int), intent(in) :: top
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_int), intent(in) :: style
+        type(wxstaticbitmap_t) :: result_object
+        result_object%ptr = wxStaticBitmap_CreateWithBundle(parent%ptr, id, bitmap%ptr, left, top, width, height, style)
+        result_object%owned = .true.
+    end function wx_static_bitmap_create_with_bundle
 
     subroutine wx_static_bitmap_delete(self)
         class(wxstaticbitmap_t), intent(inout) :: self

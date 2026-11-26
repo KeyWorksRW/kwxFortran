@@ -11461,8 +11461,8 @@ module kwxffi_core
 
     type(c_ptr) function wxFileName_GetVolumeString(drive, flags) &
         bind(C, name='wxFileName_GetVolumeString')
-      import :: c_int, c_ptr
-      integer(c_int), value :: drive
+      import :: c_char, c_int, c_ptr
+      character(c_char), value :: drive
       integer(c_int), value :: flags
     end function
 
@@ -24518,10 +24518,11 @@ module kwxffi_core
       type(c_ptr), value :: strings
     end function
 
-    type(c_ptr) function wxArrayString_CreateFromArray(arg) &
+    type(c_ptr) function wxArrayString_CreateFromArray(count, strings) &
         bind(C, name='wxArrayString_CreateFromArray')
       import :: c_int, c_ptr
-      integer(c_int), value :: arg
+      integer(c_int), value :: count
+      type(c_ptr), value :: strings
     end function
 
     type(c_ptr) function wxArrayString_CreateCount(count) &

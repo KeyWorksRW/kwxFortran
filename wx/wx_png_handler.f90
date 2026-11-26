@@ -2,7 +2,8 @@
 module wx_png_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxversioninfo_from_ptr, wxversioninfo_t
-    use kwx_types_gdi, only: wxpnghandler_from_ptr, wxpnghandler_t
+    use kwx_types_gdi, only: wximagehandler_from_ptr, wximagehandler_t, wxpnghandler_from_ptr,  &
+        wxpnghandler_t
     use kwxffi_gdi, only: wxPNGHandler_Create, wxPNGHandler_GetLibraryVersionInfo
     implicit none
     private
@@ -13,7 +14,7 @@ module wx_png_handler
 contains
 
     function wx_png_handler_create() result(result_object)
-        type(wxpnghandler_t) :: result_object
+        type(wximagehandler_t) :: result_object
         result_object%ptr = wxPNGHandler_Create()
         result_object%owned = .true.
     end function wx_png_handler_create

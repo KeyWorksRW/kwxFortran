@@ -2,7 +2,8 @@
 module wx_jpeg_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxversioninfo_from_ptr, wxversioninfo_t
-    use kwx_types_gdi, only: wxjpeghandler_from_ptr, wxjpeghandler_t
+    use kwx_types_gdi, only: wximagehandler_from_ptr, wximagehandler_t, wxjpeghandler_from_ptr,  &
+        wxjpeghandler_t
     use kwxffi_gdi, only: wxJPEGHandler_Create, wxJPEGHandler_GetLibraryVersionInfo
     implicit none
     private
@@ -13,7 +14,7 @@ module wx_jpeg_handler
 contains
 
     function wx_jpeg_handler_create() result(result_object)
-        type(wxjpeghandler_t) :: result_object
+        type(wximagehandler_t) :: result_object
         result_object%ptr = wxJPEGHandler_Create()
         result_object%owned = .true.
     end function wx_jpeg_handler_create

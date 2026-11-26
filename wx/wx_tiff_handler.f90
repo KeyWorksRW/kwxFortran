@@ -2,7 +2,8 @@
 module wx_tiff_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxversioninfo_from_ptr, wxversioninfo_t
-    use kwx_types_gdi, only: wxtiffhandler_from_ptr, wxtiffhandler_t
+    use kwx_types_gdi, only: wximagehandler_from_ptr, wximagehandler_t, wxtiffhandler_from_ptr,  &
+        wxtiffhandler_t
     use kwxffi_gdi, only: wxTIFFHandler_Create, wxTIFFHandler_GetLibraryVersionInfo
     implicit none
     private
@@ -13,7 +14,7 @@ module wx_tiff_handler
 contains
 
     function wx_tiff_handler_create() result(result_object)
-        type(wxtiffhandler_t) :: result_object
+        type(wximagehandler_t) :: result_object
         result_object%ptr = wxTIFFHandler_Create()
         result_object%owned = .true.
     end function wx_tiff_handler_create

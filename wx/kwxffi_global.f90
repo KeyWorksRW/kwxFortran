@@ -16625,6 +16625,11 @@ module kwxffi_global
       import :: c_int
     end function
 
+    integer(c_int) function wxTP_DEFAULT() &
+        bind(C, name='expwxTP_DEFAULT')
+      import :: c_int
+    end function
+
     type(c_ptr) function expwxTRACE_OleCalls() &
         bind(C, name='expwxTRACE_OleCalls')
       import :: c_ptr

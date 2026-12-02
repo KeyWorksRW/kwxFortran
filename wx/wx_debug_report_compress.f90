@@ -58,7 +58,6 @@ contains
         character(len=:), allocatable :: result_text
         result_text_ptr = wxDebugReportCompress_GetCompressedFileName(self%ptr)
         result_text = from_wxstring(result_text_ptr)
-        call wxString_Delete(result_text_ptr)
     end function wx_debug_report_compress_get_compressed_file_name
 
 end module wx_debug_report_compress

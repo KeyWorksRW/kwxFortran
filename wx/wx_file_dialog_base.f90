@@ -72,7 +72,8 @@ contains
         defaultfile_ptr = to_wxstring(defaultfile)
         wildcard_ptr = to_wxstring(wildcard)
         name_ptr = to_wxstring(name)
-        result_value = (wxFileDialogBase_Create(self%ptr, parent%ptr, message_ptr, defaultdir_ptr, defaultfile_ptr, wildcard_ptr, style, x, y, width, height, name_ptr) /= 0)
+        result_value = (wxFileDialogBase_Create(self%ptr, parent%ptr, message_ptr, defaultdir_ptr, defaultfile_ptr, wildcard_ptr, style, x, y, width,  &
+            height, name_ptr) /= 0)
         call wxString_Delete(message_ptr)
         call wxString_Delete(defaultdir_ptr)
         call wxString_Delete(defaultfile_ptr)

@@ -291,7 +291,8 @@ contains
         call wxRibbonMSWArtProvider_DrawButtonBarBackground(self%ptr, dc%ptr, wnd%ptr, left, top, width, height)
     end subroutine wx_ribbon_msw_art_provider_draw_button_bar_background
 
-    subroutine wx_ribbon_msw_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label, bitmap_large, bitmap_small)
+    subroutine wx_ribbon_msw_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label,  &
+        bitmap_large, bitmap_small)
         class(wxribbonmswartprovider_t), intent(in) :: self
         class(wxdc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -306,7 +307,8 @@ contains
         class(wxbitmap_t), intent(in) :: bitmap_small
         type(c_ptr) :: label_ptr
         label_ptr = to_wxstring(label)
-        call wxRibbonMSWArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr, bitmap_large%ptr, bitmap_small%ptr)
+        call wxRibbonMSWArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr,  &
+            bitmap_large%ptr, bitmap_small%ptr)
         call wxString_Delete(label_ptr)
     end subroutine wx_ribbon_msw_art_provider_draw_button_bar_button
 
@@ -385,7 +387,8 @@ contains
         call wxString_Delete(keytip_ptr)
     end function wx_ribbon_msw_art_provider_draw_key_tip
 
-    subroutine wx_ribbon_msw_art_provider_get_bar_tab_width(self, dc, wnd, label, bitmap, ideal, small_begin_need_separator, small_must_have_separator, minimum)
+    subroutine wx_ribbon_msw_art_provider_get_bar_tab_width(self, dc, wnd, label, bitmap, ideal, small_begin_need_separator,  &
+        small_must_have_separator, minimum)
         class(wxribbonmswartprovider_t), intent(in) :: self
         class(wxreadonlydc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -397,7 +400,8 @@ contains
         integer(c_int), intent(out), target :: minimum
         type(c_ptr) :: label_ptr
         label_ptr = to_wxstring(label)
-        call wxRibbonMSWArtProvider_GetBarTabWidth(self%ptr, dc%ptr, wnd%ptr, label_ptr, bitmap%ptr, c_loc(ideal), c_loc(small_begin_need_separator), c_loc(small_must_have_separator), c_loc(minimum))
+        call wxRibbonMSWArtProvider_GetBarTabWidth(self%ptr, dc%ptr, wnd%ptr, label_ptr, bitmap%ptr, c_loc(ideal),  &
+            c_loc(small_begin_need_separator), c_loc(small_must_have_separator), c_loc(minimum))
         call wxString_Delete(label_ptr)
     end subroutine wx_ribbon_msw_art_provider_get_bar_tab_width
 
@@ -454,7 +458,8 @@ contains
         result_object = wxsize_from_ptr(wxRibbonMSWArtProvider_GetGallerySize(self%ptr, dc%ptr, wnd%ptr, width, height), .true.)
     end function wx_ribbon_msw_art_provider_get_gallery_size
 
-    function wx_ribbon_msw_art_provider_get_gallery_client_size(self, dc, wnd, width, height, client_offset, scroll_up_button, scroll_down_button, extension_button) result(result_object)
+    function wx_ribbon_msw_art_provider_get_gallery_client_size(self, dc, wnd, width, height, client_offset, scroll_up_button,  &
+        scroll_down_button, extension_button) result(result_object)
         class(wxribbonmswartprovider_t), intent(in) :: self
         class(wxreadonlydc_t), intent(in) :: dc
         class(wxribbongallery_t), intent(in) :: wnd
@@ -465,7 +470,8 @@ contains
         class(wxrect_t), intent(in) :: scroll_down_button
         class(wxrect_t), intent(in) :: extension_button
         type(wxsize_t) :: result_object
-        result_object = wxsize_from_ptr(wxRibbonMSWArtProvider_GetGalleryClientSize(self%ptr, dc%ptr, wnd%ptr, width, height, client_offset%ptr, scroll_up_button%ptr, scroll_down_button%ptr, extension_button%ptr), .true.)
+        result_object = wxsize_from_ptr(wxRibbonMSWArtProvider_GetGalleryClientSize(self%ptr, dc%ptr, wnd%ptr, width, height, client_offset%ptr, scroll_up_button%ptr,  &
+            scroll_down_button%ptr, extension_button%ptr), .true.)
     end function wx_ribbon_msw_art_provider_get_gallery_client_size
 
     function wx_ribbon_msw_art_provider_get_page_background_redraw_area(self, dc, wnd, width, height, width2, height2) result(result_object)
@@ -480,7 +486,8 @@ contains
         result_object = wxrect_from_ptr(wxRibbonMSWArtProvider_GetPageBackgroundRedrawArea(self%ptr, dc%ptr, wnd%ptr, width, height, width2, height2), .true.)
     end function wx_ribbon_msw_art_provider_get_page_background_redraw_area
 
-    function wx_ribbon_msw_art_provider_get_button_bar_button_size(self, dc, wnd, kind, size, label, text_min_width, width, height, width2, height2, button_size, normal_region, dropdown_region) result(result_value)
+    function wx_ribbon_msw_art_provider_get_button_bar_button_size(self, dc, wnd, kind, size, label, text_min_width, width, height,  &
+        width2, height2, button_size, normal_region, dropdown_region) result(result_value)
         class(wxribbonmswartprovider_t), intent(in) :: self
         class(wxreadonlydc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -498,7 +505,8 @@ contains
         type(c_ptr) :: label_ptr
         logical :: result_value
         label_ptr = to_wxstring(label)
-        result_value = (wxRibbonMSWArtProvider_GetButtonBarButtonSize(self%ptr, dc%ptr, wnd%ptr, kind, size, label_ptr, text_min_width, width, height, width2, height2, button_size%ptr, normal_region%ptr, dropdown_region%ptr) /= 0)
+        result_value = (wxRibbonMSWArtProvider_GetButtonBarButtonSize(self%ptr, dc%ptr, wnd%ptr, kind, size, label_ptr, text_min_width, width, height,  &
+            width2, height2, button_size%ptr, normal_region%ptr, dropdown_region%ptr) /= 0)
         call wxString_Delete(label_ptr)
     end function wx_ribbon_msw_art_provider_get_button_bar_button_size
 
@@ -515,7 +523,8 @@ contains
         call wxString_Delete(label_ptr)
     end function wx_ribbon_msw_art_provider_get_button_bar_button_text_width
 
-    function wx_ribbon_msw_art_provider_get_minimised_panel_minimum_size(self, dc, wnd, desired_bitmap_size, expanded_panel_direction) result(result_object)
+    function wx_ribbon_msw_art_provider_get_minimised_panel_minimum_size(self, dc, wnd, desired_bitmap_size,  &
+        expanded_panel_direction) result(result_object)
         class(wxribbonmswartprovider_t), intent(in) :: self
         class(wxreadonlydc_t), intent(in) :: dc
         class(wxribbonpanel_t), intent(in) :: wnd
@@ -536,7 +545,8 @@ contains
         logical, intent(in) :: is_last
         class(wxrect_t), intent(in) :: dropdown_region
         type(wxsize_t) :: result_object
-        result_object = wxsize_from_ptr(wxRibbonMSWArtProvider_GetToolSize(self%ptr, dc%ptr, wnd%ptr, width, height, kind, merge(1_c_int, 0_c_int, is_first), merge(1_c_int, 0_c_int, is_last), dropdown_region%ptr), .true.)
+        result_object = wxsize_from_ptr(wxRibbonMSWArtProvider_GetToolSize(self%ptr, dc%ptr, wnd%ptr, width, height, kind, merge(1_c_int, 0_c_int, is_first),  &
+            merge(1_c_int, 0_c_int, is_last), dropdown_region%ptr), .true.)
     end function wx_ribbon_msw_art_provider_get_tool_size
 
     function wx_ribbon_msw_art_provider_get_bar_toggle_button_area(self, left, top, width, height) result(result_object)

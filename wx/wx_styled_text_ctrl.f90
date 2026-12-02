@@ -19,10 +19,10 @@ module wx_styled_text_ctrl
         wxTextEntry_GetValue, wxTextEntry_HasSelection, wxTextEntry_IsEditable,  &
         wxTextEntry_IsEmpty, wxTextEntry_Paste, wxTextEntry_Redo, wxTextEntry_Remove,  &
         wxTextEntry_RemoveSelection, wxTextEntry_Replace, wxTextEntry_SelectAll,  &
-        wxTextEntry_SelectNone, wxTextEntry_SetEditable, wxTextEntry_SetHint,  &
-        wxTextEntry_SetInsertionPoint, wxTextEntry_SetInsertionPointEnd, wxTextEntry_SetMargins,  &
-        wxTextEntry_SetMaxLength, wxTextEntry_SetSelection, wxTextEntry_SetValue, wxTextEntry_Undo,  &
-        wxTextEntry_WriteText
+        wxTextEntry_SelectNone, wxTextEntry_SetCompleter, wxTextEntry_SetEditable,  &
+        wxTextEntry_SetHint, wxTextEntry_SetInsertionPoint, wxTextEntry_SetInsertionPointEnd,  &
+        wxTextEntry_SetMargins, wxTextEntry_SetMaxLength, wxTextEntry_SetSelection,  &
+        wxTextEntry_SetValue, wxTextEntry_Undo, wxTextEntry_WriteText
     use kwxffi_stc, only: wxStyledTextCtrl_AddRefDocument, wxStyledTextCtrl_AddSelection,  &
         wxStyledTextCtrl_AddStyledText, wxStyledTextCtrl_AddTabStop, wxStyledTextCtrl_AddText,  &
         wxStyledTextCtrl_AddTextRaw, wxStyledTextCtrl_AddUndoAction, wxStyledTextCtrl_Allocate,  &
@@ -1183,6 +1183,7 @@ module wx_styled_text_ctrl
     public :: wx_styled_text_ctrl_auto_complete_file_names
     public :: wx_styled_text_ctrl_auto_complete_directories
     public :: wx_styled_text_ctrl_auto_complete_completer
+    public :: wx_styled_text_ctrl_set_completer
     interface wx_styled_text_ctrl_append_text
         module procedure wx_styled_text_ctrl_append_text
         module procedure wx_styled_text_ctrl_append_text_2
@@ -2506,7 +2507,8 @@ contains
         result_value = wxStyledTextCtrl_MarkerAdd(pobject, line, markernumber)
     end function wx_styled_text_ctrl_marker_add
 
-    subroutine wx_styled_text_ctrl_marker_define(pobject, markernumber, markersymbol, foreground_r, foreground_g, foreground_b, background_r, background_g, background_b)
+    subroutine wx_styled_text_ctrl_marker_define(pobject, markernumber, markersymbol, foreground_r, foreground_g, foreground_b,  &
+        background_r, background_g, background_b)
         type(c_ptr), intent(in), value :: pobject
         integer(c_int), intent(in) :: markernumber
         integer(c_int), intent(in) :: markersymbol
@@ -2516,7 +2518,8 @@ contains
         integer(c_int), intent(in) :: background_r
         integer(c_int), intent(in) :: background_g
         integer(c_int), intent(in) :: background_b
-        call wxStyledTextCtrl_MarkerDefine(pobject, markernumber, markersymbol, foreground_r, foreground_g, foreground_b, background_r, background_g, background_b)
+        call wxStyledTextCtrl_MarkerDefine(pobject, markernumber, markersymbol, foreground_r, foreground_g, foreground_b, background_r,  &
+            background_g, background_b)
     end subroutine wx_styled_text_ctrl_marker_define
 
     subroutine wx_styled_text_ctrl_marker_define_bitmap(pobject, markernumber, bmp)
@@ -3448,7 +3451,8 @@ contains
         logical, intent(in) :: underline
         type(c_ptr) :: facename_ptr
         facename_ptr = to_wxstring(facename)
-        call wxStyledTextCtrl_StyleSetFontAttr(pobject, stylenum, size, facename_ptr, merge(1_c_int, 0_c_int, bold), merge(1_c_int, 0_c_int, italic), merge(1_c_int, 0_c_int, underline))
+        call wxStyledTextCtrl_StyleSetFontAttr(pobject, stylenum, size, facename_ptr, merge(1_c_int, 0_c_int, bold), merge(1_c_int, 0_c_int,  &
+            italic), merge(1_c_int, 0_c_int, underline))
         call wxString_Delete(facename_ptr)
     end subroutine wx_styled_text_ctrl_style_set_font_attr
 
@@ -6533,5 +6537,11 @@ contains
         logical :: result_value
         result_value = (wxTextEntry_AutoCompleteCompleter(self%ptr, completer%ptr) /= 0)
     end function wx_styled_text_ctrl_auto_complete_completer
+
+    subroutine wx_styled_text_ctrl_set_completer(self, completer)
+        class(wxstyledtextctrl_t), intent(in) :: self
+        class(wxtextcompletersimple_t), intent(in) :: completer
+        call wxTextEntry_SetCompleter(self%ptr, completer%ptr)
+    end subroutine wx_styled_text_ctrl_set_completer
 
 end module wx_styled_text_ctrl

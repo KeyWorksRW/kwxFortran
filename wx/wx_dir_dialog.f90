@@ -65,7 +65,7 @@ contains
 
     function wx_dir_dialog_get_paths(self, paths, capacity) result(result_value)
         class(wxdirdialog_t), intent(in) :: self
-        type(c_ptr), dimension(:), intent(out), target :: paths
+        type(c_ptr), dimension(:), intent(out), contiguous, target :: paths
         integer(c_int), intent(in) :: capacity
         integer(c_int) :: result_value
         result_value = wxDirDialog_GetPaths(self%ptr, c_loc(paths), capacity)

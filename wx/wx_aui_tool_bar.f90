@@ -219,7 +219,8 @@ contains
         call wxString_Delete(shorthelpstring_ptr)
     end function wx_aui_tool_bar_add_tool_by_label
 
-    function wx_aui_tool_bar_add_tool(self, tool_id, label, bitmap, disabledbitmap, kind, shorthelpstring, longhelpstring, clientdata) result(result_object)
+    function wx_aui_tool_bar_add_tool(self, tool_id, label, bitmap, disabledbitmap, kind, shorthelpstring, longhelpstring,  &
+        clientdata) result(result_object)
         class(wxauitoolbar_t), intent(in) :: self
         integer(c_int), intent(in) :: tool_id
         character(len=*), intent(in) :: label
@@ -236,13 +237,15 @@ contains
         label_ptr = to_wxstring(label)
         shorthelpstring_ptr = to_wxstring(shorthelpstring)
         longhelpstring_ptr = to_wxstring(longhelpstring)
-        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddTool(self%ptr, tool_id, label_ptr, bitmap%ptr, disabledbitmap%ptr, kind, shorthelpstring_ptr, longhelpstring_ptr, clientdata%ptr), .false.)
+        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddTool(self%ptr, tool_id, label_ptr, bitmap%ptr, disabledbitmap%ptr, kind, shorthelpstring_ptr, longhelpstring_ptr,  &
+            clientdata%ptr), .false.)
         call wxString_Delete(label_ptr)
         call wxString_Delete(shorthelpstring_ptr)
         call wxString_Delete(longhelpstring_ptr)
     end function wx_aui_tool_bar_add_tool
 
-    function wx_aui_tool_bar_add_tool_by_bitmap(self, tool_id, bitmap, disabledbitmap, toggle, clientdata, shorthelpstring, longhelpstring) result(result_object)
+    function wx_aui_tool_bar_add_tool_by_bitmap(self, tool_id, bitmap, disabledbitmap, toggle, clientdata, shorthelpstring,  &
+        longhelpstring) result(result_object)
         class(wxauitoolbar_t), intent(in) :: self
         integer(c_int), intent(in) :: tool_id
         class(wxbitmap_t), intent(in) :: bitmap
@@ -256,7 +259,8 @@ contains
         type(wxauitoolbaritem_t) :: result_object
         shorthelpstring_ptr = to_wxstring(shorthelpstring)
         longhelpstring_ptr = to_wxstring(longhelpstring)
-        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolByBitmap(self%ptr, tool_id, bitmap%ptr, disabledbitmap%ptr, merge(1_c_int, 0_c_int, toggle), clientdata%ptr, shorthelpstring_ptr, longhelpstring_ptr), .false.)
+        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolByBitmap(self%ptr, tool_id, bitmap%ptr, disabledbitmap%ptr, merge(1_c_int, 0_c_int, toggle), clientdata%ptr,  &
+            shorthelpstring_ptr, longhelpstring_ptr), .false.)
         call wxString_Delete(shorthelpstring_ptr)
         call wxString_Delete(longhelpstring_ptr)
     end function wx_aui_tool_bar_add_tool_by_bitmap
@@ -728,7 +732,8 @@ contains
         call wxString_Delete(shorthelpstring_ptr)
     end function wx_aui_tool_bar_add_tool_by_label_bundle
 
-    function wx_aui_tool_bar_add_tool_bundle(self, tool_id, label, bitmap, disabledbitmap, kind, shorthelpstring, longhelpstring, clientdata) result(result_object)
+    function wx_aui_tool_bar_add_tool_bundle(self, tool_id, label, bitmap, disabledbitmap, kind, shorthelpstring, longhelpstring,  &
+        clientdata) result(result_object)
         class(wxauitoolbar_t), intent(in) :: self
         integer(c_int), intent(in) :: tool_id
         character(len=*), intent(in) :: label
@@ -745,13 +750,15 @@ contains
         label_ptr = to_wxstring(label)
         shorthelpstring_ptr = to_wxstring(shorthelpstring)
         longhelpstring_ptr = to_wxstring(longhelpstring)
-        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolBundle(self%ptr, tool_id, label_ptr, bitmap%ptr, disabledbitmap%ptr, kind, shorthelpstring_ptr, longhelpstring_ptr, clientdata%ptr), .false.)
+        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolBundle(self%ptr, tool_id, label_ptr, bitmap%ptr, disabledbitmap%ptr, kind, shorthelpstring_ptr,  &
+            longhelpstring_ptr, clientdata%ptr), .false.)
         call wxString_Delete(label_ptr)
         call wxString_Delete(shorthelpstring_ptr)
         call wxString_Delete(longhelpstring_ptr)
     end function wx_aui_tool_bar_add_tool_bundle
 
-    function wx_aui_tool_bar_add_tool_by_bitmap_bundle(self, tool_id, bitmap, disabledbitmap, toggle, clientdata, shorthelpstring, longhelpstring) result(result_object)
+    function wx_aui_tool_bar_add_tool_by_bitmap_bundle(self, tool_id, bitmap, disabledbitmap, toggle, clientdata, shorthelpstring,  &
+        longhelpstring) result(result_object)
         class(wxauitoolbar_t), intent(in) :: self
         integer(c_int), intent(in) :: tool_id
         class(wxbitmapbundle_t), intent(in) :: bitmap
@@ -765,7 +772,8 @@ contains
         type(wxauitoolbaritem_t) :: result_object
         shorthelpstring_ptr = to_wxstring(shorthelpstring)
         longhelpstring_ptr = to_wxstring(longhelpstring)
-        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolByBitmapBundle(self%ptr, tool_id, bitmap%ptr, disabledbitmap%ptr, merge(1_c_int, 0_c_int, toggle), clientdata%ptr, shorthelpstring_ptr, longhelpstring_ptr), .false.)
+        result_object = wxauitoolbaritem_from_ptr(wxAuiToolBar_AddToolByBitmapBundle(self%ptr, tool_id, bitmap%ptr, disabledbitmap%ptr, merge(1_c_int, 0_c_int, toggle),  &
+            clientdata%ptr, shorthelpstring_ptr, longhelpstring_ptr), .false.)
         call wxString_Delete(shorthelpstring_ptr)
         call wxString_Delete(longhelpstring_ptr)
     end function wx_aui_tool_bar_add_tool_by_bitmap_bundle

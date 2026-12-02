@@ -27,7 +27,8 @@ contains
         type(c_ptr) :: text_ptr
         type(wxtipwindow_t) :: result_object
         text_ptr = to_wxstring(text)
-        result_object = wxtipwindow_from_ptr(wxTipWindow_New(parent%ptr, text_ptr, maxlength, rectbound%ptr), .false.)
+        result_object%ptr = wxTipWindow_New(parent%ptr, text_ptr, maxlength, rectbound%ptr)
+        result_object%owned = .true.
         call wxString_Delete(text_ptr)
     end function wx_tip_window_new
 

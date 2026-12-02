@@ -35,7 +35,8 @@ contains
     function wx_task_bar_button_new(parent) result(result_object)
         class(wxwindow_t), intent(in) :: parent
         type(wxtaskbarbutton_t) :: result_object
-        result_object = wxtaskbarbutton_from_ptr(wxTaskBarButton_New(parent%ptr), .false.)
+        result_object%ptr = wxTaskBarButton_New(parent%ptr)
+        result_object%owned = .true.
     end function wx_task_bar_button_new
 
     function wx_task_bar_button_append_thumb_bar_button(self, button) result(result_value)

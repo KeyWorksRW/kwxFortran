@@ -35,8 +35,8 @@ module wx_combo_ctrl
         wxTextEntry_ForceUpper, wxTextEntry_ForwardEnableTextChangedEvents, wxTextEntry_GetRange,  &
         wxTextEntry_GetSelection, wxTextEntry_GetStringSelection, wxTextEntry_HasSelection,  &
         wxTextEntry_IsEmpty, wxTextEntry_Redo, wxTextEntry_RemoveSelection, wxTextEntry_SelectNone,  &
-        wxTextEntry_SetEditable, wxTextEntry_SetMargins, wxTextEntry_SetMaxLength,  &
-        wxTextEntry_WriteText
+        wxTextEntry_SetCompleter, wxTextEntry_SetEditable, wxTextEntry_SetMargins,  &
+        wxTextEntry_SetMaxLength, wxTextEntry_WriteText
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -130,6 +130,7 @@ module wx_combo_ctrl
     public :: wx_combo_ctrl_auto_complete_file_names
     public :: wx_combo_ctrl_auto_complete_directories
     public :: wx_combo_ctrl_auto_complete_completer
+    public :: wx_combo_ctrl_set_completer
 
 contains
 
@@ -361,7 +362,8 @@ contains
         class(wxbitmapbundle_t), intent(in) :: bmppressed
         class(wxbitmapbundle_t), intent(in) :: bmphover
         class(wxbitmapbundle_t), intent(in) :: bmpdisabled
-        call wxComboCtrl_SetButtonBitmaps(self%ptr, bmpnormal%ptr, merge(1_c_int, 0_c_int, pushbuttonbg), bmppressed%ptr, bmphover%ptr, bmpdisabled%ptr)
+        call wxComboCtrl_SetButtonBitmaps(self%ptr, bmpnormal%ptr, merge(1_c_int, 0_c_int, pushbuttonbg), bmppressed%ptr, bmphover%ptr,  &
+            bmpdisabled%ptr)
     end subroutine wx_combo_ctrl_set_button_bitmaps
 
     subroutine wx_combo_ctrl_set_button_position(self, width, height, side, spacingx)
@@ -719,5 +721,11 @@ contains
         logical :: result_value
         result_value = (wxTextEntry_AutoCompleteCompleter(self%ptr, completer%ptr) /= 0)
     end function wx_combo_ctrl_auto_complete_completer
+
+    subroutine wx_combo_ctrl_set_completer(self, completer)
+        class(wxcomboctrl_t), intent(in) :: self
+        class(wxtextcompletersimple_t), intent(in) :: completer
+        call wxTextEntry_SetCompleter(self%ptr, completer%ptr)
+    end subroutine wx_combo_ctrl_set_completer
 
 end module wx_combo_ctrl

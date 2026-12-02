@@ -44,7 +44,8 @@ contains
         result_object = wxrect_from_ptr(wxGenericDragImage_GetImageRect(self%ptr, x_pos, y_pos), .true.)
     end function wx_generic_drag_image_get_image_rect
 
-    function wx_generic_drag_image_update_backing_from_window(self, windowdc, destdc, x, y, width, height, xdest, ydest, destwidth, destheight) result(result_value)
+    function wx_generic_drag_image_update_backing_from_window(self, windowdc, destdc, x, y, width, height, xdest, ydest, destwidth,  &
+        destheight) result(result_value)
         class(wxgenericdragimage_t), intent(in) :: self
         class(wxdc_t), intent(in) :: windowdc
         class(wxmemorydc_t), intent(in) :: destdc
@@ -57,7 +58,8 @@ contains
         integer(c_int), intent(in) :: destwidth
         integer(c_int), intent(in) :: destheight
         logical :: result_value
-        result_value = (wxGenericDragImage_UpdateBackingFromWindow(self%ptr, windowdc%ptr, destdc%ptr, x, y, width, height, xdest, ydest, destwidth, destheight) /= 0)
+        result_value = (wxGenericDragImage_UpdateBackingFromWindow(self%ptr, windowdc%ptr, destdc%ptr, x, y, width, height, xdest, ydest, destwidth,  &
+            destheight) /= 0)
     end function wx_generic_drag_image_update_backing_from_window
 
     function wx_generic_drag_image_end_drag(self) result(result_value)

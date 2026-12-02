@@ -3,14 +3,25 @@ module kwx_native_window
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxnativewindow_from_ptr, kwxnativewindow_t, wxwindow_from_ptr,  &
         wxwindow_t
-    use kwxffi_window, only: kwxNativeWindow_Create, kwxNativeWindow_Delete,  &
+    use kwxffi_string, only: wxString_Delete
+    use kwxffi_window, only: kwxNativeWindow_Create, kwxNativeWindow_CreateWithSplitButton,  &
+        kwxNativeWindow_Delete, kwxNativeWindow_DestroyNativeHandle,  &
+        kwxNativeWindow_GetNotifyButtonRect, kwxNativeWindow_GetNotifyCode,  &
+        kwxNativeWindow_MakeNativeHandle, kwxNativeWindow_SetNotifyResult,  &
         kwxNativeWindow_SetOnMSWNotify
+    use wx_string, only: to_wxstring
     implicit none
     private
 
     public :: kwx_native_window_create
+    public :: kwx_native_window_create_with_split_button
+    public :: kwx_native_window_make_native_handle
+    public :: kwx_native_window_destroy_native_handle
     public :: kwx_native_window_delete
     public :: kwx_native_window_set_on_msw_notify
+    public :: kwx_native_window_get_notify_code
+    public :: kwx_native_window_get_notify_button_rect
+    public :: kwx_native_window_set_notify_result
 
 contains
 
@@ -23,6 +34,46 @@ contains
         result_object%ptr = kwxNativeWindow_Create(pobject, parent%ptr, id, handle)
         result_object%owned = .true.
     end function kwx_native_window_create
+
+    function kwx_native_window_create_with_split_button(pobject, parent, id, text, width, height) result(result_object)
+        type(c_ptr), intent(in), value :: pobject
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        character(len=*), intent(in) :: text
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        type(c_ptr) :: text_ptr
+        type(kwxnativewindow_t) :: result_object
+        text_ptr = to_wxstring(text)
+        result_object%ptr = kwxNativeWindow_CreateWithSplitButton(pobject, parent%ptr, id, text_ptr, width, height)
+        result_object%owned = .true.
+        call wxString_Delete(text_ptr)
+    end function kwx_native_window_create_with_split_button
+
+    function kwx_native_window_make_native_handle(parent, class_name, caption, x, y, width, height, style, id) result(result_value)
+        class(wxwindow_t), intent(in) :: parent
+        character(len=*), intent(in) :: class_name
+        character(len=*), intent(in) :: caption
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_int), intent(in) :: style
+        integer(c_int), intent(in) :: id
+        type(c_ptr) :: class_name_ptr
+        type(c_ptr) :: caption_ptr
+        type(c_ptr) :: result_value
+        class_name_ptr = to_wxstring(class_name)
+        caption_ptr = to_wxstring(caption)
+        result_value = kwxNativeWindow_MakeNativeHandle(parent%ptr, class_name_ptr, caption_ptr, x, y, width, height, style, id)
+        call wxString_Delete(class_name_ptr)
+        call wxString_Delete(caption_ptr)
+    end function kwx_native_window_make_native_handle
+
+    subroutine kwx_native_window_destroy_native_handle(handle)
+        type(c_ptr), intent(in), value :: handle
+        call kwxNativeWindow_DestroyNativeHandle(handle)
+    end subroutine kwx_native_window_destroy_native_handle
 
     subroutine kwx_native_window_delete(self)
         class(kwxnativewindow_t), intent(inout) :: self
@@ -38,5 +89,29 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxNativeWindow_SetOnMSWNotify(self%ptr, pfunction)
     end subroutine kwx_native_window_set_on_msw_notify
+
+    function kwx_native_window_get_notify_code(self, lparam) result(result_value)
+        class(kwxnativewindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: lparam
+        integer(c_int) :: result_value
+        result_value = kwxNativeWindow_GetNotifyCode(self%ptr, lparam)
+    end function kwx_native_window_get_notify_code
+
+    subroutine kwx_native_window_get_notify_button_rect(self, lparam, x, y, width, height)
+        class(kwxnativewindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: lparam
+        integer(c_int), intent(out), target :: x
+        integer(c_int), intent(out), target :: y
+        integer(c_int), intent(out), target :: width
+        integer(c_int), intent(out), target :: height
+        call kwxNativeWindow_GetNotifyButtonRect(self%ptr, lparam, c_loc(x), c_loc(y), c_loc(width), c_loc(height))
+    end subroutine kwx_native_window_get_notify_button_rect
+
+    subroutine kwx_native_window_set_notify_result(self, result, value)
+        class(kwxnativewindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        integer(c_size_t), intent(in) :: value
+        call kwxNativeWindow_SetNotifyResult(self%ptr, result, value)
+    end subroutine kwx_native_window_set_notify_result
 
 end module kwx_native_window

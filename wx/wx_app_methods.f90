@@ -2,15 +2,15 @@
 module wx_app_methods
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxapp_from_ptr, wxapp_t, wxappconsole_from_ptr, wxappconsole_t,  &
-        wxapptraits_from_ptr, wxapptraits_t, wxcmdlineparser_from_ptr, wxcmdlineparser_t,  &
-        wxevent_from_ptr, wxevent_t, wxeventloopbase_from_ptr, wxeventloopbase_t,  &
-        wxwindow_from_ptr, wxwindow_t
+        wxapptraits_from_ptr, wxapptraits_t, wxarraystring_from_ptr, wxarraystring_t,  &
+        wxcmdlineparser_from_ptr, wxcmdlineparser_t, wxevent_from_ptr, wxevent_t,  &
+        wxeventloopbase_from_ptr, wxeventloopbase_t, wxwindow_from_ptr, wxwindow_t
     use kwxffi_core, only: wxApp_CallOnExit, wxApp_CheckBuildOptions, wxApp_ExitMainLoop,  &
-        wxApp_FilterEvent, wxApp_GetApp, wxApp_GetAppDisplayName, wxApp_GetAppName,  &
-        wxApp_GetClassName, wxApp_GetComCtl32Version, wxApp_GetErrorExitCode,  &
-        wxApp_GetExitOnFrameDelete, wxApp_GetFatalErrorExitCode, wxApp_GetGUIInstance,  &
-        wxApp_GetInstance, wxApp_GetMainLoop, wxApp_GetMainTopWindow, wxApp_GetTopWindow,  &
-        wxApp_GetTraits, wxApp_GetTraitsIfExists, wxApp_GetUseBestVisual,  &
+        wxApp_FilterEvent, wxApp_GetApp, wxApp_GetAppDisplayName, wxApp_GetAppName, wxApp_GetArgc,  &
+        wxApp_GetArgvArray, wxApp_GetClassName, wxApp_GetComCtl32Version, wxApp_GetCommandLine,  &
+        wxApp_GetErrorExitCode, wxApp_GetExitOnFrameDelete, wxApp_GetFatalErrorExitCode,  &
+        wxApp_GetGUIInstance, wxApp_GetInstance, wxApp_GetMainLoop, wxApp_GetMainTopWindow,  &
+        wxApp_GetTopWindow, wxApp_GetTraits, wxApp_GetTraitsIfExists, wxApp_GetUseBestVisual,  &
         wxApp_GetVendorDisplayName, wxApp_GetVendorName, wxApp_HasPendingEvents,  &
         wxApp_IsMainLoopRunning, wxApp_IsRegisteredClassName,  &
         wxApp_MSWProcessPendingEventsIfNeeded, wxApp_OnAssertFailure, wxApp_OnCmdLineParsed,  &
@@ -69,6 +69,9 @@ module wx_app_methods
     public :: wx_app_get_top_window
     public :: wx_app_get_traits
     public :: wx_app_exit_main_loop
+    public :: wx_app_get_argc
+    public :: wx_app_get_command_line
+    public :: wx_app_get_argv_array
     public :: wx_app_on_init
     public :: wx_app_on_exit
     public :: wx_app_on_run
@@ -351,6 +354,27 @@ contains
         class(wxapp_t), intent(in) :: self
         call wxApp_ExitMainLoop(self%ptr)
     end subroutine wx_app_exit_main_loop
+
+    function wx_app_get_argc(self) result(result_value)
+        class(wxapp_t), intent(in) :: self
+        integer(c_int) :: result_value
+        result_value = wxApp_GetArgc(self%ptr)
+    end function wx_app_get_argc
+
+    function wx_app_get_command_line(self) result(result_text)
+        class(wxapp_t), intent(in) :: self
+        type(c_ptr) :: result_text_ptr
+        character(len=:), allocatable :: result_text
+        result_text_ptr = wxApp_GetCommandLine(self%ptr)
+        result_text = from_wxstring(result_text_ptr)
+        call wxString_Delete(result_text_ptr)
+    end function wx_app_get_command_line
+
+    function wx_app_get_argv_array(self) result(result_object)
+        class(wxapp_t), intent(in) :: self
+        type(wxarraystring_t) :: result_object
+        result_object = wxarraystring_from_ptr(wxApp_GetArgvArray(self%ptr), .true.)
+    end function wx_app_get_argv_array
 
     function wx_app_on_init(self) result(result_value)
         class(wxapp_t), intent(in) :: self

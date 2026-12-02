@@ -202,7 +202,8 @@ contains
         call wxRibbonButtonBar_ToggleButton(self%ptr, button_id, merge(1_c_int, 0_c_int, checked))
     end subroutine wx_ribbon_button_bar_toggle_button
 
-    function wx_ribbon_button_bar_add_button(self, button_id, label, bitmap, help_string, kind, bitmap_small, bitmap_disabled, bitmap_small_disabled) result(result_object)
+    function wx_ribbon_button_bar_add_button(self, button_id, label, bitmap, help_string, kind, bitmap_small, bitmap_disabled,  &
+        bitmap_small_disabled) result(result_object)
         class(wxribbonbuttonbar_t), intent(in) :: self
         integer(c_int), intent(in) :: button_id
         character(len=*), intent(in) :: label
@@ -217,7 +218,8 @@ contains
         type(wxribbonbuttonbarbuttonbase_t) :: result_object
         label_ptr = to_wxstring(label)
         help_string_ptr = to_wxstring(help_string)
-        result_object = wxribbonbuttonbarbuttonbase_from_ptr(wxRibbonButtonBar_AddButton(self%ptr, button_id, label_ptr, bitmap%ptr, help_string_ptr, kind, bitmap_small%ptr, bitmap_disabled%ptr, bitmap_small_disabled%ptr), .false.)
+        result_object = wxribbonbuttonbarbuttonbase_from_ptr(wxRibbonButtonBar_AddButton(self%ptr, button_id, label_ptr, bitmap%ptr, help_string_ptr, kind, bitmap_small%ptr,  &
+            bitmap_disabled%ptr, bitmap_small_disabled%ptr), .false.)
         call wxString_Delete(label_ptr)
         call wxString_Delete(help_string_ptr)
     end function wx_ribbon_button_bar_add_button
@@ -270,7 +272,8 @@ contains
         call wxString_Delete(help_string_ptr)
     end function wx_ribbon_button_bar_add_toggle_button
 
-    function wx_ribbon_button_bar_insert_button(self, pos, button_id, label, bitmap, help_string, kind, bitmap_small, bitmap_disabled, bitmap_small_disabled) result(result_object)
+    function wx_ribbon_button_bar_insert_button(self, pos, button_id, label, bitmap, help_string, kind, bitmap_small,  &
+        bitmap_disabled, bitmap_small_disabled) result(result_object)
         class(wxribbonbuttonbar_t), intent(in) :: self
         integer(c_size_t), intent(in) :: pos
         integer(c_int), intent(in) :: button_id
@@ -286,7 +289,8 @@ contains
         type(wxribbonbuttonbarbuttonbase_t) :: result_object
         label_ptr = to_wxstring(label)
         help_string_ptr = to_wxstring(help_string)
-        result_object = wxribbonbuttonbarbuttonbase_from_ptr(wxRibbonButtonBar_InsertButton(self%ptr, pos, button_id, label_ptr, bitmap%ptr, help_string_ptr, kind, bitmap_small%ptr, bitmap_disabled%ptr, bitmap_small_disabled%ptr), .false.)
+        result_object = wxribbonbuttonbarbuttonbase_from_ptr(wxRibbonButtonBar_InsertButton(self%ptr, pos, button_id, label_ptr, bitmap%ptr, help_string_ptr, kind, bitmap_small%ptr,  &
+            bitmap_disabled%ptr, bitmap_small_disabled%ptr), .false.)
         call wxString_Delete(label_ptr)
         call wxString_Delete(help_string_ptr)
     end function wx_ribbon_button_bar_insert_button

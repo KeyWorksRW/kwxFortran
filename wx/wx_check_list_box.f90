@@ -6,6 +6,7 @@ module wx_check_list_box
     use kwxffi_controls, only: wxCheckListBox_Check, wxCheckListBox_Create, wxCheckListBox_Delete,  &
         wxCheckListBox_GetCheckedItems, wxCheckListBox_IsChecked
     use kwxffi_core, only: wxItemContainer_Append, wxItemContainer_AppendItems,  &
+        wxItemContainer_AppendItemsWithClientObject, wxItemContainer_AppendItemsWithData,  &
         wxItemContainer_AppendString, wxItemContainer_Clear, wxItemContainer_Delete,  &
         wxItemContainer_DetachClientObject, wxItemContainer_FindString,  &
         wxItemContainer_GetClientData, wxItemContainer_GetClientDataType,  &
@@ -13,9 +14,10 @@ module wx_check_list_box
         wxItemContainer_GetString, wxItemContainer_GetStringSelection, wxItemContainer_GetStrings,  &
         wxItemContainer_HasClientData, wxItemContainer_HasClientObjectData,  &
         wxItemContainer_HasClientUntypedData, wxItemContainer_Insert, wxItemContainer_InsertItems,  &
-        wxItemContainer_IsEmpty, wxItemContainer_IsSorted, wxItemContainer_Select,  &
-        wxItemContainer_Set, wxItemContainer_SetClientData, wxItemContainer_SetClientObject,  &
-        wxItemContainer_SetSelection, wxItemContainer_SetString, wxItemContainer_SetStringSelection
+        wxItemContainer_InsertStrings, wxItemContainer_IsEmpty, wxItemContainer_IsSorted,  &
+        wxItemContainer_Select, wxItemContainer_Set, wxItemContainer_SetClientData,  &
+        wxItemContainer_SetClientObject, wxItemContainer_SetSelection, wxItemContainer_SetString,  &
+        wxItemContainer_SetStringSelection, wxItemContainer_SetStrings
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -46,9 +48,13 @@ module wx_check_list_box
     public :: wx_check_list_box_select
     public :: wx_check_list_box_append
     public :: wx_check_list_box_append_items
+    public :: wx_check_list_box_append_items_with_data
+    public :: wx_check_list_box_append_items_with_client_object
     public :: wx_check_list_box_insert
     public :: wx_check_list_box_insert_items
+    public :: wx_check_list_box_insert_strings
     public :: wx_check_list_box_set
+    public :: wx_check_list_box_set_strings
     public :: wx_check_list_box_clear
     public :: wx_check_list_box_delete_2
     public :: wx_check_list_box_is_sorted
@@ -272,6 +278,24 @@ contains
         result_value = wxItemContainer_AppendItems(self%ptr, count, items)
     end function wx_check_list_box_append_items
 
+    function wx_check_list_box_append_items_with_data(self, count, items, data) result(result_value)
+        class(wxchecklistbox_t), intent(in) :: self
+        integer(c_int), intent(in) :: count
+        type(c_ptr), intent(in), value :: items
+        type(c_ptr), intent(in), value :: data
+        integer(c_int) :: result_value
+        result_value = wxItemContainer_AppendItemsWithData(self%ptr, count, items, data)
+    end function wx_check_list_box_append_items_with_data
+
+    function wx_check_list_box_append_items_with_client_object(self, count, items, clientobjects) result(result_value)
+        class(wxchecklistbox_t), intent(in) :: self
+        integer(c_int), intent(in) :: count
+        type(c_ptr), intent(in), value :: items
+        type(c_ptr), intent(in), value :: clientobjects
+        integer(c_int) :: result_value
+        result_value = wxItemContainer_AppendItemsWithClientObject(self%ptr, count, items, clientobjects)
+    end function wx_check_list_box_append_items_with_client_object
+
     function wx_check_list_box_insert(self, item, pos) result(result_value)
         class(wxchecklistbox_t), intent(in) :: self
         character(len=*), intent(in) :: item
@@ -292,12 +316,49 @@ contains
         result_value = wxItemContainer_InsertItems(self%ptr, count, items, pos)
     end function wx_check_list_box_insert_items
 
+    subroutine wx_check_list_box_insert_strings(self, arg, pos)
+        class(wxchecklistbox_t), intent(in) :: self
+        character(len=*), intent(in) :: arg(:)
+        integer(c_int), intent(in) :: pos
+        integer :: arg_count, arg_index, arg_maxlen
+        character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
+        type(c_ptr), allocatable, target :: arg_ptrs(:)
+        arg_count = int(size(arg), c_int)
+        arg_maxlen = 1
+        if (arg_count > 0) arg_maxlen = maxval(len_trim(arg)) + 1
+        allocate(character(len=arg_maxlen) :: arg_buffer(max(1, arg_count)))
+        allocate(arg_ptrs(max(1, arg_count)))
+        do arg_index = 1, arg_count
+            arg_buffer(arg_index) = trim(arg(arg_index)) // c_null_char
+            arg_ptrs(arg_index) = c_loc(arg_buffer(arg_index))
+        end do
+        call wxItemContainer_InsertStrings(self%ptr, arg_count, c_loc(arg_ptrs), pos)
+    end subroutine wx_check_list_box_insert_strings
+
     subroutine wx_check_list_box_set(self, count, items)
         class(wxchecklistbox_t), intent(in) :: self
         integer(c_int), intent(in) :: count
         type(c_ptr), intent(in), value :: items
         call wxItemContainer_Set(self%ptr, count, items)
     end subroutine wx_check_list_box_set
+
+    subroutine wx_check_list_box_set_strings(self, arg)
+        class(wxchecklistbox_t), intent(in) :: self
+        character(len=*), intent(in) :: arg(:)
+        integer :: arg_count, arg_index, arg_maxlen
+        character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
+        type(c_ptr), allocatable, target :: arg_ptrs(:)
+        arg_count = int(size(arg), c_int)
+        arg_maxlen = 1
+        if (arg_count > 0) arg_maxlen = maxval(len_trim(arg)) + 1
+        allocate(character(len=arg_maxlen) :: arg_buffer(max(1, arg_count)))
+        allocate(arg_ptrs(max(1, arg_count)))
+        do arg_index = 1, arg_count
+            arg_buffer(arg_index) = trim(arg(arg_index)) // c_null_char
+            arg_ptrs(arg_index) = c_loc(arg_buffer(arg_index))
+        end do
+        call wxItemContainer_SetStrings(self%ptr, arg_count, c_loc(arg_ptrs))
+    end subroutine wx_check_list_box_set_strings
 
     subroutine wx_check_list_box_clear(self)
         class(wxchecklistbox_t), intent(in) :: self

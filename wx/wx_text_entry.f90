@@ -15,10 +15,10 @@ module wx_text_entry
         wxTextEntry_GetValue, wxTextEntry_HasSelection, wxTextEntry_IsEditable,  &
         wxTextEntry_IsEmpty, wxTextEntry_Paste, wxTextEntry_Redo, wxTextEntry_Remove,  &
         wxTextEntry_RemoveSelection, wxTextEntry_Replace, wxTextEntry_SelectAll,  &
-        wxTextEntry_SelectNone, wxTextEntry_SetEditable, wxTextEntry_SetHint,  &
-        wxTextEntry_SetInsertionPoint, wxTextEntry_SetInsertionPointEnd, wxTextEntry_SetMargins,  &
-        wxTextEntry_SetMaxLength, wxTextEntry_SetSelection, wxTextEntry_SetValue, wxTextEntry_Undo,  &
-        wxTextEntry_WriteText
+        wxTextEntry_SelectNone, wxTextEntry_SetCompleter, wxTextEntry_SetEditable,  &
+        wxTextEntry_SetHint, wxTextEntry_SetInsertionPoint, wxTextEntry_SetInsertionPointEnd,  &
+        wxTextEntry_SetMargins, wxTextEntry_SetMaxLength, wxTextEntry_SetSelection,  &
+        wxTextEntry_SetValue, wxTextEntry_Undo, wxTextEntry_WriteText
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -70,6 +70,7 @@ module wx_text_entry
     public :: wx_text_entry_auto_complete_file_names
     public :: wx_text_entry_auto_complete_directories
     public :: wx_text_entry_auto_complete_completer
+    public :: wx_text_entry_set_completer
 
 contains
 
@@ -381,5 +382,11 @@ contains
         logical :: result_value
         result_value = (wxTextEntry_AutoCompleteCompleter(self%ptr, completer%ptr) /= 0)
     end function wx_text_entry_auto_complete_completer
+
+    subroutine wx_text_entry_set_completer(self, completer)
+        class(wxtextentry_t), intent(in) :: self
+        class(wxtextcompletersimple_t), intent(in) :: completer
+        call wxTextEntry_SetCompleter(self%ptr, completer%ptr)
+    end subroutine wx_text_entry_set_completer
 
 end module wx_text_entry

@@ -57,7 +57,7 @@ contains
 
     function wx_file_data_object_get_filenames(self, list, capacity) result(result_value)
         class(wxfiledataobject_t), intent(in) :: self
-        type(c_ptr), dimension(:), intent(out), target :: list
+        type(c_ptr), dimension(:), intent(out), contiguous, target :: list
         integer(c_int), intent(in) :: capacity
         integer(c_int) :: result_value
         result_value = FileDataObject_GetFilenames(self%ptr, c_loc(list), capacity)

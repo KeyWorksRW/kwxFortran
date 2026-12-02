@@ -54,7 +54,8 @@ contains
         type(c_ptr) :: backend_ptr
         type(wxwebsession_t) :: result_object
         backend_ptr = to_wxstring(backend)
-        result_object = wxwebsession_from_ptr(wxWebSession_New(backend_ptr), .true.)
+        result_object%ptr = wxWebSession_New(backend_ptr)
+        result_object%owned = .true.
         call wxString_Delete(backend_ptr)
     end function wx_web_session_new
 

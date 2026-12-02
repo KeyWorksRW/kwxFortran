@@ -10,11 +10,11 @@ module wx_radio_box
         wxRadioBox_GetStringSelection, wxRadioBox_HasToolTips, wxRadioBox_IsItemEnabled,  &
         wxRadioBox_IsItemShown, wxRadioBox_Number, wxRadioBox_SetItemHelpText,  &
         wxRadioBox_SetItemLabel, wxRadioBox_SetItemToolTip, wxRadioBox_SetNumberOfRowsOrCols,  &
-        wxRadioBox_SetSelection, wxRadioBox_SetStringSelection, wxRadioBox_Show, wxRadioBox_ShowItem
+        wxRadioBox_SetSelection, wxRadioBox_SetString, wxRadioBox_SetStringSelection,  &
+        wxRadioBox_Show, wxRadioBox_ShowItem
     use kwxffi_core, only: wxItemContainerImmutable_FindString, wxItemContainerImmutable_GetString,  &
         wxItemContainerImmutable_GetStrings, wxItemContainerImmutable_IsEmpty,  &
-        wxItemContainerImmutable_Select, wxItemContainerImmutable_SetString,  &
-        wxItemContainerImmutable_SetStringSelection
+        wxItemContainerImmutable_Select, wxItemContainerImmutable_SetStringSelection
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring, from_cstring, free_cstring
     implicit none
@@ -45,10 +45,10 @@ module wx_radio_box
     public :: wx_radio_box_is_item_enabled
     public :: wx_radio_box_is_item_shown
     public :: wx_radio_box_get_count
+    public :: wx_radio_box_set_string
     public :: wx_radio_box_is_empty
     public :: wx_radio_box_get_string
     public :: wx_radio_box_get_strings
-    public :: wx_radio_box_set_string
     public :: wx_radio_box_find_string_2
     public :: wx_radio_box_set_string_selection_2
     public :: wx_radio_box_select
@@ -274,6 +274,16 @@ contains
         result_value = wxRadioBox_GetCount(self%ptr)
     end function wx_radio_box_get_count
 
+    subroutine wx_radio_box_set_string(self, item, label)
+        class(wxradiobox_t), intent(in) :: self
+        integer(c_int), intent(in) :: item
+        character(len=*), intent(in) :: label
+        type(c_ptr) :: label_ptr
+        label_ptr = to_wxstring(label)
+        call wxRadioBox_SetString(self%ptr, item, label_ptr)
+        call wxString_Delete(label_ptr)
+    end subroutine wx_radio_box_set_string
+
     function wx_radio_box_is_empty(self) result(result_value)
         class(wxradiobox_t), intent(in) :: self
         logical :: result_value
@@ -295,16 +305,6 @@ contains
         type(wxarraystring_t) :: result_object
         result_object = wxarraystring_from_ptr(wxItemContainerImmutable_GetStrings(self%ptr), .true.)
     end function wx_radio_box_get_strings
-
-    subroutine wx_radio_box_set_string(self, n, text)
-        class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
-        character(len=*), intent(in) :: text
-        type(c_ptr) :: text_ptr
-        text_ptr = to_wxstring(text)
-        call wxItemContainerImmutable_SetString(self%ptr, n, text_ptr)
-        call wxString_Delete(text_ptr)
-    end subroutine wx_radio_box_set_string
 
     function wx_radio_box_find_string_2(self, text, casesensitive) result(result_value)
         class(wxradiobox_t), intent(in) :: self

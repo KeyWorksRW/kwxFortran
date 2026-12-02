@@ -5,23 +5,25 @@ module wx_tool_bar
     use kwx_types_controls, only: wxcontrol_from_ptr, wxcontrol_t, wxmenu_from_ptr, wxmenu_t,  &
         wxsize_from_ptr, wxsize_t, wxtoolbar_from_ptr, wxtoolbar_t, wxtoolbartoolbase_from_ptr,  &
         wxtoolbartoolbase_t, wxwindow_from_ptr, wxwindow_t
-    use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t
+    use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t, wxbitmapbundle_from_ptr,  &
+        wxbitmapbundle_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_window, only: wxToolBar_AddCheckTool, wxToolBar_AddControl, wxToolBar_AddRadioTool,  &
-        wxToolBar_AddSeparator, wxToolBar_AddStretchableSpace, wxToolBar_AddTool,  &
-        wxToolBar_AddTool2, wxToolBar_ClearTools, wxToolBar_Create, wxToolBar_Delete,  &
-        wxToolBar_DeleteTool, wxToolBar_DeleteToolByPos, wxToolBar_EnableTool, wxToolBar_FindById,  &
-        wxToolBar_FindControl, wxToolBar_FindToolForPosition, wxToolBar_GetDirection,  &
-        wxToolBar_GetMargins, wxToolBar_GetMaxCols, wxToolBar_GetMaxRows,  &
-        wxToolBar_GetToolBitmapSize, wxToolBar_GetToolByPos, wxToolBar_GetToolClientData,  &
-        wxToolBar_GetToolEnabled, wxToolBar_GetToolLongHelp, wxToolBar_GetToolMargins,  &
-        wxToolBar_GetToolPacking, wxToolBar_GetToolPos, wxToolBar_GetToolSeparation,  &
-        wxToolBar_GetToolShortHelp, wxToolBar_GetToolSize, wxToolBar_GetToolState,  &
-        wxToolBar_GetToolsCount, wxToolBar_InsertControl, wxToolBar_InsertSeparator,  &
-        wxToolBar_InsertStretchableSpace, wxToolBar_InsertTool, wxToolBar_IsVertical,  &
-        wxToolBar_OnLeftClick, wxToolBar_OnMouseEnter, wxToolBar_OnRightClick, wxToolBar_Realize,  &
-        wxToolBar_RemoveTool, wxToolBar_SetDropdownMenu, wxToolBar_SetMargins,  &
-        wxToolBar_SetMaxRowsCols, wxToolBar_SetRows, wxToolBar_SetToggle,  &
+    use kwxffi_window, only: wxToolBar_AddCheckTool, wxToolBar_AddControl,  &
+        wxToolBar_AddDetachedTool, wxToolBar_AddRadioTool, wxToolBar_AddSeparator,  &
+        wxToolBar_AddStretchableSpace, wxToolBar_AddTool, wxToolBar_AddTool2,  &
+        wxToolBar_AddToolBundle, wxToolBar_ClearTools, wxToolBar_Create, wxToolBar_Delete,  &
+        wxToolBar_DeleteDetachedTool, wxToolBar_DeleteTool, wxToolBar_DeleteToolByPos,  &
+        wxToolBar_EnableTool, wxToolBar_FindById, wxToolBar_FindControl,  &
+        wxToolBar_FindToolForPosition, wxToolBar_GetDirection, wxToolBar_GetMargins,  &
+        wxToolBar_GetMaxCols, wxToolBar_GetMaxRows, wxToolBar_GetToolBitmapSize,  &
+        wxToolBar_GetToolByPos, wxToolBar_GetToolClientData, wxToolBar_GetToolEnabled,  &
+        wxToolBar_GetToolLongHelp, wxToolBar_GetToolMargins, wxToolBar_GetToolPacking,  &
+        wxToolBar_GetToolPos, wxToolBar_GetToolSeparation, wxToolBar_GetToolShortHelp,  &
+        wxToolBar_GetToolSize, wxToolBar_GetToolState, wxToolBar_GetToolsCount,  &
+        wxToolBar_InsertControl, wxToolBar_InsertSeparator, wxToolBar_InsertStretchableSpace,  &
+        wxToolBar_InsertTool, wxToolBar_IsVertical, wxToolBar_OnLeftClick, wxToolBar_OnMouseEnter,  &
+        wxToolBar_OnRightClick, wxToolBar_Realize, wxToolBar_RemoveTool, wxToolBar_SetDropdownMenu,  &
+        wxToolBar_SetMargins, wxToolBar_SetMaxRowsCols, wxToolBar_SetRows, wxToolBar_SetToggle,  &
         wxToolBar_SetToolBitmapSize, wxToolBar_SetToolClientData, wxToolBar_SetToolDisabledBitmap,  &
         wxToolBar_SetToolLongHelp, wxToolBar_SetToolNormalBitmap, wxToolBar_SetToolPacking,  &
         wxToolBar_SetToolSeparation, wxToolBar_SetToolShortHelp, wxToolBar_ToggleTool
@@ -43,9 +45,11 @@ module wx_tool_bar
     public :: wx_tool_bar_add_control
     public :: wx_tool_bar_add_separator
     public :: wx_tool_bar_add_tool
+    public :: wx_tool_bar_add_tool_bundle
     public :: wx_tool_bar_create
     public :: wx_tool_bar_delete
     public :: wx_tool_bar_delete_tool
+    public :: wx_tool_bar_delete_detached_tool
     public :: wx_tool_bar_delete_tool_by_pos
     public :: wx_tool_bar_enable_tool
     public :: wx_tool_bar_get_margins
@@ -61,6 +65,7 @@ module wx_tool_bar
     public :: wx_tool_bar_insert_separator
     public :: wx_tool_bar_realize
     public :: wx_tool_bar_remove_tool
+    public :: wx_tool_bar_add_detached_tool
     public :: wx_tool_bar_set_margins
     public :: wx_tool_bar_set_tool_bitmap_size
     public :: wx_tool_bar_set_tool_client_data
@@ -176,11 +181,15 @@ contains
         call wxToolBar_OnMouseEnter(self%ptr, toolid)
     end subroutine wx_tool_bar_on_mouse_enter
 
-    function wx_tool_bar_add_control(self, ctrl) result(result_value)
+    function wx_tool_bar_add_control(self, ctrl, label) result(result_object)
         class(wxtoolbar_t), intent(in) :: self
         class(wxcontrol_t), intent(in) :: ctrl
-        logical :: result_value
-        result_value = (wxToolBar_AddControl(self%ptr, ctrl%ptr) /= 0)
+        character(len=*), intent(in) :: label
+        type(c_ptr) :: label_ptr
+        type(wxtoolbartoolbase_t) :: result_object
+        label_ptr = to_wxstring(label)
+        result_object = wxtoolbartoolbase_from_ptr(wxToolBar_AddControl(self%ptr, ctrl%ptr, label_ptr), .false.)
+        call wxString_Delete(label_ptr)
     end function wx_tool_bar_add_control
 
     function wx_tool_bar_add_separator(self) result(result_object)
@@ -212,6 +221,29 @@ contains
         call wxString_Delete(longhelp_ptr)
     end function wx_tool_bar_add_tool
 
+    function wx_tool_bar_add_tool_bundle(self, toolid, label, bitmap, bmpdisabled, kind, shorthelp, longhelp, data) result(result_object)
+        class(wxtoolbar_t), intent(in) :: self
+        integer(c_int), intent(in) :: toolid
+        character(len=*), intent(in) :: label
+        class(wxbitmapbundle_t), intent(in) :: bitmap
+        class(wxbitmapbundle_t), intent(in) :: bmpdisabled
+        integer(c_int), intent(in) :: kind
+        character(len=*), intent(in) :: shorthelp
+        character(len=*), intent(in) :: longhelp
+        class(wxobject_t), intent(in) :: data
+        type(c_ptr) :: label_ptr
+        type(c_ptr) :: shorthelp_ptr
+        type(c_ptr) :: longhelp_ptr
+        type(wxtoolbartoolbase_t) :: result_object
+        label_ptr = to_wxstring(label)
+        shorthelp_ptr = to_wxstring(shorthelp)
+        longhelp_ptr = to_wxstring(longhelp)
+        result_object = wxtoolbartoolbase_from_ptr(wxToolBar_AddToolBundle(self%ptr, toolid, label_ptr, bitmap%ptr, bmpdisabled%ptr, kind, shorthelp_ptr, longhelp_ptr, data%ptr), .false.)
+        call wxString_Delete(label_ptr)
+        call wxString_Delete(shorthelp_ptr)
+        call wxString_Delete(longhelp_ptr)
+    end function wx_tool_bar_add_tool_bundle
+
     function wx_tool_bar_create(parent, id, left, top, width, height, style) result(result_object)
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -240,6 +272,12 @@ contains
         logical :: result_value
         result_value = (wxToolBar_DeleteTool(self%ptr, id) /= 0)
     end function wx_tool_bar_delete_tool
+
+    subroutine wx_tool_bar_delete_detached_tool(self, tool)
+        class(wxtoolbar_t), intent(in) :: self
+        class(wxtoolbartoolbase_t), intent(in) :: tool
+        call wxToolBar_DeleteDetachedTool(self%ptr, tool%ptr)
+    end subroutine wx_tool_bar_delete_detached_tool
 
     function wx_tool_bar_delete_tool_by_pos(self, pos) result(result_value)
         class(wxtoolbar_t), intent(in) :: self
@@ -345,6 +383,13 @@ contains
         type(wxtoolbartoolbase_t) :: result_object
         result_object = wxtoolbartoolbase_from_ptr(wxToolBar_RemoveTool(self%ptr, id), .false.)
     end function wx_tool_bar_remove_tool
+
+    function wx_tool_bar_add_detached_tool(self, tool) result(result_object)
+        class(wxtoolbar_t), intent(in) :: self
+        class(wxtoolbartoolbase_t), intent(in) :: tool
+        type(wxtoolbartoolbase_t) :: result_object
+        result_object = wxtoolbartoolbase_from_ptr(wxToolBar_AddDetachedTool(self%ptr, tool%ptr), .false.)
+    end function wx_tool_bar_add_detached_tool
 
     subroutine wx_tool_bar_set_margins(self, x, y)
         class(wxtoolbar_t), intent(in) :: self

@@ -114,7 +114,8 @@ contains
         class(wxrect_t), intent(in) :: outtabrect
         class(wxrect_t), intent(in) :: outbuttonrect
         integer(c_int), intent(out), target :: xextent
-        call wxAuiDefaultTabArt_DrawTab(self%ptr, dc%ptr, window%ptr, pane%ptr, inrect%ptr, closebuttonstate, outtabrect%ptr, outbuttonrect%ptr, c_loc(xextent))
+        call wxAuiDefaultTabArt_DrawTab(self%ptr, dc%ptr, window%ptr, pane%ptr, inrect%ptr, closebuttonstate, outtabrect%ptr, outbuttonrect%ptr,  &
+            c_loc(xextent))
     end subroutine wx_aui_default_tab_art_draw_tab
 
     subroutine wx_aui_default_tab_art_draw_button(self, dc, window, inrect, bitmapid, buttonstate, orientation, outrect)
@@ -147,7 +148,8 @@ contains
         type(c_ptr) :: caption_ptr
         type(wxsize_t) :: result_object
         caption_ptr = to_wxstring(caption)
-        result_object = wxsize_from_ptr(wxAuiDefaultTabArt_GetTabSize(self%ptr, dc%ptr, window%ptr, caption_ptr, bitmap%ptr, merge(1_c_int, 0_c_int, active), closebuttonstate, c_loc(xextent)), .true.)
+        result_object = wxsize_from_ptr(wxAuiDefaultTabArt_GetTabSize(self%ptr, dc%ptr, window%ptr, caption_ptr, bitmap%ptr, merge(1_c_int, 0_c_int, active),  &
+            closebuttonstate, c_loc(xextent)), .true.)
         call wxString_Delete(caption_ptr)
     end function wx_aui_default_tab_art_get_tab_size
 

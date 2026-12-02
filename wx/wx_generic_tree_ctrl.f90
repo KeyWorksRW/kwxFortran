@@ -893,7 +893,8 @@ contains
         integer(c_int), intent(in) :: xpos
         integer(c_int), intent(in) :: ypos
         logical, intent(in) :: norefresh
-        call wxGenericTreeCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int, norefresh))
+        call wxGenericTreeCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int,  &
+            norefresh))
     end subroutine wx_generic_tree_ctrl_set_scrollbars
 
     subroutine wx_generic_tree_ctrl_enable_scrolling(self, x_scrolling, y_scrolling)

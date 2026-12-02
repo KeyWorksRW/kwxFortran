@@ -12,8 +12,8 @@ module wx_generic_dir_ctrl
         wxGenericDirCtrl_GetRootId, wxGenericDirCtrl_GetShowHidden, wxGenericDirCtrl_GetTreeCtrl,  &
         wxGenericDirCtrl_Init, wxGenericDirCtrl_ReCreateTree, wxGenericDirCtrl_SelectPath,  &
         wxGenericDirCtrl_SelectPaths, wxGenericDirCtrl_SetDefaultPath, wxGenericDirCtrl_SetFilter,  &
-        wxGenericDirCtrl_SetFilterIndex, wxGenericDirCtrl_SetPath, wxGenericDirCtrl_SetupSections,  &
-        wxGenericDirCtrl_ShowHidden, wxGenericDirCtrl_UnselectAll
+        wxGenericDirCtrl_SetFilterIndex, wxGenericDirCtrl_SetFlags, wxGenericDirCtrl_SetPath,  &
+        wxGenericDirCtrl_SetupSections, wxGenericDirCtrl_ShowHidden, wxGenericDirCtrl_UnselectAll
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -39,6 +39,7 @@ module wx_generic_dir_ctrl
     public :: wx_generic_dir_ctrl_set_filter
     public :: wx_generic_dir_ctrl_set_filter_index
     public :: wx_generic_dir_ctrl_set_path
+    public :: wx_generic_dir_ctrl_set_flags
     public :: wx_generic_dir_ctrl_show_hidden
     public :: wx_generic_dir_ctrl_unselect_all
     public :: wx_generic_dir_ctrl_get_path_for_item
@@ -214,6 +215,12 @@ contains
         call wxGenericDirCtrl_SetPath(self%ptr, path_ptr)
         call wxString_Delete(path_ptr)
     end subroutine wx_generic_dir_ctrl_set_path
+
+    subroutine wx_generic_dir_ctrl_set_flags(self, flags)
+        class(wxgenericdirctrl_t), intent(in) :: self
+        integer(c_long), intent(in) :: flags
+        call wxGenericDirCtrl_SetFlags(self%ptr, flags)
+    end subroutine wx_generic_dir_ctrl_set_flags
 
     subroutine wx_generic_dir_ctrl_show_hidden(self, show)
         class(wxgenericdirctrl_t), intent(in) :: self

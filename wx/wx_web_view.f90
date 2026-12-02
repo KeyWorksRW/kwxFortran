@@ -178,7 +178,8 @@ contains
         type(wxwebview_t) :: result_object
         url_ptr = to_wxstring(url)
         backend_ptr = to_wxstring(backend)
-        result_object = wxwebview_from_ptr(wxWebView_New(parent%ptr, id, url_ptr, x, y, width, height, backend_ptr, style), .false.)
+        result_object%ptr = wxWebView_New(parent%ptr, id, url_ptr, x, y, width, height, backend_ptr, style)
+        result_object%owned = .true.
         call wxString_Delete(url_ptr)
         call wxString_Delete(backend_ptr)
     end function wx_web_view_new

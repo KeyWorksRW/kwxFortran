@@ -33,17 +33,27 @@ contains
     function wx_image_list_add_bitmap(self, bitmap, mask) result(result_value)
         class(wximagelist_t), intent(in) :: self
         class(wxbitmap_t), intent(in) :: bitmap
-        class(wxbitmap_t), intent(in) :: mask
+        class(wxbitmap_t), intent(in), optional :: mask
+        type(c_ptr) :: mask_ptr
         integer(c_int) :: result_value
-        result_value = wxImageList_AddBitmap(self%ptr, bitmap%ptr, mask%ptr)
+        mask_ptr = c_null_ptr
+        if (present(mask)) then
+            mask_ptr = mask%ptr
+        end if
+        result_value = wxImageList_AddBitmap(self%ptr, bitmap%ptr, mask_ptr)
     end function wx_image_list_add_bitmap
 
     function wx_image_list_add(self, bitmap, mask) result(result_value)
         class(wximagelist_t), intent(in) :: self
         class(wxbitmap_t), intent(in) :: bitmap
-        class(wxbitmap_t), intent(in) :: mask
+        class(wxbitmap_t), intent(in), optional :: mask
+        type(c_ptr) :: mask_ptr
         integer(c_int) :: result_value
-        result_value = wxImageList_Add(self%ptr, bitmap%ptr, mask%ptr)
+        mask_ptr = c_null_ptr
+        if (present(mask)) then
+            mask_ptr = mask%ptr
+        end if
+        result_value = wxImageList_Add(self%ptr, bitmap%ptr, mask_ptr)
     end function wx_image_list_add
 
     function wx_image_list_add_icon(self, icon) result(result_value)
@@ -123,9 +133,14 @@ contains
         class(wximagelist_t), intent(in) :: self
         integer(c_int), intent(in) :: index
         class(wxbitmap_t), intent(in) :: bitmap
-        class(wxbitmap_t), intent(in) :: mask
+        class(wxbitmap_t), intent(in), optional :: mask
+        type(c_ptr) :: mask_ptr
         logical :: result_value
-        result_value = (wxImageList_Replace(self%ptr, index, bitmap%ptr, mask%ptr) /= 0)
+        mask_ptr = c_null_ptr
+        if (present(mask)) then
+            mask_ptr = mask%ptr
+        end if
+        result_value = (wxImageList_Replace(self%ptr, index, bitmap%ptr, mask_ptr) /= 0)
     end function wx_image_list_replace
 
     function wx_image_list_replace_icon(self, index, icon) result(result_value)

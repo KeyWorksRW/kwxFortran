@@ -6,7 +6,7 @@ module wx_colour_picker_ctrl
         wxwindow_from_ptr, wxwindow_t
     use kwx_types_gdi, only: wxcolour_from_ptr, wxcolour_t
     use kwxffi_controls, only: wxColourPickerCtrl_Create, wxColourPickerCtrl_GetColour,  &
-        wxColourPickerCtrl_OnColourChange, wxColourPickerCtrl_SetColour,  &
+        wxColourPickerCtrl_New, wxColourPickerCtrl_OnColourChange, wxColourPickerCtrl_SetColour,  &
         wxColourPickerCtrl_SetColour2, wxColourPickerCtrl_SetFocusIgnoringChildren,  &
         wxColourPickerCtrl_UpdatePickerFromTextCtrl, wxColourPickerCtrl_UpdateTextCtrlFromPicker
     use kwxffi_string, only: wxString_Delete
@@ -22,6 +22,7 @@ module wx_colour_picker_ctrl
     public :: wx_colour_picker_ctrl_update_text_ctrl_from_picker
     public :: wx_colour_picker_ctrl_on_colour_change
     public :: wx_colour_picker_ctrl_set_focus_ignoring_children
+    public :: wx_colour_picker_ctrl_new
 
 contains
 
@@ -86,5 +87,19 @@ contains
         class(wxcolourpickerctrl_t), intent(in) :: self
         call wxColourPickerCtrl_SetFocusIgnoringChildren(self%ptr)
     end subroutine wx_colour_picker_ctrl_set_focus_ignoring_children
+
+    function wx_colour_picker_ctrl_new(parent, id, col, x, y, width, height, style) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        class(wxcolour_t), intent(in) :: col
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_long), intent(in) :: style
+        type(wxcolourpickerctrl_t) :: result_object
+        result_object%ptr = wxColourPickerCtrl_New(parent%ptr, id, col%ptr, x, y, width, height, style)
+        result_object%owned = .true.
+    end function wx_colour_picker_ctrl_new
 
 end module wx_colour_picker_ctrl

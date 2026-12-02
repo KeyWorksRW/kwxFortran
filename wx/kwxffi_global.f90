@@ -1942,6 +1942,11 @@ module kwxffi_global
       import :: c_int
     end function
 
+    integer(c_int) function wxEVT_UPDATE_UI_RANGE() &
+        bind(C, name='exp_wxEVT_UPDATE_UI_RANGE')
+      import :: c_int
+    end function
+
     integer(c_int) function wxEVT_USER_FIRST() &
         bind(C, name='exp_wxEVT_USER_FIRST')
       import :: c_int
@@ -2728,6 +2733,75 @@ module kwxffi_global
 
     integer(c_int) function GridActivationShowEditor() &
         bind(C, name='expGridActivationShowEditor')
+      import :: c_int
+    end function
+
+    ! LOG_Debug renamed to LOG_Debug_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Debug_FLAG() &
+        bind(C, name='expLOG_Debug')
+      import :: c_int
+    end function
+
+    ! LOG_Error renamed to LOG_Error_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Error_FLAG() &
+        bind(C, name='expLOG_Error')
+      import :: c_int
+    end function
+
+    integer(c_int) function LOG_FatalError() &
+        bind(C, name='expLOG_FatalError')
+      import :: c_int
+    end function
+
+    ! LOG_Info renamed to LOG_Info_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Info_FLAG() &
+        bind(C, name='expLOG_Info')
+      import :: c_int
+    end function
+
+    integer(c_int) function LOG_Max() &
+        bind(C, name='expLOG_Max')
+      import :: c_int
+    end function
+
+    ! LOG_Message renamed to LOG_Message_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Message_FLAG() &
+        bind(C, name='expLOG_Message')
+      import :: c_int
+    end function
+
+    integer(c_int) function LOG_Progress() &
+        bind(C, name='expLOG_Progress')
+      import :: c_int
+    end function
+
+    ! LOG_Status renamed to LOG_Status_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Status_FLAG() &
+        bind(C, name='expLOG_Status')
+      import :: c_int
+    end function
+
+    ! LOG_Trace renamed to LOG_Trace_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Trace_FLAG() &
+        bind(C, name='expLOG_Trace')
+      import :: c_int
+    end function
+
+    integer(c_int) function LOG_User() &
+        bind(C, name='expLOG_User')
+      import :: c_int
+    end function
+
+    ! LOG_Warning renamed to LOG_Warning_FLAG:
+    ! Fortran identifiers are case-insensitive.
+    integer(c_int) function LOG_Warning_FLAG() &
+        bind(C, name='expLOG_Warning')
       import :: c_int
     end function
 
@@ -14085,6 +14159,11 @@ module kwxffi_global
       import :: c_int
     end function
 
+    integer(c_int) function wxSL_TICKS() &
+        bind(C, name='expwxSL_TICKS')
+      import :: c_int
+    end function
+
     integer(c_int) function wxSL_TOP() &
         bind(C, name='expwxSL_TOP')
       import :: c_int
@@ -17987,6 +18066,13 @@ module kwxffi_global
       type(c_ptr), value :: class_info
     end function
 
+    type(c_ptr) function wxDynamicCast(obj, class_name) &
+        bind(C, name='wxDynamicCast')
+      import :: c_ptr
+      type(c_ptr), value :: obj
+      type(c_ptr), value :: class_name
+    end function
+
     type(c_ptr) function wxGetApp() &
         bind(C, name='wxGetApp')
       import :: c_ptr
@@ -18416,6 +18502,27 @@ module kwxffi_global
       type(c_ptr), value :: validator
       real(c_double), value :: min
       real(c_double), value :: max
+    end subroutine
+
+    type(c_ptr) function wxFloatingPointValidatorFloat_Create(value_, style) &
+        bind(C, name='wxFloatingPointValidatorFloat_Create')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: value_
+      integer(c_int), value :: style
+    end function
+
+    subroutine wxFloatingPointValidatorFloat_SetPrecision(validator, precision) &
+        bind(C, name='wxFloatingPointValidatorFloat_SetPrecision')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: validator
+      integer(c_int), value :: precision
+    end subroutine
+
+    subroutine wxFloatingPointValidatorFloat_SetFactor(validator, factor) &
+        bind(C, name='wxFloatingPointValidatorFloat_SetFactor')
+      import :: c_double, c_ptr
+      type(c_ptr), value :: validator
+      real(c_double), value :: factor
     end subroutine
 
     subroutine wxMutexGuiEnter() &

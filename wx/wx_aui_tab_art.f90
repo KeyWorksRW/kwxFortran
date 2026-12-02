@@ -76,7 +76,8 @@ contains
         class(wxrect_t), intent(in) :: outtabrect
         class(wxrect_t), intent(in) :: outbuttonrect
         integer(c_int), intent(out), target :: x_extent
-        call wxAuiTabArt_DrawTab(self%ptr, dc%ptr, window%ptr, page%ptr, rect%ptr, close_button_state, outtabrect%ptr, outbuttonrect%ptr, c_loc(x_extent))
+        call wxAuiTabArt_DrawTab(self%ptr, dc%ptr, window%ptr, page%ptr, rect%ptr, close_button_state, outtabrect%ptr, outbuttonrect%ptr,  &
+            c_loc(x_extent))
     end subroutine wx_aui_tab_art_draw_tab
 
     function wx_aui_tab_art_get_best_tab_ctrl_size(self, window, pages, width, height) result(result_value)
@@ -107,7 +108,8 @@ contains
         type(c_ptr) :: caption_ptr
         type(wxsize_t) :: result_object
         caption_ptr = to_wxstring(caption)
-        result_object = wxsize_from_ptr(wxAuiTabArt_GetTabSize(self%ptr, dc%ptr, window%ptr, caption_ptr, bitmap%ptr, merge(1_c_int, 0_c_int, active), close_button_state, c_loc(x_extent)), .true.)
+        result_object = wxsize_from_ptr(wxAuiTabArt_GetTabSize(self%ptr, dc%ptr, window%ptr, caption_ptr, bitmap%ptr, merge(1_c_int, 0_c_int, active), close_button_state,  &
+            c_loc(x_extent)), .true.)
         call wxString_Delete(caption_ptr)
     end function wx_aui_tab_art_get_tab_size
 

@@ -8,10 +8,10 @@ module wx_bitmap_bundle
     use kwxffi_gdi, only: wxBitmapBundle_Clear, wxBitmapBundle_CreateDefault,  &
         wxBitmapBundle_CreateFromBase64, wxBitmapBundle_CreateFromData,  &
         wxBitmapBundle_CreateFromSVGBase64, wxBitmapBundle_Delete, wxBitmapBundle_FromBitmaps,  &
-        wxBitmapBundle_FromFiles, wxBitmapBundle_FromFilesPath, wxBitmapBundle_FromResources,  &
-        wxBitmapBundle_FromSVG, wxBitmapBundle_FromSVGFile, wxBitmapBundle_GetBitmap,  &
-        wxBitmapBundle_GetDefaultSize, wxBitmapBundle_GetIcon, wxBitmapBundle_GetImpl,  &
-        wxBitmapBundle_GetPreferredBitmapSizeAtScale, wxBitmapBundle_IsOk,  &
+        wxBitmapBundle_FromFiles, wxBitmapBundle_FromFilesPath, wxBitmapBundle_FromImplFactory,  &
+        wxBitmapBundle_FromResources, wxBitmapBundle_FromSVG, wxBitmapBundle_FromSVGFile,  &
+        wxBitmapBundle_GetBitmap, wxBitmapBundle_GetDefaultSize, wxBitmapBundle_GetIcon,  &
+        wxBitmapBundle_GetImpl, wxBitmapBundle_GetPreferredBitmapSizeAtScale, wxBitmapBundle_IsOk,  &
         wxBitmapBundle_MakeDisabled
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
@@ -37,6 +37,7 @@ module wx_bitmap_bundle
     public :: wx_bitmap_bundle_get_impl
     public :: wx_bitmap_bundle_get_preferred_bitmap_size_at_scale
     public :: wx_bitmap_bundle_make_disabled
+    public :: wx_bitmap_bundle_from_impl_factory
 
 contains
 
@@ -196,5 +197,12 @@ contains
         type(wxbitmapbundle_t) :: result_object
         result_object = wxbitmapbundle_from_ptr(wxBitmapBundle_MakeDisabled(self%ptr), .true.)
     end function wx_bitmap_bundle_make_disabled
+
+    function wx_bitmap_bundle_from_impl_factory(callbacks_2, userdata) result(result_object)
+        type(c_ptr), intent(in), value :: callbacks_2
+        type(c_ptr), intent(in), value :: userdata
+        type(wxbitmapbundle_t) :: result_object
+        result_object = wxbitmapbundle_from_ptr(wxBitmapBundle_FromImplFactory(callbacks_2, userdata), .false.)
+    end function wx_bitmap_bundle_from_impl_factory
 
 end module wx_bitmap_bundle

@@ -94,17 +94,17 @@ module wx_window
         wxWindow_SetHelpText, wxWindow_SetId, wxWindow_SetInitialSize, wxWindow_SetLabel,  &
         wxWindow_SetLayoutDirection, wxWindow_SetMaxClientSize, wxWindow_SetMaxSize,  &
         wxWindow_SetMinClientSize, wxWindow_SetMinSize, wxWindow_SetName,  &
-        wxWindow_SetOwnBackgroundColour, wxWindow_SetOwnFont, wxWindow_SetOwnForegroundColour,  &
-        wxWindow_SetPalette, wxWindow_SetParent, wxWindow_SetPosition, wxWindow_SetScrollPos,  &
-        wxWindow_SetScrollbar, wxWindow_SetSize, wxWindow_SetSizeHints, wxWindow_SetSizeWH,  &
-        wxWindow_SetSizer, wxWindow_SetSizerAndFit, wxWindow_SetThemeEnabled, wxWindow_SetToolTip,  &
-        wxWindow_SetTransparent, wxWindow_SetValidator, wxWindow_SetVirtualSize,  &
-        wxWindow_SetWindowStyle, wxWindow_SetWindowStyleFlag, wxWindow_SetWindowVariant,  &
-        wxWindow_ShouldInheritColours, wxWindow_Show, wxWindow_ShowWithEffect, wxWindow_Thaw,  &
-        wxWindow_ToDIP, wxWindow_ToPhys, wxWindow_ToggleWindowStyle,  &
-        wxWindow_TransferDataFromWindow, wxWindow_TransferDataToWindow, wxWindow_UnregisterHotKey,  &
-        wxWindow_UnreserveControlId, wxWindow_UnsetToolTip, wxWindow_Update,  &
-        wxWindow_UpdateInputMethodCursorRect, wxWindow_UpdateWindowUI,  &
+        wxWindow_SetOnDoGetBestClientSize, wxWindow_SetOwnBackgroundColour, wxWindow_SetOwnFont,  &
+        wxWindow_SetOwnForegroundColour, wxWindow_SetPalette, wxWindow_SetParent,  &
+        wxWindow_SetPosition, wxWindow_SetScrollPos, wxWindow_SetScrollbar, wxWindow_SetSize,  &
+        wxWindow_SetSizeHints, wxWindow_SetSizeWH, wxWindow_SetSizer, wxWindow_SetSizerAndFit,  &
+        wxWindow_SetThemeEnabled, wxWindow_SetToolTip, wxWindow_SetTransparent,  &
+        wxWindow_SetValidator, wxWindow_SetVirtualSize, wxWindow_SetWindowStyle,  &
+        wxWindow_SetWindowStyleFlag, wxWindow_SetWindowVariant, wxWindow_ShouldInheritColours,  &
+        wxWindow_Show, wxWindow_ShowWithEffect, wxWindow_Thaw, wxWindow_ToDIP, wxWindow_ToPhys,  &
+        wxWindow_ToggleWindowStyle, wxWindow_TransferDataFromWindow, wxWindow_TransferDataToWindow,  &
+        wxWindow_UnregisterHotKey, wxWindow_UnreserveControlId, wxWindow_UnsetToolTip,  &
+        wxWindow_Update, wxWindow_UpdateInputMethodCursorRect, wxWindow_UpdateWindowUI,  &
         wxWindow_UseBackgroundColour, wxWindow_UseBgCol, wxWindow_UseForegroundColour,  &
         wxWindow_Validate, wxWindow_WarpPointer, wxWindow_WindowToClientSize
     use wx_string, only: to_wxstring, from_wxstring, from_cstring, free_cstring
@@ -375,6 +375,7 @@ module wx_window
     public :: wx_window_screen_to_client
     public :: wx_window_scroll_window
     public :: wx_window_scroll_window_rect
+    public :: wx_window_set_on_do_get_best_client_size
     public :: wx_window_set_accelerator_table
     public :: wx_window_set_auto_layout
     public :: wx_window_set_background_colour
@@ -2172,6 +2173,12 @@ contains
         integer(c_int), intent(in) :: height
         call wxWindow_ScrollWindowRect(self%ptr, dx, dy, x, y, width, height)
     end subroutine wx_window_scroll_window_rect
+
+    subroutine wx_window_set_on_do_get_best_client_size(self, pfunction)
+        class(wxwindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: pfunction
+        call wxWindow_SetOnDoGetBestClientSize(self%ptr, pfunction)
+    end subroutine wx_window_set_on_do_get_best_client_size
 
     subroutine wx_window_set_accelerator_table(self, accel)
         class(wxwindow_t), intent(in) :: self

@@ -395,7 +395,8 @@ contains
         integer(c_int), intent(in) :: xpos
         integer(c_int), intent(in) :: ypos
         logical, intent(in) :: norefresh
-        call wxDataViewCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int, norefresh))
+        call wxDataViewCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int,  &
+            norefresh))
     end subroutine wx_data_view_ctrl_set_scrollbars
 
     subroutine wx_data_view_ctrl_stop_auto_scrolling(self)
@@ -714,8 +715,11 @@ contains
         integer(c_int), intent(in) :: x
         integer(c_int), intent(in) :: y
         class(wxdataviewitem_t), intent(in) :: item
-        class(wxdataviewcolumn_t), intent(in) :: col
-        call wxDataViewCtrl_HitTest(self%ptr, x, y, item%ptr, col%ptr)
+        class(wxdataviewcolumn_t), intent(inout) :: col
+        type(c_ptr), target :: col_handle
+        col_handle = col%ptr
+        call wxDataViewCtrl_HitTest(self%ptr, x, y, item%ptr, c_loc(col_handle))
+        col%ptr = col_handle
     end subroutine wx_data_view_ctrl_hit_test
 
     subroutine wx_data_view_ctrl_get_item_rect(self, item, column, x, y, width, height)

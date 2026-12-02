@@ -13,8 +13,8 @@ module wx_free_functions
         wxlocale_from_ptr, wxlocale_t, wxpoint_from_ptr, wxpoint_t, wxprocess_from_ptr,  &
         wxprocess_t, wxrect_from_ptr, wxrect_t, wxsize_from_ptr, wxsize_t, wxtextctrl_from_ptr,  &
         wxtextctrl_t, wxtreebook_from_ptr, wxtreebook_t, wxtreectrl_from_ptr, wxtreectrl_t,  &
-        wxtreeitemid_from_ptr, wxtreeitemid_t, wxvariant_from_ptr, wxvariant_t, wxwindow_from_ptr,  &
-        wxwindow_t
+        wxtreeitemid_from_ptr, wxtreeitemid_t, wxvalidator_from_ptr, wxvalidator_t,  &
+        wxvariant_from_ptr, wxvariant_t, wxwindow_from_ptr, wxwindow_t
     use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t, wxbrush_from_ptr, wxbrush_t,  &
         wxcolour_from_ptr, wxcolour_t, wxcursor_from_ptr, wxcursor_t, wxdragimage_from_ptr,  &
         wxdragimage_t, wxfont_from_ptr, wxfont_t, wxgenericdragimage_from_ptr,  &
@@ -105,10 +105,12 @@ module wx_free_functions
         wxCheckCast, wxCheckDynamicCast, wxCheckForInterrupt, wxCheckOsVersion,  &
         wxCreateFileTipProvider, wxCreateSVGBitmapEmbedHandler, wxDecToHex, wxDegToRad,  &
         wxDirSelector, wxDragIcon, wxDragIconWithCursor, wxDragListItem, wxDragString,  &
-        wxDragStringWithCursor, wxDragTreeItem, wxEnableTopLevelWindows, wxEndBusyCursor,  &
-        wxExecute, wxExecuteArgv, wxExecuteDDE, wxExecuteWithOutput, wxExecuteWithOutputAndError,  &
-        wxFgets, wxFileExists, wxFileSelector, wxFileSelectorEx, wxFindFocusDescendant,  &
-        wxFindMenuItemId, wxFindWindowAtPoint, wxFindWindowByLabel, wxFindWindowByName,  &
+        wxDragStringWithCursor, wxDragTreeItem, wxDynamicCast, wxEnableTopLevelWindows,  &
+        wxEndBusyCursor, wxExecute, wxExecuteArgv, wxExecuteDDE, wxExecuteWithOutput,  &
+        wxExecuteWithOutputAndError, wxFgets, wxFileExists, wxFileSelector, wxFileSelectorEx,  &
+        wxFindFocusDescendant, wxFindMenuItemId, wxFindWindowAtPoint, wxFindWindowByLabel,  &
+        wxFindWindowByName, wxFloatingPointValidatorFloat_Create,  &
+        wxFloatingPointValidatorFloat_SetFactor, wxFloatingPointValidatorFloat_SetPrecision,  &
         wxFloatingPointValidator_GetMax, wxFloatingPointValidator_GetMin,  &
         wxFloatingPointValidator_SetFactor, wxFloatingPointValidator_SetMax,  &
         wxFloatingPointValidator_SetMin, wxFloatingPointValidator_SetPrecision,  &
@@ -320,6 +322,7 @@ module wx_free_functions
     public :: wx_drag_string
     public :: wx_drag_string_with_cursor
     public :: wx_drag_tree_item
+    public :: wx_dynamic_cast
     public :: wx_enable_top_level_windows
     public :: wx_end_busy_cursor
     public :: wx_execute
@@ -336,6 +339,9 @@ module wx_free_functions
     public :: wx_find_window_at_point
     public :: wx_find_window_by_label
     public :: wx_find_window_by_name
+    public :: wx_floating_point_validator_float_create
+    public :: wx_floating_point_validator_float_set_factor
+    public :: wx_floating_point_validator_float_set_precision
     public :: wx_floating_point_validator_get_max
     public :: wx_floating_point_validator_get_min
     public :: wx_floating_point_validator_set_factor
@@ -1695,6 +1701,15 @@ contains
         result_object = wxdragimage_from_ptr(wxDragTreeItem(treectrl%ptr, id%ptr), .true.)
     end function wx_drag_tree_item
 
+    function wx_dynamic_cast(obj, class_name) result(result_object)
+        class(wxobject_t), intent(in) :: obj
+        character(len=*), intent(in) :: class_name
+        character(kind=c_char, len=:), allocatable, target :: class_name_c
+        type(wxobject_t) :: result_object
+        class_name_c = trim(class_name) // c_null_char
+        result_object = wxobject_from_ptr(wxDynamicCast(obj%ptr, c_loc(class_name_c)), .false.)
+    end function wx_dynamic_cast
+
     subroutine wx_enable_top_level_windows(enable)
         logical, intent(in) :: enable
         call wxEnableTopLevelWindows(merge(1_c_int, 0_c_int, enable))
@@ -1850,7 +1865,8 @@ contains
         default_path_ptr = to_wxstring(default_path)
         default_filename_ptr = to_wxstring(default_filename)
         wildcard_ptr = to_wxstring(wildcard)
-        result_text_ptr = wxFileSelectorEx(message_ptr, default_path_ptr, default_filename_ptr, c_loc(index_default_extension), wildcard_ptr, flags, parent%ptr, x, y)
+        result_text_ptr = wxFileSelectorEx(message_ptr, default_path_ptr, default_filename_ptr, c_loc(index_default_extension), wildcard_ptr, flags,  &
+            parent%ptr, x, y)
         result_text = from_wxstring(result_text_ptr)
         call wxString_Delete(result_text_ptr)
         call wxString_Delete(message_ptr)
@@ -1905,6 +1921,25 @@ contains
         result_object = wxwindow_from_ptr(wxFindWindowByName(name_ptr, parent%ptr), .false.)
         call wxString_Delete(name_ptr)
     end function wx_find_window_by_name
+
+    function wx_floating_point_validator_float_create(value, style) result(result_object)
+        type(c_ptr), intent(in), value :: value
+        integer(c_int), intent(in) :: style
+        type(wxvalidator_t) :: result_object
+        result_object = wxvalidator_from_ptr(wxFloatingPointValidatorFloat_Create(value, style), .true.)
+    end function wx_floating_point_validator_float_create
+
+    subroutine wx_floating_point_validator_float_set_factor(validator, factor)
+        type(c_ptr), intent(in), value :: validator
+        real(c_double), intent(in) :: factor
+        call wxFloatingPointValidatorFloat_SetFactor(validator, factor)
+    end subroutine wx_floating_point_validator_float_set_factor
+
+    subroutine wx_floating_point_validator_float_set_precision(validator, precision)
+        type(c_ptr), intent(in), value :: validator
+        integer(c_int), intent(in) :: precision
+        call wxFloatingPointValidatorFloat_SetPrecision(validator, precision)
+    end subroutine wx_floating_point_validator_float_set_precision
 
     function wx_floating_point_validator_get_max(validator) result(result_value)
         type(c_ptr), intent(in), value :: validator
@@ -2354,7 +2389,8 @@ contains
         integer(c_int) :: result_value
         message_ptr = to_wxstring(message)
         caption_ptr = to_wxstring(caption)
-        result_value = wxGetSelectedChoicesEx(selections, message_ptr, caption_ptr, n, choices%ptr, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre), width, height)
+        result_value = wxGetSelectedChoicesEx(selections, message_ptr, caption_ptr, n, choices%ptr, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre),  &
+            width, height)
         call wxString_Delete(message_ptr)
         call wxString_Delete(caption_ptr)
     end function wx_get_selected_choices_ex
@@ -2417,7 +2453,8 @@ contains
         call wxString_Delete(caption_ptr)
     end function wx_get_single_choice_data
 
-    function wx_get_single_choice_data_ex(message, caption, n, choices, client_data, parent, x, y, centre, width, height, initialselection) result(result_value)
+    function wx_get_single_choice_data_ex(message, caption, n, choices, client_data, parent, x, y, centre, width, height,  &
+        initialselection) result(result_value)
         character(len=*), intent(in) :: message
         character(len=*), intent(in) :: caption
         integer(c_int), intent(in) :: n
@@ -2435,7 +2472,8 @@ contains
         type(c_ptr) :: result_value
         message_ptr = to_wxstring(message)
         caption_ptr = to_wxstring(caption)
-        result_value = wxGetSingleChoiceDataEx(message_ptr, caption_ptr, n, choices%ptr, client_data, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre), width, height, initialselection)
+        result_value = wxGetSingleChoiceDataEx(message_ptr, caption_ptr, n, choices%ptr, client_data, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre),  &
+            width, height, initialselection)
         call wxString_Delete(message_ptr)
         call wxString_Delete(caption_ptr)
     end function wx_get_single_choice_data_ex
@@ -2499,7 +2537,8 @@ contains
         integer(c_int) :: result_value
         message_ptr = to_wxstring(message)
         caption_ptr = to_wxstring(caption)
-        result_value = wxGetSingleChoiceIndexEx(message_ptr, caption_ptr, n, choices%ptr, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre), width, height, initialselection)
+        result_value = wxGetSingleChoiceIndexEx(message_ptr, caption_ptr, n, choices%ptr, parent%ptr, x, y, merge(1_c_int, 0_c_int, centre), width,  &
+            height, initialselection)
         call wxString_Delete(message_ptr)
         call wxString_Delete(caption_ptr)
     end function wx_get_single_choice_index_ex
@@ -2931,19 +2970,19 @@ contains
         result_value = (wxMSWIsOnSecureScreen() /= 0)
     end function wx_msw_is_on_secure_screen
 
-    function wx_make_floating_point_validator(value, style) result(result_value)
+    function wx_make_floating_point_validator(value, style) result(result_object)
         real(c_double), intent(inout), target :: value
         integer(c_int), intent(in) :: style
-        type(c_ptr) :: result_value
-        result_value = wxMakeFloatingPointValidator(c_loc(value), style)
+        type(wxvalidator_t) :: result_object
+        result_object = wxvalidator_from_ptr(wxMakeFloatingPointValidator(c_loc(value), style), .true.)
     end function wx_make_floating_point_validator
 
-    function wx_make_floating_point_validator_with_precision(precision, value, style) result(result_value)
+    function wx_make_floating_point_validator_with_precision(precision, value, style) result(result_object)
         integer(c_int), intent(in) :: precision
         real(c_double), intent(inout), target :: value
         integer(c_int), intent(in) :: style
-        type(c_ptr) :: result_value
-        result_value = wxMakeFloatingPointValidatorWithPrecision(precision, c_loc(value), style)
+        type(wxvalidator_t) :: result_object
+        result_object = wxvalidator_from_ptr(wxMakeFloatingPointValidatorWithPrecision(precision, c_loc(value), style), .true.)
     end function wx_make_floating_point_validator_with_precision
 
     subroutine wx_micro_sleep(microseconds)

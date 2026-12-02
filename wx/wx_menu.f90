@@ -219,7 +219,8 @@ contains
         type(c_ptr) :: title_ptr
         type(wxmenu_t) :: result_object
         title_ptr = to_wxstring(title)
-        result_object = wxmenu_from_ptr(wxMenu_New(title_ptr, style), .true.)
+        result_object%ptr = wxMenu_New(title_ptr, style)
+        result_object%owned = .true.
         call wxString_Delete(title_ptr)
     end function wx_menu_new
 

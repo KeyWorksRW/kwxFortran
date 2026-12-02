@@ -3,16 +3,19 @@ module wx_event
     use, intrinsic :: iso_c_binding
     use kwx_types_base, only: wxobject_from_ptr, wxobject_t
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t
-    use kwxffi_core, only: wxEvent_GetCallbackUserData, wxEvent_GetEventObject,  &
-        wxEvent_GetEventType, wxEvent_GetId, wxEvent_GetSkipped, wxEvent_GetTimestamp,  &
-        wxEvent_IsCommandEvent, wxEvent_IsOfClass, wxEvent_NewEventType, wxEvent_ResumePropagation,  &
-        wxEvent_SetCallbackUserData, wxEvent_SetEventObject, wxEvent_SetEventType, wxEvent_SetId,  &
-        wxEvent_SetOnClone, wxEvent_SetTimestamp, wxEvent_Skip, wxEvent_StopPropagation
+    use kwxffi_core, only: wxEvent_AltDown, wxEvent_ControlDown, wxEvent_GetCallbackUserData,  &
+        wxEvent_GetEventObject, wxEvent_GetEventType, wxEvent_GetId, wxEvent_GetSkipped,  &
+        wxEvent_GetTimestamp, wxEvent_IsCommandEvent, wxEvent_IsOfClass, wxEvent_MetaDown,  &
+        wxEvent_NewEventType, wxEvent_ResumePropagation, wxEvent_SetCallbackUserData,  &
+        wxEvent_SetEventObject, wxEvent_SetEventType, wxEvent_SetId, wxEvent_SetOnClone,  &
+        wxEvent_SetTimestamp, wxEvent_ShiftDown, wxEvent_Skip, wxEvent_StopPropagation
     implicit none
     private
 
     public :: wx_event_get_callback_user_data
     public :: wx_event_set_callback_user_data
+    public :: wx_event_alt_down
+    public :: wx_event_control_down
     public :: wx_event_get_event_object
     public :: wx_event_get_event_type
     public :: wx_event_get_id
@@ -20,11 +23,13 @@ module wx_event
     public :: wx_event_get_timestamp
     public :: wx_event_is_command_event
     public :: wx_event_is_of_class
+    public :: wx_event_meta_down
     public :: wx_event_new_event_type
     public :: wx_event_set_event_object
     public :: wx_event_set_event_type
     public :: wx_event_set_id
     public :: wx_event_set_timestamp
+    public :: wx_event_shift_down
     public :: wx_event_skip
     public :: wx_event_stop_propagation
     public :: wx_event_resume_propagation
@@ -43,6 +48,18 @@ contains
         class(wxobject_t), intent(in) :: obj
         call wxEvent_SetCallbackUserData(self%ptr, obj%ptr)
     end subroutine wx_event_set_callback_user_data
+
+    function wx_event_alt_down(self) result(result_value)
+        class(wxevent_t), intent(in) :: self
+        logical :: result_value
+        result_value = (wxEvent_AltDown(self%ptr) /= 0)
+    end function wx_event_alt_down
+
+    function wx_event_control_down(self) result(result_value)
+        class(wxevent_t), intent(in) :: self
+        logical :: result_value
+        result_value = (wxEvent_ControlDown(self%ptr) /= 0)
+    end function wx_event_control_down
 
     function wx_event_get_event_object(self) result(result_object)
         class(wxevent_t), intent(in) :: self
@@ -89,6 +106,12 @@ contains
         result_value = (wxEvent_IsOfClass(self%ptr, c_loc(classname_c)) /= 0)
     end function wx_event_is_of_class
 
+    function wx_event_meta_down(self) result(result_value)
+        class(wxevent_t), intent(in) :: self
+        logical :: result_value
+        result_value = (wxEvent_MetaDown(self%ptr) /= 0)
+    end function wx_event_meta_down
+
     function wx_event_new_event_type() result(result_value)
         integer(c_int) :: result_value
         result_value = wxEvent_NewEventType()
@@ -117,6 +140,12 @@ contains
         integer(c_int), intent(in) :: timestamp
         call wxEvent_SetTimestamp(self%ptr, timestamp)
     end subroutine wx_event_set_timestamp
+
+    function wx_event_shift_down(self) result(result_value)
+        class(wxevent_t), intent(in) :: self
+        logical :: result_value
+        result_value = (wxEvent_ShiftDown(self%ptr) /= 0)
+    end function wx_event_shift_down
 
     subroutine wx_event_skip(self, skip)
         class(wxevent_t), intent(in) :: self

@@ -111,7 +111,7 @@ contains
 
     function wx_file_history_get_menus(self, ref) result(result_value)
         class(wxfilehistory_t), intent(in) :: self
-        type(c_ptr), dimension(:), intent(out), target :: ref
+        type(c_ptr), dimension(:), intent(out), contiguous, target :: ref
         integer(c_int) :: result_value
         result_value = wxFileHistory_GetMenus(self%ptr, c_loc(ref))
     end function wx_file_history_get_menus

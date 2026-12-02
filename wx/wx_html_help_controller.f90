@@ -197,7 +197,8 @@ contains
         integer(c_int), intent(out), target :: pos_y
         integer(c_int), intent(out), target :: newframeeachtime
         type(c_ptr) :: result_value
-        result_value = wxHtmlHelpController_GetFrameParameters(self%ptr, title, c_loc(width), c_loc(height), c_loc(pos_x), c_loc(pos_y), c_loc(newframeeachtime))
+        result_value = wxHtmlHelpController_GetFrameParameters(self%ptr, title, c_loc(width), c_loc(height), c_loc(pos_x), c_loc(pos_y),  &
+            c_loc(newframeeachtime))
     end function wx_html_help_controller_get_frame_parameters
 
     function wx_html_help_controller_initialize(self, file) result(result_value)

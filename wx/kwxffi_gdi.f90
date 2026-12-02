@@ -7701,6 +7701,13 @@ module kwxffi_gdi
       type(c_ptr), value :: pObject
     end function
 
+    type(c_ptr) function wxBitmapBundle_FromImplFactory(callbacks, userData) &
+        bind(C, name='wxBitmapBundle_FromImplFactory')
+      import :: c_ptr
+      type(c_ptr), value :: callbacks
+      type(c_ptr), value :: userData
+    end function
+
     ! wxColourDatabase
 
     type(c_ptr) function wxColourDatabase_GetAllNames(pObject) &
@@ -10770,6 +10777,47 @@ module kwxffi_gdi
         bind(C, name='wxWindowDC_Delete')
       import :: c_ptr
       type(c_ptr), value :: pObject
+    end subroutine
+
+    ! wxBitmapBundleImplCallbacks
+
+    type(c_ptr) function wxBitmapBundleImplCallbacks_Create() &
+        bind(C, name='wxBitmapBundleImplCallbacks_Create')
+      import :: c_ptr
+    end function
+
+    subroutine wxBitmapBundleImplCallbacks_Delete(pObject) &
+        bind(C, name='wxBitmapBundleImplCallbacks_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine wxBitmapBundleImplCallbacks_SetGetDefaultSize(pObject, pFunction) &
+        bind(C, name='wxBitmapBundleImplCallbacks_SetGetDefaultSize')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine wxBitmapBundleImplCallbacks_SetGetPreferredSize(pObject, pFunction) &
+        bind(C, name='wxBitmapBundleImplCallbacks_SetGetPreferredSize')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine wxBitmapBundleImplCallbacks_SetGetBitmap(pObject, pFunction) &
+        bind(C, name='wxBitmapBundleImplCallbacks_SetGetBitmap')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine wxBitmapBundleImplCallbacks_SetDestroy(pObject, pFunction) &
+        bind(C, name='wxBitmapBundleImplCallbacks_SetDestroy')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
     end subroutine
 
   end interface

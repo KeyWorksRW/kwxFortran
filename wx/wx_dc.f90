@@ -423,7 +423,8 @@ contains
         call wxDC_GradientFillLinear(self%ptr, x, y, width, height, initialcolour%ptr, destcolour%ptr, direction)
     end subroutine wx_dc_gradient_fill_linear
 
-    function wx_dc_stretch_blit(self, dstx, dsty, dstwidth, dstheight, source, srcx, srcy, srcwidth, srcheight, rop, usemask, maskx, masky) result(result_value)
+    function wx_dc_stretch_blit(self, dstx, dsty, dstwidth, dstheight, source, srcx, srcy, srcwidth, srcheight, rop, usemask,  &
+        maskx, masky) result(result_value)
         class(wxdc_t), intent(in) :: self
         integer(c_int), intent(in) :: dstx
         integer(c_int), intent(in) :: dsty
@@ -439,7 +440,8 @@ contains
         integer(c_int), intent(in) :: maskx
         integer(c_int), intent(in) :: masky
         logical :: result_value
-        result_value = (wxDC_StretchBlit(self%ptr, dstx, dsty, dstwidth, dstheight, source%ptr, srcx, srcy, srcwidth, srcheight, rop, merge(1_c_int, 0_c_int, usemask), maskx, masky) /= 0)
+        result_value = (wxDC_StretchBlit(self%ptr, dstx, dsty, dstwidth, dstheight, source%ptr, srcx, srcy, srcwidth, srcheight, rop, merge(1_c_int,  &
+            0_c_int, usemask), maskx, masky) /= 0)
     end function wx_dc_stretch_blit
 
     function wx_dc_get_as_bitmap(self, x, y, width, height, userect) result(result_object)

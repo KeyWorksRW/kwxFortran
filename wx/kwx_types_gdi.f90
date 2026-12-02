@@ -27,6 +27,9 @@ module kwx_types_gdi
     type, extends(wxobject_t), public :: wxbitmapbundlebuilder_t
     end type wxbitmapbundlebuilder_t
 
+    type, extends(wxobject_t), public :: wxbitmapbundleimplcallbacks_t
+    end type wxbitmapbundleimplcallbacks_t
+
     type, extends(wxobject_t), public :: wxbitmaphandler_t
     end type wxbitmaphandler_t
 
@@ -382,6 +385,7 @@ module kwx_types_gdi
     public :: wxbitmapbundle_from_ptr
     public :: wxbitmapbundlearray_from_ptr
     public :: wxbitmapbundlebuilder_from_ptr
+    public :: wxbitmapbundleimplcallbacks_from_ptr
     public :: wxbitmaphandler_from_ptr
     public :: wxbitmaphelpers_from_ptr
     public :: wxbitmapvector_from_ptr
@@ -556,6 +560,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function wxbitmapbundlebuilder_from_ptr
+
+    function wxbitmapbundleimplcallbacks_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(wxbitmapbundleimplcallbacks_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function wxbitmapbundleimplcallbacks_from_ptr
 
     function wxbitmaphandler_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr

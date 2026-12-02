@@ -169,7 +169,8 @@ contains
         result_value = wxRibbonAUIArtProvider_GetTabCtrlHeight(self%ptr, dc%ptr, wnd%ptr, pages%ptr)
     end function wx_ribbon_aui_art_provider_get_tab_ctrl_height
 
-    subroutine wx_ribbon_aui_art_provider_get_bar_tab_width(self, dc, wnd, label, bitmap, ideal, small_begin_need_separator, small_must_have_separator, minimum)
+    subroutine wx_ribbon_aui_art_provider_get_bar_tab_width(self, dc, wnd, label, bitmap, ideal, small_begin_need_separator,  &
+        small_must_have_separator, minimum)
         class(wxribbonauiartprovider_t), intent(in) :: self
         class(wxreadonlydc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -181,7 +182,8 @@ contains
         integer(c_int), intent(out), target :: minimum
         type(c_ptr) :: label_ptr
         label_ptr = to_wxstring(label)
-        call wxRibbonAUIArtProvider_GetBarTabWidth(self%ptr, dc%ptr, wnd%ptr, label_ptr, bitmap%ptr, c_loc(ideal), c_loc(small_begin_need_separator), c_loc(small_must_have_separator), c_loc(minimum))
+        call wxRibbonAUIArtProvider_GetBarTabWidth(self%ptr, dc%ptr, wnd%ptr, label_ptr, bitmap%ptr, c_loc(ideal),  &
+            c_loc(small_begin_need_separator), c_loc(small_must_have_separator), c_loc(minimum))
         call wxString_Delete(label_ptr)
     end subroutine wx_ribbon_aui_art_provider_get_bar_tab_width
 
@@ -273,7 +275,8 @@ contains
         call wxRibbonAUIArtProvider_DrawButtonBarBackground(self%ptr, dc%ptr, wnd%ptr, left, top, width, height)
     end subroutine wx_ribbon_aui_art_provider_draw_button_bar_background
 
-    subroutine wx_ribbon_aui_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label, bitmap_large, bitmap_small)
+    subroutine wx_ribbon_aui_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label,  &
+        bitmap_large, bitmap_small)
         class(wxribbonauiartprovider_t), intent(in) :: self
         class(wxdc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -288,7 +291,8 @@ contains
         class(wxbitmap_t), intent(in) :: bitmap_small
         type(c_ptr) :: label_ptr
         label_ptr = to_wxstring(label)
-        call wxRibbonAUIArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr, bitmap_large%ptr, bitmap_small%ptr)
+        call wxRibbonAUIArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr,  &
+            bitmap_large%ptr, bitmap_small%ptr)
         call wxString_Delete(label_ptr)
     end subroutine wx_ribbon_aui_art_provider_draw_button_bar_button
 

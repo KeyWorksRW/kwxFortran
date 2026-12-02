@@ -376,7 +376,8 @@ contains
         logical, intent(in) :: caretposition
         logical, intent(in) :: startofline
         integer(c_long) :: result_value
-        result_value = wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self%ptr, pos, merge(1_c_int, 0_c_int, caretposition), merge(1_c_int, 0_c_int, startofline))
+        result_value = wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self%ptr, pos, merge(1_c_int, 0_c_int, caretposition), merge(1_c_int, 0_c_int,  &
+            startofline))
     end function wx_rich_text_paragraph_layout_box_get_visible_line_number
 
 end module wx_rich_text_paragraph_layout_box

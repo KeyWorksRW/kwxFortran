@@ -5,7 +5,7 @@ module wx_f_file
     use kwxffi_core, only: wxFFile_Close, wxFFile_Create, wxFFile_CreateDefault, wxFFile_Delete,  &
         wxFFile_Detach, wxFFile_Eof, wxFFile_Error, wxFFile_Flush, wxFFile_FlushAndSync,  &
         wxFFile_GetKind, wxFFile_GetName, wxFFile_IsOpened, wxFFile_Length, wxFFile_Open,  &
-        wxFFile_ReadAll, wxFFile_Tell, wxFFile_fp
+        wxFFile_ReadAll, wxFFile_Tell, wxFFile_Write, wxFFile_fp
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_cstring, free_cstring
     implicit none
@@ -28,6 +28,7 @@ module wx_f_file
     public :: wx_f_file_get_name
     public :: wx_f_file_length
     public :: wx_f_file_tell
+    public :: wx_f_file_write
 
 contains
 
@@ -156,5 +157,15 @@ contains
         integer(c_int64_t) :: result_value
         result_value = wxFFile_Tell(self%ptr)
     end function wx_f_file_tell
+
+    function wx_f_file_write(self, text) result(result_value)
+        class(wxffile_t), intent(in) :: self
+        character(len=*), intent(in) :: text
+        type(c_ptr) :: text_ptr
+        logical :: result_value
+        text_ptr = to_wxstring(text)
+        result_value = (wxFFile_Write(self%ptr, text_ptr) /= 0)
+        call wxString_Delete(text_ptr)
+    end function wx_f_file_write
 
 end module wx_f_file

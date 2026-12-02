@@ -340,7 +340,7 @@ contains
 
     function wx_file_name_get_dirs(self, dirs, capacity) result(result_value)
         class(wxfilename_t), intent(in) :: self
-        type(c_ptr), dimension(:), intent(out), target :: dirs
+        type(c_ptr), dimension(:), intent(out), contiguous, target :: dirs
         integer(c_int), intent(in) :: capacity
         integer(c_int) :: result_value
         result_value = wxFileName_GetDirs(self%ptr, c_loc(dirs), capacity)

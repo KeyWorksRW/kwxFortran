@@ -75,7 +75,8 @@ contains
         result_value = wxDelegateRendererNative_DrawHeaderButton(self%ptr, win%ptr, dc%ptr, left, top, width, height, flags, sortarrow, params%ptr)
     end function wx_delegate_renderer_native_draw_header_button
 
-    function wx_delegate_renderer_native_draw_header_button_contents(self, win, dc, left, top, width, height, flags, sortarrow, params) result(result_value)
+    function wx_delegate_renderer_native_draw_header_button_contents(self, win, dc, left, top, width, height, flags, sortarrow,  &
+        params) result(result_value)
         class(wxdelegaterenderernative_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: win
         class(wxdc_t), intent(in) :: dc

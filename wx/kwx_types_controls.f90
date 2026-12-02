@@ -332,6 +332,9 @@ module kwx_types_controls
     type, extends(wxobject_t), public :: wxheaderbuttonparams_t
     end type wxheaderbuttonparams_t
 
+    type, extends(wxobject_t), public :: wxheadercolumn_t
+    end type wxheadercolumn_t
+
     type, extends(wxobject_t), public :: wxheadercolumnsimple_t
     end type wxheadercolumnsimple_t
 
@@ -796,6 +799,9 @@ module kwx_types_controls
 
     type, extends(wxclientbase_t), public :: wxddeclient_t
     end type wxddeclient_t
+
+    type, extends(wxclientdata_t), public :: kwxclientdata_t
+    end type kwxclientdata_t
 
     type, extends(wxclientdata_t), public :: wxstringclientdata_t
     end type wxstringclientdata_t
@@ -1340,6 +1346,9 @@ module kwx_types_controls
     type, extends(wxvalidator_t), public :: wxgenericvalidator_t
     end type wxgenericvalidator_t
 
+    type, extends(wxvalidator_t), public :: wxintegervalidator_t
+    end type wxintegervalidator_t
+
     type, extends(wxvalidator_t), public :: wxnumvalidator_t
     end type wxnumvalidator_t
 
@@ -1348,6 +1357,9 @@ module kwx_types_controls
 
     type, extends(wxview_t), public :: kwxview_t
     end type kwxview_t
+
+    type, extends(wxwindow_t), public :: kwxwindow_t
+    end type kwxwindow_t
 
     type, extends(wxwindow_t), public :: wxbackstage_t
     end type wxbackstage_t
@@ -1841,6 +1853,9 @@ module kwx_types_controls
     type, extends(wxvlistbox_t), public :: kwxvlistbox_t
     end type kwxvlistbox_t
 
+    type, extends(wxvlistbox_t), public :: wxvlistboxcombopopup_t
+    end type wxvlistboxcombopopup_t
+
     type, extends(wxarchiveinputstream_t), public :: wxtarinputstream_t
     end type wxtarinputstream_t
 
@@ -1982,6 +1997,9 @@ module kwx_types_controls
     type, extends(wxwizardpagesimple_t), public :: kwxwizardpagesimple_t
     end type kwxwizardpagesimple_t
 
+    type, extends(wxvlistboxcombopopup_t), public :: kwxvlistboxcombopopup_t
+    end type kwxvlistboxcombopopup_t
+
     type, extends(wxbutton_t), public :: wxbitmapbutton_t
     end type wxbitmapbutton_t
 
@@ -2121,6 +2139,7 @@ module kwx_types_controls
     public :: wxguieventloop_from_ptr
     public :: wxhashmap_from_ptr
     public :: wxheaderbuttonparams_from_ptr
+    public :: wxheadercolumn_from_ptr
     public :: wxheadercolumnsimple_from_ptr
     public :: wxhelpcontrollerbase_from_ptr
     public :: wxhelpprovider_from_ptr
@@ -2276,6 +2295,7 @@ module kwx_types_controls
     public :: wxcharbuffer_from_ptr
     public :: wxclient_from_ptr
     public :: wxddeclient_from_ptr
+    public :: kwxclientdata_from_ptr
     public :: wxstringclientdata_from_ptr
     public :: wxtreeitemdata_from_ptr
     public :: kwxcommand_from_ptr
@@ -2457,9 +2477,11 @@ module kwx_types_controls
     public :: wxtimerex_from_ptr
     public :: kwxvalidator_from_ptr
     public :: wxgenericvalidator_from_ptr
+    public :: wxintegervalidator_from_ptr
     public :: wxnumvalidator_from_ptr
     public :: wxtextvalidator_from_ptr
     public :: kwxview_from_ptr
+    public :: kwxwindow_from_ptr
     public :: wxbackstage_from_ptr
     public :: wxbannerwindow_from_ptr
     public :: wxcontrol_from_ptr
@@ -2624,6 +2646,7 @@ module kwx_types_controls
     public :: wxwizardpagesimple_from_ptr
     public :: wxbackstagemrulist_from_ptr
     public :: kwxvlistbox_from_ptr
+    public :: wxvlistboxcombopopup_from_ptr
     public :: wxtarinputstream_from_ptr
     public :: wxzipinputstream_from_ptr
     public :: wxtaroutputstream_from_ptr
@@ -2671,6 +2694,7 @@ module kwx_types_controls
     public :: wxpreviewframe_from_ptr
     public :: wxsplashscreen_from_ptr
     public :: kwxwizardpagesimple_from_ptr
+    public :: kwxvlistboxcombopopup_from_ptr
     public :: wxbitmapbutton_from_ptr
     public :: wxcommandlinkbutton_from_ptr
     public :: wxbitmaptogglebutton_from_ptr
@@ -3555,6 +3579,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function wxheaderbuttonparams_from_ptr
+
+    function wxheadercolumn_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(wxheadercolumn_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function wxheadercolumn_from_ptr
 
     function wxheadercolumnsimple_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
@@ -4795,6 +4827,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function wxddeclient_from_ptr
+
+    function kwxclientdata_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(kwxclientdata_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function kwxclientdata_from_ptr
 
     function wxstringclientdata_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
@@ -6244,6 +6284,14 @@ contains
         if (present(owned)) obj%owned = owned
     end function wxgenericvalidator_from_ptr
 
+    function wxintegervalidator_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(wxintegervalidator_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function wxintegervalidator_from_ptr
+
     function wxnumvalidator_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
         logical, intent(in), optional :: owned
@@ -6267,6 +6315,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function kwxview_from_ptr
+
+    function kwxwindow_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(kwxwindow_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function kwxwindow_from_ptr
 
     function wxbackstage_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
@@ -7580,6 +7636,14 @@ contains
         if (present(owned)) obj%owned = owned
     end function kwxvlistbox_from_ptr
 
+    function wxvlistboxcombopopup_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(wxvlistboxcombopopup_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function wxvlistboxcombopopup_from_ptr
+
     function wxtarinputstream_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
         logical, intent(in), optional :: owned
@@ -7955,6 +8019,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function kwxwizardpagesimple_from_ptr
+
+    function kwxvlistboxcombopopup_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(kwxvlistboxcombopopup_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function kwxvlistboxcombopopup_from_ptr
 
     function wxbitmapbutton_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr

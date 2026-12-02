@@ -3,10 +3,11 @@ module wx_header_ctrl_simple
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxheadercolumnsimple_from_ptr, wxheadercolumnsimple_t,  &
         wxheaderctrlsimple_from_ptr, wxheaderctrlsimple_t, wxwindow_from_ptr, wxwindow_t
-    use kwxffi_controls, only: wxHeaderCtrlSimple_AppendColumn, wxHeaderCtrlSimple_Create,  &
-        wxHeaderCtrlSimple_DeleteAllColumns, wxHeaderCtrlSimple_DeleteColumn,  &
-        wxHeaderCtrlSimple_HideColumn, wxHeaderCtrlSimple_InsertColumn,  &
-        wxHeaderCtrlSimple_RemoveSortIndicator, wxHeaderCtrlSimple_ShowColumn,  &
+    use kwxffi_controls, only: wxHeaderCtrlSimple_AddColumn, wxHeaderCtrlSimple_AppendColumn,  &
+        wxHeaderCtrlSimple_Create, wxHeaderCtrlSimple_DeleteAllColumns,  &
+        wxHeaderCtrlSimple_DeleteColumn, wxHeaderCtrlSimple_HideColumn,  &
+        wxHeaderCtrlSimple_InsertColumn, wxHeaderCtrlSimple_RemoveSortIndicator,  &
+        wxHeaderCtrlSimple_SetColumn, wxHeaderCtrlSimple_ShowColumn,  &
         wxHeaderCtrlSimple_ShowSortIndicator
     implicit none
     private
@@ -17,6 +18,8 @@ module wx_header_ctrl_simple
     public :: wx_header_ctrl_simple_hide_column
     public :: wx_header_ctrl_simple_insert_column
     public :: wx_header_ctrl_simple_remove_sort_indicator
+    public :: wx_header_ctrl_simple_add_column
+    public :: wx_header_ctrl_simple_set_column
     public :: wx_header_ctrl_simple_show_column
     public :: wx_header_ctrl_simple_show_sort_indicator
     public :: wx_header_ctrl_simple_delete_all_columns
@@ -64,6 +67,19 @@ contains
         class(wxheaderctrlsimple_t), intent(in) :: self
         call wxHeaderCtrlSimple_RemoveSortIndicator(self%ptr)
     end subroutine wx_header_ctrl_simple_remove_sort_indicator
+
+    subroutine wx_header_ctrl_simple_add_column(self, col)
+        class(wxheaderctrlsimple_t), intent(in) :: self
+        class(wxheadercolumnsimple_t), intent(in) :: col
+        call wxHeaderCtrlSimple_AddColumn(self%ptr, col%ptr)
+    end subroutine wx_header_ctrl_simple_add_column
+
+    subroutine wx_header_ctrl_simple_set_column(self, idx, col)
+        class(wxheaderctrlsimple_t), intent(in) :: self
+        integer(c_int), intent(in) :: idx
+        class(wxheadercolumnsimple_t), intent(in) :: col
+        call wxHeaderCtrlSimple_SetColumn(self%ptr, idx, col%ptr)
+    end subroutine wx_header_ctrl_simple_set_column
 
     subroutine wx_header_ctrl_simple_show_column(self, idx, show)
         class(wxheaderctrlsimple_t), intent(in) :: self

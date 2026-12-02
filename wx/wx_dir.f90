@@ -156,7 +156,7 @@ contains
 
     function wx_dir_get_all_files(dir_name, files, spec, flags, capacity) result(result_value)
         character(len=*), intent(in) :: dir_name
-        type(c_ptr), dimension(:), intent(out), target :: files
+        type(c_ptr), dimension(:), intent(out), contiguous, target :: files
         character(len=*), intent(in) :: spec
         integer(c_int), intent(in) :: flags
         integer(c_int), intent(in) :: capacity

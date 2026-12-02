@@ -31,7 +31,7 @@ module wx_text_ctrl
         wxTextEntry_ForwardEnableTextChangedEvents, wxTextEntry_GetHint, wxTextEntry_GetMargins,  &
         wxTextEntry_GetSelection, wxTextEntry_HasSelection, wxTextEntry_IsEmpty,  &
         wxTextEntry_RemoveSelection, wxTextEntry_SelectAll, wxTextEntry_SelectNone,  &
-        wxTextEntry_SetHint, wxTextEntry_SetMargins
+        wxTextEntry_SetCompleter, wxTextEntry_SetHint, wxTextEntry_SetMargins
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring, from_cstring, free_cstring
     implicit none
@@ -120,6 +120,7 @@ module wx_text_ctrl
     public :: wx_text_ctrl_auto_complete_file_names
     public :: wx_text_ctrl_auto_complete_directories
     public :: wx_text_ctrl_auto_complete_completer
+    public :: wx_text_ctrl_set_completer
     interface wx_text_ctrl_get_selection
         module procedure wx_text_ctrl_get_selection
         module procedure wx_text_ctrl_get_selection_2
@@ -711,5 +712,11 @@ contains
         logical :: result_value
         result_value = (wxTextEntry_AutoCompleteCompleter(self%ptr, completer%ptr) /= 0)
     end function wx_text_ctrl_auto_complete_completer
+
+    subroutine wx_text_ctrl_set_completer(self, completer)
+        class(wxtextctrl_t), intent(in) :: self
+        class(wxtextcompletersimple_t), intent(in) :: completer
+        call wxTextEntry_SetCompleter(self%ptr, completer%ptr)
+    end subroutine wx_text_ctrl_set_completer
 
 end module wx_text_ctrl

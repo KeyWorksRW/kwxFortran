@@ -214,7 +214,8 @@ contains
         integer(c_int), intent(in) :: xpos
         integer(c_int), intent(in) :: ypos
         logical, intent(in) :: norefresh
-        call wxScrolledWindow_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int, norefresh))
+        call wxScrolledWindow_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int,  &
+            norefresh))
     end subroutine wx_scrolled_window_set_scrollbars
 
     subroutine wx_scrolled_window_show_scrollbars(self, showh, showv)

@@ -523,7 +523,8 @@ contains
         type(c_ptr) :: nativefontdesc_ptr
         type(wxfont_t) :: result_object
         nativefontdesc_ptr = to_wxstring(nativefontdesc)
-        result_object = wxfont_from_ptr(wxFont_New(nativefontdesc_ptr), .true.)
+        result_object%ptr = wxFont_New(nativefontdesc_ptr)
+        result_object%owned = .true.
         call wxString_Delete(nativefontdesc_ptr)
     end function wx_font_new
 

@@ -60,12 +60,14 @@ contains
         type(c_ptr) :: tooltip_ptr
         type(wxthumbbarbutton_t) :: result_object
         tooltip_ptr = to_wxstring(tooltip)
-        result_object%ptr = wxThumbBarButton_Create(id, icon%ptr, tooltip_ptr, merge(1_c_int, 0_c_int, enable), merge(1_c_int, 0_c_int, dismissonclick), merge(1_c_int, 0_c_int, hasbackground), merge(1_c_int, 0_c_int, shown), merge(1_c_int, 0_c_int, interactive))
+        result_object%ptr = wxThumbBarButton_Create(id, icon%ptr, tooltip_ptr, merge(1_c_int, 0_c_int, enable), merge(1_c_int, 0_c_int, dismissonclick),  &
+            merge(1_c_int, 0_c_int, hasbackground), merge(1_c_int, 0_c_int, shown), merge(1_c_int, 0_c_int, interactive))
         result_object%owned = .true.
         call wxString_Delete(tooltip_ptr)
     end function wx_thumb_bar_button_create
 
-    function wx_thumb_bar_button_create_on_existing(self, id, icon, tooltip, enable, dismissonclick, hasbackground, shown, interactive) result(result_value)
+    function wx_thumb_bar_button_create_on_existing(self, id, icon, tooltip, enable, dismissonclick, hasbackground, shown,  &
+        interactive) result(result_value)
         class(wxthumbbarbutton_t), intent(in) :: self
         integer(c_int), intent(in) :: id
         class(wxicon_t), intent(in) :: icon
@@ -78,7 +80,9 @@ contains
         type(c_ptr) :: tooltip_ptr
         logical :: result_value
         tooltip_ptr = to_wxstring(tooltip)
-        result_value = (wxThumbBarButton_CreateOnExisting(self%ptr, id, icon%ptr, tooltip_ptr, merge(1_c_int, 0_c_int, enable), merge(1_c_int, 0_c_int, dismissonclick), merge(1_c_int, 0_c_int, hasbackground), merge(1_c_int, 0_c_int, shown), merge(1_c_int, 0_c_int, interactive)) /= 0)
+        result_value = (wxThumbBarButton_CreateOnExisting(self%ptr, id, icon%ptr, tooltip_ptr, merge(1_c_int, 0_c_int, enable), merge(1_c_int, 0_c_int,  &
+            dismissonclick), merge(1_c_int, 0_c_int, hasbackground), merge(1_c_int, 0_c_int, shown), merge(1_c_int, 0_c_int,  &
+            interactive)) /= 0)
         call wxString_Delete(tooltip_ptr)
     end function wx_thumb_bar_button_create_on_existing
 

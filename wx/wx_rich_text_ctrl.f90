@@ -21,7 +21,7 @@ module wx_rich_text_ctrl
         wxTextEntry_AutoCompleteStrings, wxTextEntry_ChangeValue, wxTextEntry_ConvertToUpperCase,  &
         wxTextEntry_ForceUpper, wxTextEntry_ForwardEnableTextChangedEvents, wxTextEntry_GetHint,  &
         wxTextEntry_GetMargins, wxTextEntry_IsEmpty, wxTextEntry_RemoveSelection,  &
-        wxTextEntry_SetHint, wxTextEntry_SetMaxLength
+        wxTextEntry_SetCompleter, wxTextEntry_SetHint, wxTextEntry_SetMaxLength
     use kwxffi_richtext, only: wxRichTextCtrl_AddImage, wxRichTextCtrl_AddParagraph,  &
         wxRichTextCtrl_AdjustScrollbars, wxRichTextCtrl_AppendText,  &
         wxRichTextCtrl_ApplyAlignmentToSelection, wxRichTextCtrl_ApplyBoldToSelection,  &
@@ -411,6 +411,7 @@ module wx_rich_text_ctrl
     public :: wx_rich_text_ctrl_auto_complete_file_names
     public :: wx_rich_text_ctrl_auto_complete_directories
     public :: wx_rich_text_ctrl_auto_complete_completer
+    public :: wx_rich_text_ctrl_set_completer
 
 contains
 
@@ -1381,7 +1382,8 @@ contains
         integer(c_int), intent(in) :: xpos
         integer(c_int), intent(in) :: ypos
         logical, intent(in) :: norefresh
-        call wxRichTextCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int, norefresh))
+        call wxRichTextCtrl_SetScrollbars(self%ptr, pixelsperunitx, pixelsperunity, nounitsx, nounitsy, xpos, ypos, merge(1_c_int, 0_c_int,  &
+            norefresh))
     end subroutine wx_rich_text_ctrl_set_scrollbars
 
     subroutine wx_rich_text_ctrl_stop_auto_scrolling(self)
@@ -2345,5 +2347,11 @@ contains
         logical :: result_value
         result_value = (wxTextEntry_AutoCompleteCompleter(self%ptr, completer%ptr) /= 0)
     end function wx_rich_text_ctrl_auto_complete_completer
+
+    subroutine wx_rich_text_ctrl_set_completer(self, completer)
+        class(wxrichtextctrl_t), intent(in) :: self
+        class(wxtextcompletersimple_t), intent(in) :: completer
+        call wxTextEntry_SetCompleter(self%ptr, completer%ptr)
+    end subroutine wx_rich_text_ctrl_set_completer
 
 end module wx_rich_text_ctrl

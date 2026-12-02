@@ -105,7 +105,8 @@ contains
         type(c_ptr) :: facename_ptr
         logical :: result_value
         facename_ptr = to_wxstring(facename)
-        result_value = (wxFontMapper_GetAltForEncodingInteractive(self%ptr, encoding, c_loc(alt_encoding), facename_ptr, merge(1_c_int, 0_c_int, interactive)) /= 0)
+        result_value = (wxFontMapper_GetAltForEncodingInteractive(self%ptr, encoding, c_loc(alt_encoding), facename_ptr, merge(1_c_int, 0_c_int,  &
+            interactive)) /= 0)
         call wxString_Delete(facename_ptr)
     end function wx_font_mapper_get_alt_for_encoding_interactive
 

@@ -102,14 +102,14 @@ contains
         call wxString_Delete(longhelp_ptr)
     end function wx_tool_bar_base_add_check_tool
 
-    function wx_tool_bar_base_add_control(self, control, label) result(result_value)
+    function wx_tool_bar_base_add_control(self, control, label) result(result_object)
         class(wxtoolbarbase_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: control
+        class(wxcontrol_t), intent(in) :: control
         character(len=*), intent(in) :: label
         type(c_ptr) :: label_ptr
-        type(c_ptr) :: result_value
+        type(wxtoolbartoolbase_t) :: result_object
         label_ptr = to_wxstring(label)
-        result_value = wxToolBarBase_AddControl(self%ptr, control, label_ptr)
+        result_object = wxtoolbartoolbase_from_ptr(wxToolBarBase_AddControl(self%ptr, control%ptr, label_ptr), .false.)
         call wxString_Delete(label_ptr)
     end function wx_tool_bar_base_add_control
 
@@ -228,7 +228,8 @@ contains
         label_ptr = to_wxstring(label)
         shorthelp_ptr = to_wxstring(shorthelp)
         longhelp_ptr = to_wxstring(longhelp)
-        result_object = wxtoolbartoolbase_from_ptr(wxToolBarBase_InsertTool(self%ptr, pos, toolid, label_ptr, bitmap%ptr, bmpdisabled%ptr, kind, shorthelp_ptr, longhelp_ptr, clientdata), .false.)
+        result_object = wxtoolbartoolbase_from_ptr(wxToolBarBase_InsertTool(self%ptr, pos, toolid, label_ptr, bitmap%ptr, bmpdisabled%ptr, kind, shorthelp_ptr, longhelp_ptr,  &
+            clientdata), .false.)
         call wxString_Delete(label_ptr)
         call wxString_Delete(shorthelp_ptr)
         call wxString_Delete(longhelp_ptr)

@@ -58,7 +58,6 @@ contains
         character(len=:), allocatable :: result_text
         result_text_ptr = wxDebugReport_GetDirectory(self%ptr)
         result_text = from_wxstring(result_text_ptr)
-        call wxString_Delete(result_text_ptr)
     end function wx_debug_report_get_directory
 
     function wx_debug_report_is_ok(self) result(result_value)

@@ -6473,6 +6473,18 @@ module kwxffi_core
       type(c_ptr), value :: obj
     end subroutine
 
+    integer(c_int) function wxEvent_AltDown(pObject) &
+        bind(C, name='wxEvent_AltDown')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxEvent_ControlDown(pObject) &
+        bind(C, name='wxEvent_ControlDown')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
     type(c_ptr) function wxEvent_GetEventObject(pObject) &
         bind(C, name='wxEvent_GetEventObject')
       import :: c_ptr
@@ -6516,6 +6528,12 @@ module kwxffi_core
       type(c_ptr), value :: className
     end function
 
+    integer(c_int) function wxEvent_MetaDown(pObject) &
+        bind(C, name='wxEvent_MetaDown')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
     integer(c_int) function wxEvent_NewEventType() &
         bind(C, name='wxEvent_NewEventType')
       import :: c_int
@@ -6548,6 +6566,12 @@ module kwxffi_core
       type(c_ptr), value :: pObject
       integer(c_int), value :: timestamp
     end subroutine
+
+    integer(c_int) function wxEvent_ShiftDown(pObject) &
+        bind(C, name='wxEvent_ShiftDown')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
 
     subroutine wxEvent_Skip(pObject, skip) &
         bind(C, name='wxEvent_Skip')
@@ -6987,6 +7011,80 @@ module kwxffi_core
     subroutine wxGLContext_ClearCurrent() &
         bind(C, name='wxGLContext_ClearCurrent')
     end subroutine
+
+    ! wxHeaderColumn
+
+    integer(c_int) function wxHeaderColumn_GetAlignment(pObject) &
+        bind(C, name='wxHeaderColumn_GetAlignment')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_GetFlags(pObject) &
+        bind(C, name='wxHeaderColumn_GetFlags')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_GetMinWidth(pObject) &
+        bind(C, name='wxHeaderColumn_GetMinWidth')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    type(c_ptr) function wxHeaderColumn_GetTitle(pObject) &
+        bind(C, name='wxHeaderColumn_GetTitle')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_GetWidth(pObject) &
+        bind(C, name='wxHeaderColumn_GetWidth')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsHidden(pObject) &
+        bind(C, name='wxHeaderColumn_IsHidden')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsReorderable(pObject) &
+        bind(C, name='wxHeaderColumn_IsReorderable')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsResizeable(pObject) &
+        bind(C, name='wxHeaderColumn_IsResizeable')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsShown(pObject) &
+        bind(C, name='wxHeaderColumn_IsShown')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsSortable(pObject) &
+        bind(C, name='wxHeaderColumn_IsSortable')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsSortKey(pObject) &
+        bind(C, name='wxHeaderColumn_IsSortKey')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxHeaderColumn_IsSortOrderAscending(pObject) &
+        bind(C, name='wxHeaderColumn_IsSortOrderAscending')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
 
     ! wxHeaderColumnSimple
 
@@ -17523,6 +17621,47 @@ module kwxffi_core
       type(c_ptr), value :: pObject
     end function
 
+    ! kwxClientData
+
+    type(c_ptr) function kwxClientData_CreateTracked(pObject) &
+        bind(C, name='kwxClientData_CreateTracked')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine kwxClientData_SetOnDelete(pObject, pFunction) &
+        bind(C, name='kwxClientData_SetOnDelete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxClientData_DeleteTracked(pObject) &
+        bind(C, name='kwxClientData_DeleteTracked')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    ! wxClientData
+
+    subroutine wxClientData_SetOnDelete(pObject, pFunction) &
+        bind(C, name='wxClientData_SetOnDelete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    type(c_ptr) function wxClientData_Create() &
+        bind(C, name='wxClientData_Create')
+      import :: c_ptr
+    end function
+
+    subroutine wxClientData_Delete(pObject) &
+        bind(C, name='wxClientData_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! kwxAppTraits
 
     type(c_ptr) function kwxAppTraits_Create(pObject) &
@@ -19045,6 +19184,13 @@ module kwxffi_core
       type(c_ptr), value :: completer
     end function
 
+    subroutine wxTextEntry_SetCompleter(self, completer) &
+        bind(C, name='wxTextEntry_SetCompleter')
+      import :: c_ptr
+      type(c_ptr), value :: self
+      type(c_ptr), value :: completer
+    end subroutine
+
     ! wxItemContainer
 
     subroutine wxItemContainer_AppendString(self, item) &
@@ -19183,6 +19329,24 @@ module kwxffi_core
       type(c_ptr), value :: items
     end function
 
+    integer(c_int) function wxItemContainer_AppendItemsWithData(self, count, items, data_) &
+        bind(C, name='wxItemContainer_AppendItemsWithData')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: self
+      integer(c_int), value :: count
+      type(c_ptr), value :: items
+      type(c_ptr), value :: data_
+    end function
+
+    integer(c_int) function wxItemContainer_AppendItemsWithClientObject(self, count, items, clientObjects) &
+        bind(C, name='wxItemContainer_AppendItemsWithClientObject')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: self
+      integer(c_int), value :: count
+      type(c_ptr), value :: items
+      type(c_ptr), value :: clientObjects
+    end function
+
     integer(c_int) function wxItemContainer_Insert(self, item, pos) &
         bind(C, name='wxItemContainer_Insert')
       import :: c_int, c_ptr
@@ -19200,8 +19364,25 @@ module kwxffi_core
       integer(c_int), value :: pos
     end function
 
+    subroutine wxItemContainer_InsertStrings(self, count, items, pos) &
+        bind(C, name='wxItemContainer_InsertStrings')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: self
+      integer(c_int), value :: count
+      type(c_ptr), value :: items
+      integer(c_int), value :: pos
+    end subroutine
+
     subroutine wxItemContainer_Set(self, count, items) &
         bind(C, name='wxItemContainer_Set')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: self
+      integer(c_int), value :: count
+      type(c_ptr), value :: items
+    end subroutine
+
+    subroutine wxItemContainer_SetStrings(self, count, items) &
+        bind(C, name='wxItemContainer_SetStrings')
       import :: c_int, c_ptr
       type(c_ptr), value :: self
       integer(c_int), value :: count
@@ -22500,6 +22681,24 @@ module kwxffi_core
       type(c_ptr), value :: pObject
     end subroutine
 
+    integer(c_int) function wxApp_GetArgc(pObject) &
+        bind(C, name='wxApp_GetArgc')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    type(c_ptr) function wxApp_GetCommandLine(pObject) &
+        bind(C, name='wxApp_GetCommandLine')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    type(c_ptr) function wxApp_GetArgvArray(pObject) &
+        bind(C, name='wxApp_GetArgvArray')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
     integer(c_int) function wxApp_OnInit(pObject) &
         bind(C, name='wxApp_OnInit')
       import :: c_int, c_ptr
@@ -23756,6 +23955,13 @@ module kwxffi_core
       type(c_ptr), value :: pObject
     end function
 
+    subroutine kwxCommand_SetDoResult(pObject, result_) &
+        bind(C, name='kwxCommand_SetDoResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: result_
+    end subroutine
+
     ! kwxConnection
 
     integer(c_int) function kwxConnection_Advise(pObject, item, data_, size, format) &
@@ -24788,19 +24994,6 @@ module kwxffi_core
       import :: c_ptr
       type(c_ptr), value :: pObject
     end function
-
-    ! wxClientData
-
-    type(c_ptr) function wxClientData_Create() &
-        bind(C, name='wxClientData_Create')
-      import :: c_ptr
-    end function
-
-    subroutine wxClientData_Delete(pObject) &
-        bind(C, name='wxClientData_Delete')
-      import :: c_ptr
-      type(c_ptr), value :: pObject
-    end subroutine
 
     ! wxClientDataContainer
 
@@ -26005,6 +26198,13 @@ module kwxffi_core
         bind(C, name='wxFFile_Tell')
       import :: c_int64_t, c_ptr
       type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxFFile_Write(pObject, text) &
+        bind(C, name='wxFFile_Write')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: text
     end function
 
     ! wxFFileInputStream
@@ -28216,6 +28416,14 @@ module kwxffi_core
         bind(C, name='wxStreamToTextRedirector_Delete')
       import :: c_ptr
       type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine wxStreamToTextRedirector_WriteString(pObject, buffer, len_) &
+        bind(C, name='wxStreamToTextRedirector_WriteString')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: buffer
+      integer(c_int), value :: len_
     end subroutine
 
     ! wxStringClientData

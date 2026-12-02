@@ -37,7 +37,8 @@ module wx_task_bar_jump_list_item
 
 contains
 
-    function wx_task_bar_jump_list_item_create_default(parentcategory, type, title, filepath, arguments, tooltip, iconpath, iconindex) result(result_object)
+    function wx_task_bar_jump_list_item_create_default(parentcategory, type, title, filepath, arguments, tooltip, iconpath,  &
+        iconindex) result(result_object)
         class(wxtaskbarjumplistcategory_t), intent(in) :: parentcategory
         integer(c_int), intent(in) :: type
         character(len=*), intent(in) :: title
@@ -57,7 +58,8 @@ contains
         arguments_ptr = to_wxstring(arguments)
         tooltip_ptr = to_wxstring(tooltip)
         iconpath_ptr = to_wxstring(iconpath)
-        result_object%ptr = wxTaskBarJumpListItem_CreateDefault(parentcategory%ptr, type, title_ptr, filepath_ptr, arguments_ptr, tooltip_ptr, iconpath_ptr, iconindex)
+        result_object%ptr = wxTaskBarJumpListItem_CreateDefault(parentcategory%ptr, type, title_ptr, filepath_ptr, arguments_ptr, tooltip_ptr, iconpath_ptr,  &
+            iconindex)
         result_object%owned = .true.
         call wxString_Delete(title_ptr)
         call wxString_Delete(filepath_ptr)

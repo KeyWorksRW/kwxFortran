@@ -110,7 +110,6 @@ contains
         character(len=:), allocatable :: result_text
         result_text_ptr = wxVersionInfo_GetName(self%ptr)
         result_text = from_wxstring(result_text_ptr)
-        call wxString_Delete(result_text_ptr)
     end function wx_version_info_get_name
 
     function wx_version_info_get_major(self) result(result_value)
@@ -143,7 +142,6 @@ contains
         character(len=:), allocatable :: result_text
         result_text_ptr = wxVersionInfo_GetDescription(self%ptr)
         result_text = from_wxstring(result_text_ptr)
-        call wxString_Delete(result_text_ptr)
     end function wx_version_info_get_description
 
     function wx_version_info_get_copyright(self) result(result_text)
@@ -152,7 +150,6 @@ contains
         character(len=:), allocatable :: result_text
         result_text_ptr = wxVersionInfo_GetCopyright(self%ptr)
         result_text = from_wxstring(result_text_ptr)
-        call wxString_Delete(result_text_ptr)
     end function wx_version_info_get_copyright
 
     function wx_version_info_get_version_string(self) result(result_text)

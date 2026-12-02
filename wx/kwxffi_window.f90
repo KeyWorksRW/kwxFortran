@@ -2637,6 +2637,13 @@ module kwxffi_window
       integer(c_int), value :: height
     end subroutine
 
+    subroutine wxWindow_SetOnDoGetBestClientSize(pObject, pFunction) &
+        bind(C, name='wxWindow_SetOnDoGetBestClientSize')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
     subroutine wxWindow_SetAcceleratorTable(pObject, accel) &
         bind(C, name='wxWindow_SetAcceleratorTable')
       import :: c_ptr
@@ -6246,11 +6253,12 @@ module kwxffi_window
       integer(c_int), value :: toolid
     end subroutine
 
-    integer(c_int) function wxToolBar_AddControl(pObject, ctrl) &
+    type(c_ptr) function wxToolBar_AddControl(pObject, ctrl, label) &
         bind(C, name='wxToolBar_AddControl')
-      import :: c_int, c_ptr
+      import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: ctrl
+      type(c_ptr), value :: label
     end function
 
     type(c_ptr) function wxToolBar_AddSeparator(pObject) &
@@ -6261,6 +6269,20 @@ module kwxffi_window
 
     type(c_ptr) function wxToolBar_AddTool(pObject, toolid, label, bitmap, bmpDisabled, kind_, shortHelp, longHelp, data_) &
         bind(C, name='wxToolBar_AddTool')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: toolid
+      type(c_ptr), value :: label
+      type(c_ptr), value :: bitmap
+      type(c_ptr), value :: bmpDisabled
+      integer(c_int), value :: kind_
+      type(c_ptr), value :: shortHelp
+      type(c_ptr), value :: longHelp
+      type(c_ptr), value :: data_
+    end function
+
+    type(c_ptr) function wxToolBar_AddToolBundle(pObject, toolid, label, bitmap, bmpDisabled, kind_, shortHelp, longHelp, data_) &
+        bind(C, name='wxToolBar_AddToolBundle')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       integer(c_int), value :: toolid
@@ -6297,6 +6319,13 @@ module kwxffi_window
       type(c_ptr), value :: pObject
       integer(c_int), value :: id
     end function
+
+    subroutine wxToolBar_DeleteDetachedTool(pObject, tool) &
+        bind(C, name='wxToolBar_DeleteDetachedTool')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: tool
+    end subroutine
 
     integer(c_int) function wxToolBar_DeleteToolByPos(pObject, pos) &
         bind(C, name='wxToolBar_DeleteToolByPos')
@@ -6398,6 +6427,13 @@ module kwxffi_window
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       integer(c_int), value :: id
+    end function
+
+    type(c_ptr) function wxToolBar_AddDetachedTool(pObject, tool) &
+        bind(C, name='wxToolBar_AddDetachedTool')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: tool
     end function
 
     subroutine wxToolBar_SetMargins(pObject, x, y) &
@@ -6987,6 +7023,202 @@ module kwxffi_window
       type(c_ptr), value :: text
       type(c_ptr), value :: result_
     end subroutine
+
+    ! wxVListBoxComboPopup
+
+    type(c_ptr) function wxVListBoxComboPopup_Create() &
+        bind(C, name='wxVListBoxComboPopup_Create')
+      import :: c_ptr
+    end function
+
+    subroutine wxVListBoxComboPopup_Delete(pObject) &
+        bind(C, name='wxVListBoxComboPopup_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    integer(c_int) function wxVListBoxComboPopup_Append(pObject, item) &
+        bind(C, name='wxVListBoxComboPopup_Append')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: item
+    end function
+
+    subroutine wxVListBoxComboPopup_Insert(pObject, item, pos) &
+        bind(C, name='wxVListBoxComboPopup_Insert')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: item
+      integer(c_int), value :: pos
+    end subroutine
+
+    subroutine wxVListBoxComboPopup_Clear(pObject) &
+        bind(C, name='wxVListBoxComboPopup_Clear')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine wxVListBoxComboPopup_Remove(pObject, item) &
+        bind(C, name='wxVListBoxComboPopup_Remove')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: item
+    end subroutine
+
+    integer(c_int) function wxVListBoxComboPopup_GetCount(pObject) &
+        bind(C, name='wxVListBoxComboPopup_GetCount')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    type(c_ptr) function wxVListBoxComboPopup_GetString(pObject, item) &
+        bind(C, name='wxVListBoxComboPopup_GetString')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: item
+    end function
+
+    subroutine wxVListBoxComboPopup_SetString(pObject, item, text) &
+        bind(C, name='wxVListBoxComboPopup_SetString')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: item
+      type(c_ptr), value :: text
+    end subroutine
+
+    integer(c_int) function wxVListBoxComboPopup_FindString(pObject, item, case_sensitive) &
+        bind(C, name='wxVListBoxComboPopup_FindString')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: item
+      integer(c_int), value :: case_sensitive
+    end function
+
+    subroutine wxVListBoxComboPopup_SetSelection(pObject, item) &
+        bind(C, name='wxVListBoxComboPopup_SetSelection')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: item
+    end subroutine
+
+    integer(c_int) function wxVListBoxComboPopup_GetSelection(pObject) &
+        bind(C, name='wxVListBoxComboPopup_GetSelection')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxVListBoxComboPopup_SetStringValue(pObject, value_) &
+        bind(C, name='wxVListBoxComboPopup_SetStringValue')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: value_
+    end subroutine
+
+    type(c_ptr) function wxVListBoxComboPopup_GetStringValue(pObject) &
+        bind(C, name='wxVListBoxComboPopup_GetStringValue')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    ! kwxVListBoxComboPopup
+
+    type(c_ptr) function kwxVListBoxComboPopup_Create(pObject) &
+        bind(C, name='kwxVListBoxComboPopup_Create')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine kwxVListBoxComboPopup_Delete(pObject) &
+        bind(C, name='kwxVListBoxComboPopup_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnDrawItem(pObject, pFunction) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnDrawItem')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnDrawBackground(pObject, pFunction) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnDrawBackground')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnMeasureItem(pObject, pFunction) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnMeasureItem')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnMeasureItemWidth(pObject, pFunction) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnMeasureItemWidth')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnDrawItemWithData(pObject, pFunction, data_) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnDrawItemWithData')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+      type(c_ptr), value :: data_
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnDrawBackgroundWithData(pObject, pFunction, data_) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnDrawBackgroundWithData')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+      type(c_ptr), value :: data_
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnMeasureItemWithData(pObject, pFunction, data_) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnMeasureItemWithData')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+      type(c_ptr), value :: data_
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData(pObject, pFunction, data_) &
+        bind(C, name='kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+      type(c_ptr), value :: data_
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetMeasureItemResult(pObject, height) &
+        bind(C, name='kwxVListBoxComboPopup_SetMeasureItemResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: height
+    end subroutine
+
+    subroutine kwxVListBoxComboPopup_SetMeasureItemWidthResult(pObject, width) &
+        bind(C, name='kwxVListBoxComboPopup_SetMeasureItemWidthResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: width
+    end subroutine
+
+    integer(c_int) function kwxVListBoxComboPopup_GetPendingItem(pObject) &
+        bind(C, name='kwxVListBoxComboPopup_GetPendingItem')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function kwxVListBoxComboPopup_GetPendingFlags(pObject) &
+        bind(C, name='kwxVListBoxComboPopup_GetPendingFlags')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
 
     ! kwxCustomBackgroundWindow
 
@@ -7878,6 +8110,83 @@ module kwxffi_window
       type(c_ptr), value :: pObject
     end subroutine
 
+    ! wxIntegerValidator
+
+    type(c_ptr) function wxIntegerValidator_Create(min_value, max_value, style) &
+        bind(C, name='wxIntegerValidator_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: min_value
+      integer(c_int), value :: max_value
+      integer(c_int), value :: style
+    end function
+
+    type(c_ptr) function wxIntegerValidator_CreateWithValue(value_, min_value, max_value, style) &
+        bind(C, name='wxIntegerValidator_CreateWithValue')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: value_
+      integer(c_int), value :: min_value
+      integer(c_int), value :: max_value
+      integer(c_int), value :: style
+    end function
+
+    type(c_ptr) function wxIntegerValidator_CreateWithInt(value_, min_value, max_value, style) &
+        bind(C, name='wxIntegerValidator_CreateWithInt')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: value_
+      integer(c_int), value :: min_value
+      integer(c_int), value :: max_value
+      integer(c_int), value :: style
+    end function
+
+    type(c_ptr) function wxIntegerValidator_CreateWithUShort(value_, min_value, max_value, style) &
+        bind(C, name='wxIntegerValidator_CreateWithUShort')
+      import :: c_int, c_ptr, c_short
+      type(c_ptr), value :: value_
+      integer(c_short), value :: min_value
+      integer(c_short), value :: max_value
+      integer(c_int), value :: style
+    end function
+
+    subroutine wxIntegerValidator_Delete(pObject) &
+        bind(C, name='wxIntegerValidator_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    integer(c_int) function wxIntegerValidator_GetStyle(pObject) &
+        bind(C, name='wxIntegerValidator_GetStyle')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxIntegerValidator_GetValue(pObject) &
+        bind(C, name='wxIntegerValidator_GetValue')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxIntegerValidator_SetRange(pObject, min_value, max_value) &
+        bind(C, name='wxIntegerValidator_SetRange')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: min_value
+      integer(c_int), value :: max_value
+    end subroutine
+
+    subroutine wxIntegerValidator_SetStyle(pObject, style) &
+        bind(C, name='wxIntegerValidator_SetStyle')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: style
+    end subroutine
+
+    subroutine wxIntegerValidator_SetValue(pObject, value_) &
+        bind(C, name='wxIntegerValidator_SetValue')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: value_
+    end subroutine
+
     ! wxRichMessageDialog
 
     type(c_ptr) function wxRichMessageDialog_Create(parent, message, caption, style) &
@@ -8283,6 +8592,34 @@ module kwxffi_window
       type(c_ptr), value :: ref
     end subroutine
 
+    ! kwxWindow
+
+    type(c_ptr) function kwxWindow_Create(pObject, parent, id, x, y, width, height, style) &
+        bind(C, name='kwxWindow_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+    end function
+
+    subroutine kwxWindow_Delete(pObject) &
+        bind(C, name='kwxWindow_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine kwxWindow_SetOnDoGetBestClientSize(pObject, pFunction) &
+        bind(C, name='kwxWindow_SetOnDoGetBestClientSize')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
     ! kwxPanel
 
     type(c_ptr) function kwxPanel_Create(pObject, parent, id, x, y, width, height, style) &
@@ -8430,6 +8767,37 @@ module kwxffi_window
       type(c_ptr), value :: handle
     end function
 
+    type(c_ptr) function kwxNativeWindow_CreateWithSplitButton(pObject, parent, id, text, width, height) &
+        bind(C, name='kwxNativeWindow_CreateWithSplitButton')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: text
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+    end function
+
+    type(c_ptr) function kwxNativeWindow_MakeNativeHandle(parent, class_name, caption, x, y, width, height, style, id) &
+        bind(C, name='kwxNativeWindow_MakeNativeHandle')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: parent
+      type(c_ptr), value :: class_name
+      type(c_ptr), value :: caption
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_int), value :: style
+      integer(c_int), value :: id
+    end function
+
+    subroutine kwxNativeWindow_DestroyNativeHandle(handle) &
+        bind(C, name='kwxNativeWindow_DestroyNativeHandle')
+      import :: c_ptr
+      type(c_ptr), value :: handle
+    end subroutine
+
     subroutine kwxNativeWindow_Delete(pObject) &
         bind(C, name='kwxNativeWindow_Delete')
       import :: c_ptr
@@ -8441,6 +8809,32 @@ module kwxffi_window
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    integer(c_int) function kwxNativeWindow_GetNotifyCode(pObject, lParam) &
+        bind(C, name='kwxNativeWindow_GetNotifyCode')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: lParam
+    end function
+
+    subroutine kwxNativeWindow_GetNotifyButtonRect(pObject, lParam, x, y, width, height) &
+        bind(C, name='kwxNativeWindow_GetNotifyButtonRect')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: lParam
+      type(c_ptr), value :: x
+      type(c_ptr), value :: y
+      type(c_ptr), value :: width
+      type(c_ptr), value :: height
+    end subroutine
+
+    subroutine kwxNativeWindow_SetNotifyResult(pObject, result_, value_) &
+        bind(C, name='kwxNativeWindow_SetNotifyResult')
+      import :: c_ptr, c_size_t
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+      integer(c_size_t), value :: value_
     end subroutine
 
     ! kwxFrame
@@ -14904,6 +15298,12 @@ module kwxffi_window
 
     type(c_ptr) function wxGenericValidator_CreateBool(value_) &
         bind(C, name='wxGenericValidator_CreateBool')
+      import :: c_ptr
+      type(c_ptr), value :: value_
+    end function
+
+    type(c_ptr) function wxGenericValidator_CreateBoolPointer(value_) &
+        bind(C, name='wxGenericValidator_CreateBoolPointer')
       import :: c_ptr
       type(c_ptr), value :: value_
     end function

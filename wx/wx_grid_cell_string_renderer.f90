@@ -33,7 +33,8 @@ contains
         integer(c_int), intent(in) :: row
         integer(c_int), intent(in) :: col
         logical, intent(in) :: is_selected
-        call wxGridCellStringRenderer_Draw(self%ptr, grid%ptr, attr%ptr, dc%ptr, x, y, width, height, row, col, merge(1_c_int, 0_c_int, is_selected))
+        call wxGridCellStringRenderer_Draw(self%ptr, grid%ptr, attr%ptr, dc%ptr, x, y, width, height, row, col, merge(1_c_int, 0_c_int,  &
+            is_selected))
     end subroutine wx_grid_cell_string_renderer_draw
 
     function wx_grid_cell_string_renderer_get_preferred_size(self, grid, attr, dc, row, col) result(result_object)

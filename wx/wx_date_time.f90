@@ -835,9 +835,11 @@ contains
 
     function wx_date_time_parse_date(self, date) result(result_value)
         class(wxdatetime_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: date
+        character(len=*), intent(in) :: date
+        character(kind=c_char, len=:), allocatable, target :: date_c
         type(c_ptr) :: result_value
-        result_value = wxDateTime_ParseDate(self%ptr, date)
+        date_c = trim(date) // c_null_char
+        result_value = wxDateTime_ParseDate(self%ptr, c_loc(date_c))
     end function wx_date_time_parse_date
 
     function wx_date_time_parse_date_time(self, datetime) result(result_value)

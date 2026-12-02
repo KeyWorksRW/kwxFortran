@@ -144,7 +144,8 @@ FetchContent_MakeAvailable(kwxFFI)
 if(KWXFFI_BUILD_SHARED OR KWXFFI_BUILD_BOTH)
     message(FATAL_ERROR
         "kwxFortran requires a static kwxFFI. Shared (DLL) builds are not supported "
-        "because kwxApp.cpp and wxWidgets must resolve to a single copy per process.")
+        "because the kwxApp_* bridge lives inside kwxFFI and wxWidgets must resolve to a "
+        "single copy per process.")
 endif()
 
 # Override kwxFFI output directories to place the static library in root bin/ directory
@@ -180,11 +181,13 @@ if(TARGET generate_fortran_bindings)
     add_dependencies(kwxFortran generate_fortran_bindings)
 endif()
 
-# Link against kwxFFI for FFI symbols AND wxWidgets for kwxApp.cpp
-# Both kwxFFI and wxWidgets are static libraries
+# Link against kwxFFI for the FFI symbols and the kwxApp_* bridge, and against wxWidgets
+# because that bridge calls into wx, so wx must be present at final link. Both kwxFFI and
+# wxWidgets are static libraries.
 target_link_libraries(kwxFortran PRIVATE kwxFFI wxbase wxcore)
 
-# Include wxWidgets headers for kwxApp.cpp (platform-specific setup.h location)
+# Include wxWidgets headers for the kwxApp_* bridge reached through kwxFFI (platform-specific
+# setup.h location)
 target_include_directories(kwxFortran PRIVATE
     ${WX_SRC_DIR}/include
 )
@@ -261,8 +264,8 @@ endif()
 
 # Samples live in samples/<name>/<name>.f90. Only names whose entry file exists
 # are built, so a sample that has not been ported yet never breaks configure.
-set(SAMPLE_TARGETS access about animate archive artprov aui calendar caret collpane combo config console dataview debugrpt dialogs display dnd docview dragimag drawing erase event font grid image internat ipc minimal notebook
-    preferences richtext widgets wizard)
+set(SAMPLE_TARGETS access about animate archive artprov aui calendar caret collpane combo config console dataview debugrpt dialogs display dnd docview dragimag drawing erase event font grid image internat ipc layout minimal notebook
+    preferences richtext toolbar validate vscroll widget widgets wizard wrapsizer)
 
 # Samples that use the wxAppConsole lifecycle (kwxConsoleInitialize /
 # kwxConsoleRun / kwxConsoleShutdown) are console-subsystem executables: they

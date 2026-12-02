@@ -29,7 +29,8 @@ module kwx_printout
 
 contains
 
-    function kwx_printout_create(title, self_2, fnbegindocument, fnenddocument, fnbeginprinting, fnendprinting, fnprepareprinting, fnprintpage, fnhaspage, doonpageinfo) result(result_value)
+    function kwx_printout_create(title, self_2, fnbegindocument, fnenddocument, fnbeginprinting, fnendprinting, fnprepareprinting,  &
+        fnprintpage, fnhaspage, doonpageinfo) result(result_value)
         type(c_ptr), intent(in), value :: title
         type(c_ptr), intent(in), value :: self_2
         type(c_ptr), intent(in), value :: fnbegindocument
@@ -41,7 +42,8 @@ contains
         type(c_ptr), intent(in), value :: fnhaspage
         type(c_ptr), intent(in), value :: doonpageinfo
         type(c_ptr) :: result_value
-        result_value = kwxPrintout_Create(title, self_2, fnbegindocument, fnenddocument, fnbeginprinting, fnendprinting, fnprepareprinting, fnprintpage, fnhaspage, doonpageinfo)
+        result_value = kwxPrintout_Create(title, self_2, fnbegindocument, fnenddocument, fnbeginprinting, fnendprinting, fnprepareprinting, fnprintpage,  &
+            fnhaspage, doonpageinfo)
     end function kwx_printout_create
 
     subroutine kwx_printout_delete(self)

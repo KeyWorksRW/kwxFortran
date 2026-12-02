@@ -35,7 +35,9 @@ module kwx_grid_table
 
 contains
 
-    function kwx_grid_table_create(pobject, fngetnumberrows, fngetnumbercols, fngetvalue, fnsetvalue, fnisemptycell, fnclear, fninsertrows, fnappendrows, fndeleterows, fninsertcols, fnappendcols, fndeletecols, fnsetrowlabelvalue, fnsetcollabelvalue, fngetrowlabelvalue, fngetcollabelvalue) result(result_object)
+    function kwx_grid_table_create(pobject, fngetnumberrows, fngetnumbercols, fngetvalue, fnsetvalue, fnisemptycell, fnclear,  &
+        fninsertrows, fnappendrows, fndeleterows, fninsertcols, fnappendcols, fndeletecols, fnsetrowlabelvalue, fnsetcollabelvalue,  &
+        fngetrowlabelvalue, fngetcollabelvalue) result(result_object)
         type(c_ptr), intent(in), value :: pobject
         type(c_ptr), intent(in), value :: fngetnumberrows
         type(c_ptr), intent(in), value :: fngetnumbercols
@@ -54,7 +56,9 @@ contains
         type(c_ptr), intent(in), value :: fngetrowlabelvalue
         type(c_ptr), intent(in), value :: fngetcollabelvalue
         type(kwxgridtable_t) :: result_object
-        result_object%ptr = kwxGridTable_Create(pobject, fngetnumberrows, fngetnumbercols, fngetvalue, fnsetvalue, fnisemptycell, fnclear, fninsertrows, fnappendrows, fndeleterows, fninsertcols, fnappendcols, fndeletecols, fnsetrowlabelvalue, fnsetcollabelvalue, fngetrowlabelvalue, fngetcollabelvalue)
+        result_object%ptr = kwxGridTable_Create(pobject, fngetnumberrows, fngetnumbercols, fngetvalue, fnsetvalue, fnisemptycell, fnclear, fninsertrows,  &
+            fnappendrows, fndeleterows, fninsertcols, fnappendcols, fndeletecols, fnsetrowlabelvalue, fnsetcollabelvalue,  &
+            fngetrowlabelvalue, fngetcollabelvalue)
         result_object%owned = .true.
     end function kwx_grid_table_create
 

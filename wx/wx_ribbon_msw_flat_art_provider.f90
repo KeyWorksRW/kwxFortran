@@ -148,7 +148,8 @@ contains
         call wxRibbonMSWFlatArtProvider_DrawButtonBarBackground(self%ptr, dc%ptr, wnd%ptr, left, top, width, height)
     end subroutine wx_ribbon_msw_flat_art_provider_draw_button_bar_background
 
-    subroutine wx_ribbon_msw_flat_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label, bitmap_large, bitmap_small)
+    subroutine wx_ribbon_msw_flat_art_provider_draw_button_bar_button(self, dc, wnd, left, top, width, height, kind, state, label,  &
+        bitmap_large, bitmap_small)
         class(wxribbonmswflatartprovider_t), intent(in) :: self
         class(wxdc_t), intent(in) :: dc
         class(wxwindow_t), intent(in) :: wnd
@@ -163,7 +164,8 @@ contains
         class(wxbitmap_t), intent(in) :: bitmap_small
         type(c_ptr) :: label_ptr
         label_ptr = to_wxstring(label)
-        call wxRibbonMSWFlatArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr, bitmap_large%ptr, bitmap_small%ptr)
+        call wxRibbonMSWFlatArtProvider_DrawButtonBarButton(self%ptr, dc%ptr, wnd%ptr, left, top, width, height, kind, state, label_ptr,  &
+            bitmap_large%ptr, bitmap_small%ptr)
         call wxString_Delete(label_ptr)
     end subroutine wx_ribbon_msw_flat_art_provider_draw_button_bar_button
 

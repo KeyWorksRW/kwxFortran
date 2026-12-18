@@ -641,7 +641,7 @@ contains
 
     function wx_property_grid_get_splitter_position(self, splitter_index) result(result_value)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: splitter_index
+        integer(c_int32_t), intent(in) :: splitter_index
         integer(c_int) :: result_value
         result_value = wxPropertyGrid_GetSplitterPosition(self%ptr, splitter_index)
     end function wx_property_grid_get_splitter_position
@@ -683,7 +683,7 @@ contains
 
     subroutine wx_property_grid_make_column_editable(self, column, editable)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         logical, intent(in) :: editable
         call wxPropertyGrid_MakeColumnEditable(self%ptr, column, merge(1_c_int, 0_c_int, editable))
     end subroutine wx_property_grid_make_column_editable
@@ -739,7 +739,7 @@ contains
 
     subroutine wx_property_grid_begin_label_edit(self, column)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         call wxPropertyGrid_BeginLabelEdit(self%ptr, column)
     end subroutine wx_property_grid_begin_label_edit
 
@@ -873,7 +873,7 @@ contains
 
     function wx_property_grid_get_common_value_label(self, index) result(result_text)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxPropertyGrid_GetCommonValueLabel(self%ptr, index)
@@ -1460,7 +1460,7 @@ contains
 
     function wx_property_grid_set_column_proportion(self, column, proportion) result(result_value)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int), intent(in) :: proportion
         logical :: result_value
         result_value = (wxPropertyGridInterface_SetColumnProportion(self%ptr, column, proportion) /= 0)
@@ -1468,7 +1468,7 @@ contains
 
     function wx_property_grid_get_column_proportion(self, column) result(result_value)
         class(wxpropertygrid_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridInterface_GetColumnProportion(self%ptr, column)
     end function wx_property_grid_get_column_proportion

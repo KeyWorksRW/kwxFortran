@@ -143,7 +143,7 @@ contains
 
     subroutine wx_data_view_list_store_insert_column(self, pos, variant_type)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         character(len=*), intent(in) :: variant_type
         type(c_ptr) :: variant_type_ptr
         variant_type_ptr = to_wxstring(variant_type)
@@ -167,7 +167,7 @@ contains
 
     subroutine wx_data_view_list_store_insert_item(self, row, values, data)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         type(c_ptr), intent(in), value :: values
         integer(c_size_t), intent(in) :: data
         call wxDataViewListStore_InsertItem(self%ptr, row, values, data)
@@ -175,7 +175,7 @@ contains
 
     subroutine wx_data_view_list_store_delete_item(self, pos)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         call wxDataViewListStore_DeleteItem(self%ptr, pos)
     end subroutine wx_data_view_list_store_delete_item
 
@@ -212,16 +212,16 @@ contains
     subroutine wx_data_view_list_store_get_value_by_row(self, value, row, col)
         class(wxdataviewliststore_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewListStore_GetValueByRow(self%ptr, value%ptr, row, col)
     end subroutine wx_data_view_list_store_get_value_by_row
 
     function wx_data_view_list_store_set_value_by_row(self, value, row, col) result(result_value)
         class(wxdataviewliststore_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewListStore_SetValueByRow(self%ptr, value%ptr, row, col) /= 0)
     end function wx_data_view_list_store_set_value_by_row
@@ -235,16 +235,16 @@ contains
 
     function wx_data_view_list_store_is_enabled_by_row(self, row, col) result(result_value)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewListStore_IsEnabledByRow(self%ptr, row, col) /= 0)
     end function wx_data_view_list_store_is_enabled_by_row
 
     function wx_data_view_list_store_get_attr_by_row(self, row, col, attr) result(result_value)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         class(wxdataviewitemattr_t), intent(in) :: attr
         logical :: result_value
         result_value = (wxDataViewListStore_GetAttrByRow(self%ptr, row, col, attr%ptr) /= 0)
@@ -258,14 +258,14 @@ contains
 
     function wx_data_view_list_store_get_item(self, row) result(result_object)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         type(wxdataviewitem_t) :: result_object
         result_object = wxdataviewitem_from_ptr(wxDataViewListStore_GetItem(self%ptr, row), .true.)
     end function wx_data_view_list_store_get_item
 
     subroutine wx_data_view_list_store_reset(self, new_size)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: new_size
+        integer(c_int32_t), intent(in) :: new_size
         call wxDataViewListStore_Reset(self%ptr, new_size)
     end subroutine wx_data_view_list_store_reset
 
@@ -276,19 +276,19 @@ contains
 
     subroutine wx_data_view_list_store_row_changed(self, row)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewListStore_RowChanged(self%ptr, row)
     end subroutine wx_data_view_list_store_row_changed
 
     subroutine wx_data_view_list_store_row_deleted(self, row)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewListStore_RowDeleted(self%ptr, row)
     end subroutine wx_data_view_list_store_row_deleted
 
     subroutine wx_data_view_list_store_row_inserted(self, before)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: before
+        integer(c_int32_t), intent(in) :: before
         call wxDataViewListStore_RowInserted(self%ptr, before)
     end subroutine wx_data_view_list_store_row_inserted
 
@@ -299,8 +299,8 @@ contains
 
     subroutine wx_data_view_list_store_row_value_changed(self, row, col)
         class(wxdataviewliststore_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewListStore_RowValueChanged(self%ptr, row, col)
     end subroutine wx_data_view_list_store_row_value_changed
 

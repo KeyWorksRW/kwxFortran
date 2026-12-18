@@ -100,7 +100,7 @@ contains
 
     subroutine wx_notebook_set_internal_border(self, border)
         class(wxnotebook_t), intent(in) :: self
-        integer(c_int), intent(in) :: border
+        integer(c_int32_t), intent(in) :: border
         call wxNotebook_SetInternalBorder(self%ptr, border)
     end subroutine wx_notebook_set_internal_border
 

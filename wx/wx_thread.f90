@@ -7,9 +7,9 @@ module wx_thread
         wxThread_GetPriority, wxThread_IsAlive, wxThread_IsDetached, wxThread_IsMain,  &
         wxThread_IsPaused, wxThread_IsRunning, wxThread_Kill, wxThread_MSWGetHandle,  &
         wxThread_Pause, wxThread_Resume, wxThread_Run, wxThread_SetConcurrency,  &
-        wxThread_SetNameForCurrent, wxThread_SetOnExit, wxThread_SetOnTestDestroy,  &
-        wxThread_SetPriority, wxThread_Sleep, wxThread_Start, wxThread_TestDestroy, wxThread_This,  &
-        wxThread_Wait, wxThread_Yield
+        wxThread_SetHookResult, wxThread_SetName, wxThread_SetNameForCurrent, wxThread_SetOnExit,  &
+        wxThread_SetOnTestDestroy, wxThread_SetPriority, wxThread_Sleep, wxThread_Start,  &
+        wxThread_TestDestroy, wxThread_This, wxThread_Wait, wxThread_Yield
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
     implicit none
@@ -35,6 +35,8 @@ module wx_thread
     public :: wx_thread_get_priority
     public :: wx_thread_set_on_test_destroy
     public :: wx_thread_set_on_exit
+    public :: wx_thread_set_hook_result
+    public :: wx_thread_set_name
     public :: wx_thread_get_kind
     public :: wx_thread_is_detached
     public :: wx_thread_kill
@@ -141,7 +143,7 @@ contains
 
     function wx_thread_get_id(self) result(result_value)
         class(wxthread_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxThread_GetId(self%ptr)
     end function wx_thread_get_id
 
@@ -168,6 +170,22 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call wxThread_SetOnExit(self%ptr, pfunction)
     end subroutine wx_thread_set_on_exit
+
+    subroutine wx_thread_set_hook_result(self, result)
+        class(wxthread_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call wxThread_SetHookResult(self%ptr, result)
+    end subroutine wx_thread_set_hook_result
+
+    function wx_thread_set_name(self, name) result(result_value)
+        class(wxthread_t), intent(in) :: self
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: name_ptr
+        logical :: result_value
+        name_ptr = to_wxstring(name)
+        result_value = (wxThread_SetName(self%ptr, name_ptr) /= 0)
+        call wxString_Delete(name_ptr)
+    end function wx_thread_set_name
 
     function wx_thread_get_kind(self) result(result_value)
         class(wxthread_t), intent(in) :: self

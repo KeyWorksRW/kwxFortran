@@ -158,7 +158,7 @@ contains
 
     subroutine wx_tree_ctrl_base_set_indent(self, indent)
         class(wxtreectrlbase_t), intent(in) :: self
-        integer(c_int), intent(in) :: indent
+        integer(c_int32_t), intent(in) :: indent
         call wxTreeCtrlBase_SetIndent(self%ptr, indent)
     end subroutine wx_tree_ctrl_base_set_indent
 
@@ -170,7 +170,7 @@ contains
 
     subroutine wx_tree_ctrl_base_set_spacing(self, spacing)
         class(wxtreectrlbase_t), intent(in) :: self
-        integer(c_int), intent(in) :: spacing
+        integer(c_int32_t), intent(in) :: spacing
         call wxTreeCtrlBase_SetSpacing(self%ptr, spacing)
     end subroutine wx_tree_ctrl_base_set_spacing
 

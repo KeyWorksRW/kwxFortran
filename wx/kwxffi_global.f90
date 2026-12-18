@@ -2825,6 +2825,11 @@ module kwxffi_global
       import :: c_int
     end function
 
+    integer(c_int) function RIBBON_BAR_EXPANDED() &
+        bind(C, name='expRIBBON_BAR_EXPANDED')
+      import :: c_int
+    end function
+
     integer(c_int) function RIBBON_BAR_FLOW_HORIZONTAL() &
         bind(C, name='expRIBBON_BAR_FLOW_HORIZONTAL')
       import :: c_int
@@ -2837,6 +2842,16 @@ module kwxffi_global
 
     integer(c_int) function RIBBON_BAR_FOLDBAR_STYLE() &
         bind(C, name='expRIBBON_BAR_FOLDBAR_STYLE')
+      import :: c_int
+    end function
+
+    integer(c_int) function RIBBON_BAR_MINIMIZED() &
+        bind(C, name='expRIBBON_BAR_MINIMIZED')
+      import :: c_int
+    end function
+
+    integer(c_int) function RIBBON_BAR_PINNED() &
+        bind(C, name='expRIBBON_BAR_PINNED')
       import :: c_int
     end function
 
@@ -4347,6 +4362,41 @@ module kwxffi_global
 
     integer(c_int) function wxBACKINGSTORE() &
         bind(C, name='expwxBACKINGSTORE')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_BUTTON_CARD() &
+        bind(C, name='expwxBACKSTAGE_BUTTON_CARD')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_BUTTON_TILE() &
+        bind(C, name='expwxBACKSTAGE_BUTTON_TILE')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_BUTTON_WIDE() &
+        bind(C, name='expwxBACKSTAGE_BUTTON_WIDE')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_HEADING_SECTION() &
+        bind(C, name='expwxBACKSTAGE_HEADING_SECTION')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_HEADING_TITLE() &
+        bind(C, name='expwxBACKSTAGE_HEADING_TITLE')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_HIGHLIGHT_FLAT() &
+        bind(C, name='expwxBACKSTAGE_HIGHLIGHT_FLAT')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxBACKSTAGE_HIGHLIGHT_GLOSSY() &
+        bind(C, name='expwxBACKSTAGE_HIGHLIGHT_GLOSSY')
       import :: c_int
     end function
 
@@ -8090,6 +8140,16 @@ module kwxffi_global
 
     integer(c_int) function wxHELP_NETSCAPE() &
         bind(C, name='expwxHELP_NETSCAPE')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxHELP_SEARCH_ALL() &
+        bind(C, name='expwxHELP_SEARCH_ALL')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxHELP_SEARCH_INDEX() &
+        bind(C, name='expwxHELP_SEARCH_INDEX')
       import :: c_int
     end function
 
@@ -12258,6 +12318,46 @@ module kwxffi_global
       import :: c_int
     end function
 
+    type(c_ptr) function wxPGEditor_CheckBox() &
+        bind(C, name='expwxPGEditor_CheckBox')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_Choice() &
+        bind(C, name='expwxPGEditor_Choice')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_ChoiceAndButton() &
+        bind(C, name='expwxPGEditor_ChoiceAndButton')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_ComboBox() &
+        bind(C, name='expwxPGEditor_ComboBox')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_DatePickerCtrl() &
+        bind(C, name='expwxPGEditor_DatePickerCtrl')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_SpinCtrl() &
+        bind(C, name='expwxPGEditor_SpinCtrl')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_TextCtrl() &
+        bind(C, name='expwxPGEditor_TextCtrl')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxPGEditor_TextCtrlAndButton() &
+        bind(C, name='expwxPGEditor_TextCtrlAndButton')
+      import :: c_ptr
+    end function
+
     type(c_ptr) function expwxPG_ARRAY_DELIMITER() &
         bind(C, name='expwxPG_ARRAY_DELIMITER')
       import :: c_ptr
@@ -13677,6 +13777,16 @@ module kwxffi_global
 
     integer(c_int) function wxROLE_SYSTEM_WINDOW() &
         bind(C, name='expwxROLE_SYSTEM_WINDOW')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxRendererVersion_Current_Age() &
+        bind(C, name='expwxRendererVersion_Current_Age')
+      import :: c_int
+    end function
+
+    integer(c_int) function wxRendererVersion_Current_Version() &
+        bind(C, name='expwxRendererVersion_Current_Version')
       import :: c_int
     end function
 
@@ -17606,9 +17716,9 @@ module kwxffi_global
 
     subroutine wxSecureZeroMemory(data_, count) &
         bind(C, name='wxSecureZeroMemory')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: data_
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: count
     end subroutine
 
     integer(c_int) function wxGetEnv(var, value_) &
@@ -18705,12 +18815,12 @@ module kwxffi_global
 
     subroutine kwxSetPixelRGBA(buffer, width, x, y, rgba) &
         bind(C, name='kwxSetPixelRGBA')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: buffer
       integer(c_int), value :: width
       integer(c_int), value :: x
       integer(c_int), value :: y
-      integer(c_int), value :: rgba
+      integer(c_int32_t), value :: rgba
     end subroutine
 
     subroutine kwxSetPixelRowRGB(buffer, width, x, y, rgb0, rgb1, count) &
@@ -18727,14 +18837,14 @@ module kwxffi_global
 
     subroutine kwxSetPixelRowRGBA(buffer, width, x, y, rgba0, rgba1, count) &
         bind(C, name='kwxSetPixelRowRGBA')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: buffer
       integer(c_int), value :: width
       integer(c_int), value :: x
       integer(c_int), value :: y
-      integer(c_int), value :: rgba0
-      integer(c_int), value :: rgba1
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: rgba0
+      integer(c_int32_t), value :: rgba1
+      integer(c_int32_t), value :: count
     end subroutine
 
     type(c_ptr) function kwxSvgStringFromBase64(base64, len_) &
@@ -19541,5 +19651,24 @@ module kwxffi_global
     end function
 
   end interface
+
+  ! Enumeration values accepted as plain integers by the C surface.
+  integer(c_int), parameter :: PGPropertyValuesFlags_DontRecurse = 0
+  integer(c_int), parameter :: PGPropertyValuesFlags_KeepStructure = 16
+  integer(c_int), parameter :: PGPropertyValuesFlags_Recurse = 32
+  integer(c_int), parameter :: PGPropertyValuesFlags_IncAttributes = 64
+  integer(c_int), parameter :: PGPropertyValuesFlags_RecurseStarts = 128
+  integer(c_int), parameter :: PGPropertyValuesFlags_Force = 256
+  integer(c_int), parameter :: PGPropertyValuesFlags_SortTopLevelOnly = 512
+  integer(c_int), parameter :: PGKeyboardAction_Invalid = 0
+  integer(c_int), parameter :: PGKeyboardAction_NextProperty = 1
+  integer(c_int), parameter :: PGKeyboardAction_PrevProperty = 2
+  integer(c_int), parameter :: PGKeyboardAction_ExpandProperty = 3
+  integer(c_int), parameter :: PGKeyboardAction_CollapseProperty = 4
+  integer(c_int), parameter :: PGKeyboardAction_CancelEdit = 5
+  integer(c_int), parameter :: PGKeyboardAction_Edit = 6
+  integer(c_int), parameter :: PGKeyboardAction_PressButton = 7
+  integer(c_int), parameter :: Kind_General = 0
+  integer(c_int), parameter :: Kind_Advanced = 1
 
 end module kwxffi_global

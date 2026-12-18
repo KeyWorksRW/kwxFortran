@@ -2,8 +2,8 @@
 module wx_gb_position
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxgbposition_from_ptr, wxgbposition_t
-    use kwxffi_core, only: wxGBPosition_Create, wxGBPosition_CreateDefault, wxGBPosition_GetCol,  &
-        wxGBPosition_GetRow, wxGBPosition_SetCol, wxGBPosition_SetRow
+    use kwxffi_core, only: wxGBPosition_Create, wxGBPosition_CreateDefault, wxGBPosition_Delete,  &
+        wxGBPosition_GetCol, wxGBPosition_GetRow, wxGBPosition_SetCol, wxGBPosition_SetRow
     implicit none
     private
 
@@ -13,6 +13,7 @@ module wx_gb_position
     public :: wx_gb_position_get_col
     public :: wx_gb_position_set_row
     public :: wx_gb_position_set_col
+    public :: wx_gb_position_delete
 
 contains
 
@@ -53,5 +54,14 @@ contains
         integer(c_int), intent(in) :: col
         call wxGBPosition_SetCol(self%ptr, col)
     end subroutine wx_gb_position_set_col
+
+    subroutine wx_gb_position_delete(self)
+        class(wxgbposition_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxGBPosition_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_gb_position_delete
 
 end module wx_gb_position

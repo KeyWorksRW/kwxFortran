@@ -72,7 +72,7 @@ contains
 
     function wx_i_paddress_service(self) result(result_value)
         class(wxipaddress_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxIPaddress_Service(self%ptr)
     end function wx_i_paddress_service
 

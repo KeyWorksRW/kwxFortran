@@ -2,8 +2,9 @@
 module kwx_v_list_box
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxvlistbox_from_ptr, kwxvlistbox_t, wxwindow_from_ptr, wxwindow_t
-    use kwxffi_controls, only: kwxVListBox_Create, kwxVListBox_Delete, kwxVListBox_SetOnOnDrawItem,  &
-        kwxVListBox_SetOnOnDrawSeparator, kwxVListBox_SetOnOnMeasureItem
+    use kwxffi_controls, only: kwxVListBox_Create, kwxVListBox_Delete, kwxVListBox_SetHookResult,  &
+        kwxVListBox_SetOnOnDrawItem, kwxVListBox_SetOnOnDrawSeparator,  &
+        kwxVListBox_SetOnOnMeasureItem
     implicit none
     private
 
@@ -12,6 +13,7 @@ module kwx_v_list_box
     public :: kwx_v_list_box_set_on_on_draw_item
     public :: kwx_v_list_box_set_on_on_draw_separator
     public :: kwx_v_list_box_set_on_on_measure_item
+    public :: kwx_v_list_box_set_hook_result
 
 contains
 
@@ -55,5 +57,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxVListBox_SetOnOnMeasureItem(self%ptr, pfunction)
     end subroutine kwx_v_list_box_set_on_on_measure_item
+
+    subroutine kwx_v_list_box_set_hook_result(self, result)
+        class(kwxvlistbox_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxVListBox_SetHookResult(self%ptr, result)
+    end subroutine kwx_v_list_box_set_hook_result
 
 end module kwx_v_list_box

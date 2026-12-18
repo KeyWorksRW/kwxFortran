@@ -8,7 +8,8 @@ module wx_web_view_ie
     use kwxffi_webview, only: wxWebViewIE_CanCopy, wxWebViewIE_CanCut, wxWebViewIE_CanGoBack,  &
         wxWebViewIE_CanGoForward, wxWebViewIE_CanPaste, wxWebViewIE_CanRedo,  &
         wxWebViewIE_CanSetZoomType, wxWebViewIE_CanUndo, wxWebViewIE_ClearHistory,  &
-        wxWebViewIE_ClearSelection, wxWebViewIE_Copy, wxWebViewIE_Create, wxWebViewIE_Cut,  &
+        wxWebViewIE_ClearSelection, wxWebViewIE_Copy, wxWebViewIE_Create,  &
+        wxWebViewIE_CreateDefault, wxWebViewIE_CreateOnExisting, wxWebViewIE_Cut,  &
         wxWebViewIE_DeleteSelection, wxWebViewIE_EnableHistory, wxWebViewIE_Find,  &
         wxWebViewIE_GetCurrentTitle, wxWebViewIE_GetCurrentURL, wxWebViewIE_GetIEOpticalZoom,  &
         wxWebViewIE_GetIEOpticalZoomFactor, wxWebViewIE_GetIETextZoom,  &
@@ -28,7 +29,9 @@ module wx_web_view_ie
     implicit none
     private
 
+    public :: wx_web_view_ie_create_default
     public :: wx_web_view_ie_create
+    public :: wx_web_view_ie_create_on_existing
     public :: wx_web_view_ie_load_url
     public :: wx_web_view_ie_can_go_forward
     public :: wx_web_view_ie_can_go_back
@@ -87,7 +90,34 @@ module wx_web_view_ie
 
 contains
 
-    function wx_web_view_ie_create(self, parent, id, url, x, y, width, height, style, name) result(result_value)
+    function wx_web_view_ie_create_default() result(result_object)
+        type(wxwebviewie_t) :: result_object
+        result_object%ptr = wxWebViewIE_CreateDefault()
+        result_object%owned = .true.
+    end function wx_web_view_ie_create_default
+
+    function wx_web_view_ie_create(parent, id, url, x, y, width, height, style, name) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        character(len=*), intent(in) :: url
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_long), intent(in) :: style
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: url_ptr
+        type(c_ptr) :: name_ptr
+        type(wxwebviewie_t) :: result_object
+        url_ptr = to_wxstring(url)
+        name_ptr = to_wxstring(name)
+        result_object%ptr = wxWebViewIE_Create(parent%ptr, id, url_ptr, x, y, width, height, style, name_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(url_ptr)
+        call wxString_Delete(name_ptr)
+    end function wx_web_view_ie_create
+
+    function wx_web_view_ie_create_on_existing(self, parent, id, url, x, y, width, height, style, name) result(result_value)
         class(wxwebviewie_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -103,10 +133,10 @@ contains
         logical :: result_value
         url_ptr = to_wxstring(url)
         name_ptr = to_wxstring(name)
-        result_value = (wxWebViewIE_Create(self%ptr, parent%ptr, id, url_ptr, x, y, width, height, style, name_ptr) /= 0)
+        result_value = (wxWebViewIE_CreateOnExisting(self%ptr, parent%ptr, id, url_ptr, x, y, width, height, style, name_ptr) /= 0)
         call wxString_Delete(url_ptr)
         call wxString_Delete(name_ptr)
-    end function wx_web_view_ie_create
+    end function wx_web_view_ie_create_on_existing
 
     subroutine wx_web_view_ie_load_url(self, url)
         class(wxwebviewie_t), intent(in) :: self

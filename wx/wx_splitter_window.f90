@@ -12,7 +12,7 @@ module wx_splitter_window
         wxSplitterWindow_SetBorderSize, wxSplitterWindow_SetFocusIgnoringChildren,  &
         wxSplitterWindow_SetMinimumPaneSize, wxSplitterWindow_SetSashGravity,  &
         wxSplitterWindow_SetSashInvisible, wxSplitterWindow_SetSashPosition,  &
-        wxSplitterWindow_SetSplitMode, wxSplitterWindow_SizeWindows,  &
+        wxSplitterWindow_SetSashSize, wxSplitterWindow_SetSplitMode, wxSplitterWindow_SizeWindows,  &
         wxSplitterWindow_SplitHorizontally, wxSplitterWindow_SplitVertically,  &
         wxSplitterWindow_Unsplit, wxSplitterWindow_UpdateSize
     implicit none
@@ -33,6 +33,7 @@ module wx_splitter_window
     public :: wx_splitter_window_is_split
     public :: wx_splitter_window_replace_window
     public :: wx_splitter_window_set_border_size
+    public :: wx_splitter_window_set_sash_size
     public :: wx_splitter_window_set_minimum_pane_size
     public :: wx_splitter_window_set_sash_position
     public :: wx_splitter_window_set_split_mode
@@ -146,6 +147,12 @@ contains
         integer(c_int), intent(in) :: width
         call wxSplitterWindow_SetBorderSize(self%ptr, width)
     end subroutine wx_splitter_window_set_border_size
+
+    subroutine wx_splitter_window_set_sash_size(self, width)
+        class(wxsplitterwindow_t), intent(in) :: self
+        integer(c_int), intent(in) :: width
+        call wxSplitterWindow_SetSashSize(self%ptr, width)
+    end subroutine wx_splitter_window_set_sash_size
 
     subroutine wx_splitter_window_set_minimum_pane_size(self, min)
         class(wxsplitterwindow_t), intent(in) :: self

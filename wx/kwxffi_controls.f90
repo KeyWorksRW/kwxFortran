@@ -105,8 +105,24 @@ module kwxffi_controls
 
     ! wxBackstageButton
 
-    integer(c_int) function wxBackstageButton_Create(pObject, parent, id, label, icon, style, description) &
+    type(c_ptr) function wxBackstageButton_Create(parent, id, label, icon, style, description) &
         bind(C, name='wxBackstageButton_Create')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: label
+      type(c_ptr), value :: icon
+      integer(c_int), value :: style
+      type(c_ptr), value :: description
+    end function
+
+    type(c_ptr) function wxBackstageButton_CreateDefault() &
+        bind(C, name='wxBackstageButton_CreateDefault')
+      import :: c_ptr
+    end function
+
+    integer(c_int) function wxBackstageButton_CreateOnExisting(pObject, parent, id, label, icon, style, description) &
+        bind(C, name='wxBackstageButton_CreateOnExisting')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
@@ -174,8 +190,28 @@ module kwxffi_controls
 
     ! wxColourPickerCtrl
 
-    integer(c_int) function wxColourPickerCtrl_Create(pObject, parent, id, col, x, y, width, height, style, validator, name) &
+    type(c_ptr) function wxColourPickerCtrl_CreateDefault() &
+        bind(C, name='wxColourPickerCtrl_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxColourPickerCtrl_Create(parent, id, col, x, y, width, height, style, validator, name) &
         bind(C, name='wxColourPickerCtrl_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: col
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+      type(c_ptr), value :: validator
+      type(c_ptr), value :: name
+    end function
+
+    integer(c_int) function wxColourPickerCtrl_CreateOnExisting(pObject, parent, id, col, x, y, width, height, style, validator, name) &
+        bind(C, name='wxColourPickerCtrl_CreateOnExisting')
       import :: c_int, c_long, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
@@ -349,14 +385,33 @@ module kwxffi_controls
 
     ! wxGenericAnimationCtrl
 
+    type(c_ptr) function wxGenericAnimationCtrl_CreateDefault() &
+        bind(C, name='wxGenericAnimationCtrl_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxGenericAnimationCtrl_Create(parent, id, anim, x, y, width, height, style, name) &
+        bind(C, name='wxGenericAnimationCtrl_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: anim
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+      type(c_ptr), value :: name
+    end function
+
     subroutine wxGenericAnimationCtrl_Init(pObject) &
         bind(C, name='wxGenericAnimationCtrl_Init')
       import :: c_ptr
       type(c_ptr), value :: pObject
     end subroutine
 
-    integer(c_int) function wxGenericAnimationCtrl_Create(pObject, parent, id, anim, x, y, width, height, style, name) &
-        bind(C, name='wxGenericAnimationCtrl_Create')
+    integer(c_int) function wxGenericAnimationCtrl_CreateOnExisting(pObject, parent, id, anim, x, y, width, height, style, name) &
+        bind(C, name='wxGenericAnimationCtrl_CreateOnExisting')
       import :: c_int, c_long, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
@@ -500,8 +555,27 @@ module kwxffi_controls
 
     ! wxGenericTreeCtrl
 
-    integer(c_int) function wxGenericTreeCtrl_Create(pObject, parent, id, x, y, width, height, style, validator, name) &
+    type(c_ptr) function wxGenericTreeCtrl_CreateDefault() &
+        bind(C, name='wxGenericTreeCtrl_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxGenericTreeCtrl_Create(parent, id, x, y, width, height, style, validator, name) &
         bind(C, name='wxGenericTreeCtrl_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+      type(c_ptr), value :: validator
+      type(c_ptr), value :: name
+    end function
+
+    integer(c_int) function wxGenericTreeCtrl_CreateOnExisting(pObject, parent, id, x, y, width, height, style, validator, name) &
+        bind(C, name='wxGenericTreeCtrl_CreateOnExisting')
       import :: c_int, c_long, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
@@ -529,9 +603,9 @@ module kwxffi_controls
 
     subroutine wxGenericTreeCtrl_SetIndent(pObject, indent) &
         bind(C, name='wxGenericTreeCtrl_SetIndent')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: indent
+      integer(c_int32_t), value :: indent
     end subroutine
 
     subroutine wxGenericTreeCtrl_SetImageList(pObject, imageList) &
@@ -1304,6 +1378,110 @@ module kwxffi_controls
       type(c_ptr), value :: pObject
     end function
 
+    ! wxHeaderButtonParams
+
+    type(c_ptr) function wxHeaderButtonParams_CreateDefault() &
+        bind(C, name='wxHeaderButtonParams_CreateDefault')
+      import :: c_ptr
+    end function
+
+    subroutine wxHeaderButtonParams_Delete(pObject) &
+        bind(C, name='wxHeaderButtonParams_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine wxHeaderButtonParams_SetLabelText(pObject, text) &
+        bind(C, name='wxHeaderButtonParams_SetLabelText')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: text
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetLabelText(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetLabelText')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetLabelBitmap(pObject, bitmap) &
+        bind(C, name='wxHeaderButtonParams_SetLabelBitmap')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: bitmap
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetLabelBitmap(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetLabelBitmap')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetLabelAlignment(pObject, alignment) &
+        bind(C, name='wxHeaderButtonParams_SetLabelAlignment')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: alignment
+    end subroutine
+
+    integer(c_int) function wxHeaderButtonParams_GetLabelAlignment(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetLabelAlignment')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetLabelFont(pObject, font) &
+        bind(C, name='wxHeaderButtonParams_SetLabelFont')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: font
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetLabelFont(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetLabelFont')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetLabelColour(pObject, colour) &
+        bind(C, name='wxHeaderButtonParams_SetLabelColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: colour
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetLabelColour(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetLabelColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetArrowColour(pObject, colour) &
+        bind(C, name='wxHeaderButtonParams_SetArrowColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: colour
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetArrowColour(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetArrowColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxHeaderButtonParams_SetSelectionColour(pObject, colour) &
+        bind(C, name='wxHeaderButtonParams_SetSelectionColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: colour
+    end subroutine
+
+    type(c_ptr) function wxHeaderButtonParams_GetSelectionColour(pObject) &
+        bind(C, name='wxHeaderButtonParams_GetSelectionColour')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
     ! wxStaticBitmapBase
 
     subroutine wxStaticBitmapBase_SetBitmap(pObject, bitmap) &
@@ -1564,9 +1742,9 @@ module kwxffi_controls
 
     subroutine wxTreeCtrlBase_SetIndent(pObject, indent) &
         bind(C, name='wxTreeCtrlBase_SetIndent')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: indent
+      integer(c_int32_t), value :: indent
     end subroutine
 
     integer(c_int) function wxTreeCtrlBase_GetSpacing(pObject) &
@@ -1577,9 +1755,9 @@ module kwxffi_controls
 
     subroutine wxTreeCtrlBase_SetSpacing(pObject, spacing) &
         bind(C, name='wxTreeCtrlBase_SetSpacing')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: spacing
+      integer(c_int32_t), value :: spacing
     end subroutine
 
     integer(c_int) function wxTreeCtrlBase_HasStateImages(pObject) &
@@ -2875,9 +3053,9 @@ module kwxffi_controls
 
     integer(c_int) function wxHeaderCtrl_GetColumnAt(pObject, pos) &
         bind(C, name='wxHeaderCtrl_GetColumnAt')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
     end function
 
     integer(c_int) function wxHeaderCtrl_GetColumnCount(pObject) &
@@ -2888,9 +3066,9 @@ module kwxffi_controls
 
     integer(c_int) function wxHeaderCtrl_GetColumnPos(pObject, idx) &
         bind(C, name='wxHeaderCtrl_GetColumnPos')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end function
 
     integer(c_int) function wxHeaderCtrl_IsEmpty(pObject) &
@@ -2901,10 +3079,10 @@ module kwxffi_controls
 
     subroutine wxHeaderCtrl_MoveColumnInOrderArray(pObject, idx, pos) &
         bind(C, name='wxHeaderCtrl_MoveColumnInOrderArray')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: idx
+      integer(c_int32_t), value :: pos
     end subroutine
 
     subroutine wxHeaderCtrl_ResetColumnsOrder(pObject) &
@@ -2915,16 +3093,16 @@ module kwxffi_controls
 
     subroutine wxHeaderCtrl_SetColumnCount(pObject, count) &
         bind(C, name='wxHeaderCtrl_SetColumnCount')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: count
     end subroutine
 
     subroutine wxHeaderCtrl_UpdateColumn(pObject, idx) &
         bind(C, name='wxHeaderCtrl_UpdateColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     ! wxHeaderCtrlSimple
@@ -2950,24 +3128,24 @@ module kwxffi_controls
 
     subroutine wxHeaderCtrlSimple_DeleteColumn(pObject, idx) &
         bind(C, name='wxHeaderCtrlSimple_DeleteColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     subroutine wxHeaderCtrlSimple_HideColumn(pObject, idx) &
         bind(C, name='wxHeaderCtrlSimple_HideColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     subroutine wxHeaderCtrlSimple_InsertColumn(pObject, col, idx) &
         bind(C, name='wxHeaderCtrlSimple_InsertColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: col
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     subroutine wxHeaderCtrlSimple_RemoveSortIndicator(pObject) &
@@ -2985,25 +3163,25 @@ module kwxffi_controls
 
     subroutine wxHeaderCtrlSimple_SetColumn(pObject, idx, col) &
         bind(C, name='wxHeaderCtrlSimple_SetColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
       type(c_ptr), value :: col
     end subroutine
 
     subroutine wxHeaderCtrlSimple_ShowColumn(pObject, idx, show) &
         bind(C, name='wxHeaderCtrlSimple_ShowColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
       integer(c_int), value :: show
     end subroutine
 
     subroutine wxHeaderCtrlSimple_ShowSortIndicator(pObject, idx, ascending) &
         bind(C, name='wxHeaderCtrlSimple_ShowSortIndicator')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
       integer(c_int), value :: ascending
     end subroutine
 
@@ -3949,9 +4127,9 @@ module kwxffi_controls
 
     subroutine wxOwnerDrawnComboBox_Delete(pObject, index) &
         bind(C, name='wxOwnerDrawnComboBox_Delete')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end subroutine
 
     integer(c_int) function wxOwnerDrawnComboBox_FindString(pObject, str, caseSensitive) &
@@ -3964,16 +4142,16 @@ module kwxffi_controls
 
     type(c_ptr) function wxOwnerDrawnComboBox_GetClientData(pObject, index) &
         bind(C, name='wxOwnerDrawnComboBox_GetClientData')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     type(c_ptr) function wxOwnerDrawnComboBox_GetClientObject(pObject, index) &
         bind(C, name='wxOwnerDrawnComboBox_GetClientObject')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxOwnerDrawnComboBox_GetCount(pObject) &
@@ -3990,9 +4168,9 @@ module kwxffi_controls
 
     type(c_ptr) function wxOwnerDrawnComboBox_GetString(pObject, index) &
         bind(C, name='wxOwnerDrawnComboBox_GetString')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     type(c_ptr) function wxOwnerDrawnComboBox_GetStringSelection(pObject) &
@@ -4009,18 +4187,18 @@ module kwxffi_controls
 
     integer(c_int) function wxOwnerDrawnComboBox_Insert(pObject, item, pos) &
         bind(C, name='wxOwnerDrawnComboBox_Insert')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
     end function
 
     integer(c_int) function wxOwnerDrawnComboBox_InsertWithClientData(pObject, item, pos, clientData) &
         bind(C, name='wxOwnerDrawnComboBox_InsertWithClientData')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: clientData
     end function
 
@@ -4038,17 +4216,17 @@ module kwxffi_controls
 
     subroutine wxOwnerDrawnComboBox_SetClientData(pObject, index, data_) &
         bind(C, name='wxOwnerDrawnComboBox_SetClientData')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
       type(c_ptr), value :: data_
     end subroutine
 
     subroutine wxOwnerDrawnComboBox_SetClientObject(pObject, index, data_) &
         bind(C, name='wxOwnerDrawnComboBox_SetClientObject')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
       type(c_ptr), value :: data_
     end subroutine
 
@@ -4061,9 +4239,9 @@ module kwxffi_controls
 
     subroutine wxOwnerDrawnComboBox_SetString(pObject, index, str) &
         bind(C, name='wxOwnerDrawnComboBox_SetString')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
       type(c_ptr), value :: str
     end subroutine
 
@@ -5408,9 +5586,9 @@ module kwxffi_controls
       integer(c_intptr_t), value :: value_
     end function
 
-    integer(c_int) function wxTreeItemId_GetValue(pObject) &
+    integer(c_intptr_t) function wxTreeItemId_GetValue(pObject) &
         bind(C, name='wxTreeItemId_GetValue')
-      import :: c_int, c_ptr
+      import :: c_intptr_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
@@ -5886,6 +6064,13 @@ module kwxffi_controls
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxComboCtrl_SetHookResult(pObject, result_) &
+        bind(C, name='kwxComboCtrl_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     ! kwxOwnerDrawnComboBox
 
     type(c_ptr) function kwxOwnerDrawnComboBox_CreateDefault(pObject) &
@@ -5948,6 +6133,13 @@ module kwxffi_controls
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxOwnerDrawnComboBox_SetHookResult(pObject, result_) &
+        bind(C, name='kwxOwnerDrawnComboBox_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     subroutine kwxOwnerDrawnComboBox_SetOnDrawItemWithData(pObject, pFunction, data_) &
@@ -6071,10 +6263,10 @@ module kwxffi_controls
 
     subroutine wxRichToolTip_SetTimeout(pObject, milliseconds, show_delay) &
         bind(C, name='wxRichToolTip_SetTimeout')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: milliseconds
-      integer(c_int), value :: show_delay
+      integer(c_int32_t), value :: milliseconds
+      integer(c_int32_t), value :: show_delay
     end subroutine
 
     subroutine wxRichToolTip_ShowFor(pObject, win, rect) &
@@ -6265,6 +6457,13 @@ module kwxffi_controls
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxVListBox_SetHookResult(pObject, result_) &
+        bind(C, name='kwxVListBox_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     ! kwxListCtrl
@@ -6941,16 +7140,16 @@ module kwxffi_controls
 
     type(c_ptr) function wxRadioBox_GetItemHelpText(pObject, n) &
         bind(C, name='wxRadioBox_GetItemHelpText')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: n
+      integer(c_int32_t), value :: n
     end function
 
     type(c_ptr) function wxRadioBox_GetItemToolTip(pObject, item) &
         bind(C, name='wxRadioBox_GetItemToolTip')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
     end function
 
     integer(c_int) function wxRadioBox_HasToolTips(pObject) &
@@ -6961,17 +7160,17 @@ module kwxffi_controls
 
     subroutine wxRadioBox_SetItemHelpText(pObject, n, helpText) &
         bind(C, name='wxRadioBox_SetItemHelpText')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: n
+      integer(c_int32_t), value :: n
       type(c_ptr), value :: helpText
     end subroutine
 
     subroutine wxRadioBox_SetItemToolTip(pObject, item, text) &
         bind(C, name='wxRadioBox_SetItemToolTip')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
       type(c_ptr), value :: text
     end subroutine
 
@@ -6993,17 +7192,17 @@ module kwxffi_controls
 
     integer(c_int) function wxRadioBox_Enable(pObject, n, enable) &
         bind(C, name='wxRadioBox_Enable')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: n
+      integer(c_int32_t), value :: n
       integer(c_int), value :: enable
     end function
 
     integer(c_int) function wxRadioBox_Show(pObject, n, show) &
         bind(C, name='wxRadioBox_Show')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: n
+      integer(c_int32_t), value :: n
       integer(c_int), value :: show
     end function
 
@@ -7618,9 +7817,9 @@ module kwxffi_controls
 
     subroutine wxSpinCtrlDouble_SetDigits(self, digits) &
         bind(C, name='wxSpinCtrlDouble_SetDigits')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: self
-      integer(c_int), value :: digits
+      integer(c_int32_t), value :: digits
     end subroutine
 
     integer(c_int) function wxSpinCtrlDouble_GetDigits(self) &
@@ -7798,9 +7997,9 @@ module kwxffi_controls
 
     subroutine wxFontPickerCtrl_SetMinPointSize(pObject, min) &
         bind(C, name='wxFontPickerCtrl_SetMinPointSize')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: min
+      integer(c_int32_t), value :: min
     end subroutine
 
     type(c_ptr) function wxFontPickerCtrl_String2Font(pObject, font) &
@@ -8574,9 +8773,9 @@ module kwxffi_controls
 
     subroutine wxRearrangeList_Check(pObject, item, check) &
         bind(C, name='wxRearrangeList_Check')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
       integer(c_int), value :: check
     end subroutine
 

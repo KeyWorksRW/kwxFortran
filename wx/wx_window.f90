@@ -1643,16 +1643,20 @@ contains
         result_value = (wxWindow_Close(self%ptr, merge(1_c_int, 0_c_int, force)) /= 0)
     end function wx_window_close
 
-    function wx_window_convert_dialog_to_pixels(self) result(result_object)
+    function wx_window_convert_dialog_to_pixels(self, x, y) result(result_object)
         class(wxwindow_t), intent(in) :: self
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
         type(wxpoint_t) :: result_object
-        result_object = wxpoint_from_ptr(wxWindow_ConvertDialogToPixels(self%ptr), .true.)
+        result_object = wxpoint_from_ptr(wxWindow_ConvertDialogToPixels(self%ptr, x, y), .true.)
     end function wx_window_convert_dialog_to_pixels
 
-    function wx_window_convert_pixels_to_dialog(self) result(result_object)
+    function wx_window_convert_pixels_to_dialog(self, x, y) result(result_object)
         class(wxwindow_t), intent(in) :: self
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
         type(wxpoint_t) :: result_object
-        result_object = wxpoint_from_ptr(wxWindow_ConvertPixelsToDialog(self%ptr), .true.)
+        result_object = wxpoint_from_ptr(wxWindow_ConvertPixelsToDialog(self%ptr, x, y), .true.)
     end function wx_window_convert_pixels_to_dialog
 
     function wx_window_create(self, id, x, y, width, height, style) result(result_object)

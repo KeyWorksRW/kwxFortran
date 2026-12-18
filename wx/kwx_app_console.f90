@@ -2,7 +2,7 @@
 module kwx_app_console
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxappconsole_from_ptr, kwxappconsole_t
-    use kwxffi_core, only: kwxAppConsole_Create, kwxAppConsole_Delete,  &
+    use kwxffi_core, only: kwxAppConsole_Create, kwxAppConsole_Delete, kwxAppConsole_SetHookResult,  &
         kwxAppConsole_SetOnCreateTraits, kwxAppConsole_SetOnOnAssertFailure,  &
         kwxAppConsole_SetOnOnCmdLineParsed, kwxAppConsole_SetOnOnEventLoopEnter,  &
         kwxAppConsole_SetOnOnExceptionInMainLoop, kwxAppConsole_SetOnOnExit,  &
@@ -27,6 +27,7 @@ module kwx_app_console
     public :: kwx_app_console_set_on_on_unhandled_exception
     public :: kwx_app_console_set_on_store_current_exception
     public :: kwx_app_console_set_on_rethrow_stored_exception
+    public :: kwx_app_console_set_hook_result
     public :: kwx_app_console_set_on_create_traits
 
 contains
@@ -117,6 +118,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxAppConsole_SetOnRethrowStoredException(self%ptr, pfunction)
     end subroutine kwx_app_console_set_on_rethrow_stored_exception
+
+    subroutine kwx_app_console_set_hook_result(self, result)
+        class(kwxappconsole_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxAppConsole_SetHookResult(self%ptr, result)
+    end subroutine kwx_app_console_set_hook_result
 
     subroutine kwx_app_console_set_on_create_traits(self, pfunction)
         class(kwxappconsole_t), intent(in) :: self

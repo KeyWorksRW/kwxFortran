@@ -3,15 +3,15 @@ module wx_task_bar_jump_list_item
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxtaskbarjumplistcategory_from_ptr, wxtaskbarjumplistcategory_t,  &
         wxtaskbarjumplistitem_from_ptr, wxtaskbarjumplistitem_t
-    use kwxffi_core, only: wxTaskBarJumpListItem_CreateDefault, wxTaskBarJumpListItem_GetArguments,  &
-        wxTaskBarJumpListItem_GetCategory, wxTaskBarJumpListItem_GetFilePath,  &
-        wxTaskBarJumpListItem_GetIconIndex, wxTaskBarJumpListItem_GetIconPath,  &
-        wxTaskBarJumpListItem_GetTitle, wxTaskBarJumpListItem_GetTooltip,  &
-        wxTaskBarJumpListItem_GetType, wxTaskBarJumpListItem_SetArguments,  &
-        wxTaskBarJumpListItem_SetCategory, wxTaskBarJumpListItem_SetFilePath,  &
-        wxTaskBarJumpListItem_SetIconIndex, wxTaskBarJumpListItem_SetIconPath,  &
-        wxTaskBarJumpListItem_SetTitle, wxTaskBarJumpListItem_SetTooltip,  &
-        wxTaskBarJumpListItem_SetType
+    use kwxffi_core, only: wxTaskBarJumpListItem_CreateDefault, wxTaskBarJumpListItem_Delete,  &
+        wxTaskBarJumpListItem_GetArguments, wxTaskBarJumpListItem_GetCategory,  &
+        wxTaskBarJumpListItem_GetFilePath, wxTaskBarJumpListItem_GetIconIndex,  &
+        wxTaskBarJumpListItem_GetIconPath, wxTaskBarJumpListItem_GetTitle,  &
+        wxTaskBarJumpListItem_GetTooltip, wxTaskBarJumpListItem_GetType,  &
+        wxTaskBarJumpListItem_SetArguments, wxTaskBarJumpListItem_SetCategory,  &
+        wxTaskBarJumpListItem_SetFilePath, wxTaskBarJumpListItem_SetIconIndex,  &
+        wxTaskBarJumpListItem_SetIconPath, wxTaskBarJumpListItem_SetTitle,  &
+        wxTaskBarJumpListItem_SetTooltip, wxTaskBarJumpListItem_SetType
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -34,6 +34,7 @@ module wx_task_bar_jump_list_item
     public :: wx_task_bar_jump_list_item_set_icon_index
     public :: wx_task_bar_jump_list_item_get_category
     public :: wx_task_bar_jump_list_item_set_category
+    public :: wx_task_bar_jump_list_item_delete
 
 contains
 
@@ -193,5 +194,14 @@ contains
         class(wxtaskbarjumplistcategory_t), intent(in) :: category
         call wxTaskBarJumpListItem_SetCategory(self%ptr, category%ptr)
     end subroutine wx_task_bar_jump_list_item_set_category
+
+    subroutine wx_task_bar_jump_list_item_delete(self)
+        class(wxtaskbarjumplistitem_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxTaskBarJumpListItem_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_task_bar_jump_list_item_delete
 
 end module wx_task_bar_jump_list_item

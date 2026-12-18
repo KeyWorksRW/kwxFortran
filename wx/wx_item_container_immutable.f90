@@ -42,7 +42,7 @@ contains
 
     function wx_item_container_immutable_get_string(self, n) result(result_text)
         class(wxitemcontainerimmutable_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxItemContainerImmutable_GetString(self%ptr, n)
@@ -58,7 +58,7 @@ contains
 
     subroutine wx_item_container_immutable_set_string(self, n, text)
         class(wxitemcontainerimmutable_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         character(len=*), intent(in) :: text
         type(c_ptr) :: text_ptr
         text_ptr = to_wxstring(text)

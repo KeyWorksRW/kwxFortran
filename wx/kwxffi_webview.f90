@@ -153,10 +153,35 @@ module kwxffi_webview
       type(c_ptr), value :: pObject
     end function
 
+    subroutine wxWebViewHistoryItem_Delete(pObject) &
+        bind(C, name='wxWebViewHistoryItem_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxWebViewIE
 
-    integer(c_int) function wxWebViewIE_Create(pObject, parent, id, url, x, y, width, height, style, name) &
+    type(c_ptr) function wxWebViewIE_CreateDefault() &
+        bind(C, name='wxWebViewIE_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxWebViewIE_Create(parent, id, url, x, y, width, height, style, name) &
         bind(C, name='wxWebViewIE_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      integer(c_int), value :: id
+      type(c_ptr), value :: url
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_long), value :: style
+      type(c_ptr), value :: name
+    end function
+
+    integer(c_int) function wxWebViewIE_CreateOnExisting(pObject, parent, id, url, x, y, width, height, style, name) &
+        bind(C, name='wxWebViewIE_CreateOnExisting')
       import :: c_int, c_long, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent

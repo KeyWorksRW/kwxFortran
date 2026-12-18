@@ -6,6 +6,7 @@ module wx_backstage_button
     use kwx_types_gdi, only: wxbitmapbundle_from_ptr, wxbitmapbundle_t, wxcolour_from_ptr,  &
         wxcolour_t
     use kwxffi_controls, only: wxBackstageButton_AcceptsFocus, wxBackstageButton_Create,  &
+        wxBackstageButton_CreateDefault, wxBackstageButton_CreateOnExisting,  &
         wxBackstageButton_GetDescription, wxBackstageButton_SetCalloutColour,  &
         wxBackstageButton_SetDescription, wxBackstageButton_SetIcon, wxBackstageButton_SetIconSize,  &
         wxBackstageButton_SetLabel, wxBackstageButton_ShowDropDownArrow
@@ -15,6 +16,8 @@ module wx_backstage_button
     private
 
     public :: wx_backstage_button_create
+    public :: wx_backstage_button_create_default
+    public :: wx_backstage_button_create_on_existing
     public :: wx_backstage_button_set_description
     public :: wx_backstage_button_get_description
     public :: wx_backstage_button_set_icon
@@ -26,7 +29,31 @@ module wx_backstage_button
 
 contains
 
-    function wx_backstage_button_create(self, parent, id, label, icon, style, description) result(result_value)
+    function wx_backstage_button_create(parent, id, label, icon, style, description) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        character(len=*), intent(in) :: label
+        class(wxbitmapbundle_t), intent(in) :: icon
+        integer(c_int), intent(in) :: style
+        character(len=*), intent(in) :: description
+        type(c_ptr) :: label_ptr
+        type(c_ptr) :: description_ptr
+        type(wxbackstagebutton_t) :: result_object
+        label_ptr = to_wxstring(label)
+        description_ptr = to_wxstring(description)
+        result_object%ptr = wxBackstageButton_Create(parent%ptr, id, label_ptr, icon%ptr, style, description_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(label_ptr)
+        call wxString_Delete(description_ptr)
+    end function wx_backstage_button_create
+
+    function wx_backstage_button_create_default() result(result_object)
+        type(wxbackstagebutton_t) :: result_object
+        result_object%ptr = wxBackstageButton_CreateDefault()
+        result_object%owned = .true.
+    end function wx_backstage_button_create_default
+
+    function wx_backstage_button_create_on_existing(self, parent, id, label, icon, style, description) result(result_value)
         class(wxbackstagebutton_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -39,10 +66,10 @@ contains
         logical :: result_value
         label_ptr = to_wxstring(label)
         description_ptr = to_wxstring(description)
-        result_value = (wxBackstageButton_Create(self%ptr, parent%ptr, id, label_ptr, icon%ptr, style, description_ptr) /= 0)
+        result_value = (wxBackstageButton_CreateOnExisting(self%ptr, parent%ptr, id, label_ptr, icon%ptr, style, description_ptr) /= 0)
         call wxString_Delete(label_ptr)
         call wxString_Delete(description_ptr)
-    end function wx_backstage_button_create
+    end function wx_backstage_button_create_on_existing
 
     subroutine wx_backstage_button_set_description(self, description)
         class(wxbackstagebutton_t), intent(in) :: self

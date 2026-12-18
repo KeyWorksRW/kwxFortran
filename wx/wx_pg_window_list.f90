@@ -3,8 +3,8 @@ module wx_pg_window_list
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxwindow_from_ptr, wxwindow_t
     use kwx_types_propgrid, only: wxpgwindowlist_from_ptr, wxpgwindowlist_t
-    use kwxffi_propgrid, only: wxPGWindowList_Create, wxPGWindowList_GetPrimary,  &
-        wxPGWindowList_GetSecondary, wxPGWindowList_SetSecondary
+    use kwxffi_propgrid, only: wxPGWindowList_Create, wxPGWindowList_Delete,  &
+        wxPGWindowList_GetPrimary, wxPGWindowList_GetSecondary, wxPGWindowList_SetSecondary
     implicit none
     private
 
@@ -12,6 +12,7 @@ module wx_pg_window_list
     public :: wx_pg_window_list_set_secondary
     public :: wx_pg_window_list_get_primary
     public :: wx_pg_window_list_get_secondary
+    public :: wx_pg_window_list_delete
 
 contains
 
@@ -40,5 +41,14 @@ contains
         type(wxwindow_t) :: result_object
         result_object = wxwindow_from_ptr(wxPGWindowList_GetSecondary(self%ptr), .false.)
     end function wx_pg_window_list_get_secondary
+
+    subroutine wx_pg_window_list_delete(self)
+        class(wxpgwindowlist_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxPGWindowList_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_pg_window_list_delete
 
 end module wx_pg_window_list

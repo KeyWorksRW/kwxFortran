@@ -4,7 +4,7 @@ module wx_best_help_controller
     use kwx_types_controls, only: wxbesthelpcontroller_from_ptr, wxbesthelpcontroller_t,  &
         wxwindow_from_ptr, wxwindow_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_window, only: wxBestHelpController_DisplayBlock,  &
+    use kwxffi_window, only: wxBestHelpController_CreateDefault, wxBestHelpController_DisplayBlock,  &
         wxBestHelpController_DisplayContents, wxBestHelpController_DisplayContextPopup,  &
         wxBestHelpController_DisplaySection, wxBestHelpController_DisplaySection2,  &
         wxBestHelpController_DisplayTextPopup, wxBestHelpController_GetParentWindow,  &
@@ -16,6 +16,7 @@ module wx_best_help_controller
     implicit none
     private
 
+    public :: wx_best_help_controller_create_default
     public :: wx_best_help_controller_initialize
     public :: wx_best_help_controller_initialize2
     public :: wx_best_help_controller_load_file
@@ -32,6 +33,14 @@ module wx_best_help_controller
     public :: wx_best_help_controller_get_parent_window
 
 contains
+
+    function wx_best_help_controller_create_default(parentwindow, style) result(result_object)
+        class(wxwindow_t), intent(in) :: parentwindow
+        integer(c_int), intent(in) :: style
+        type(wxbesthelpcontroller_t) :: result_object
+        result_object%ptr = wxBestHelpController_CreateDefault(parentwindow%ptr, style)
+        result_object%owned = .true.
+    end function wx_best_help_controller_create_default
 
     function wx_best_help_controller_initialize(self, file) result(result_value)
         class(wxbesthelpcontroller_t), intent(in) :: self

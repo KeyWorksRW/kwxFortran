@@ -133,7 +133,7 @@ contains
 
     subroutine wx_aui_notebook_set_manager_flags(self, flags)
         class(wxauinotebook_t), intent(in) :: self
-        integer(c_int), intent(in) :: flags
+        integer(c_int32_t), intent(in) :: flags
         call wxAuiNotebook_SetManagerFlags(self%ptr, flags)
     end subroutine wx_aui_notebook_set_manager_flags
 

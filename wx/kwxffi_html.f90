@@ -16,6 +16,12 @@ module kwxffi_html
       integer(c_int), value :: style
     end function
 
+    subroutine wxHtmlModalHelp_Delete(pObject) &
+        bind(C, name='wxHtmlModalHelp_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxHtmlProcessor
 
     type(c_ptr) function wxHtmlProcessor_Process(pObject, text) &
@@ -385,6 +391,13 @@ module kwxffi_html
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxHtmlListBox_SetHookResult(pObject, result_) &
+        bind(C, name='kwxHtmlListBox_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     ! kwxHtmlTagsModule
 
     type(c_ptr) function kwxHtmlTagsModule_Create(pObject) &
@@ -441,6 +454,13 @@ module kwxffi_html
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxHtmlTagHandler_SetHookResult(pObject, result_) &
+        bind(C, name='kwxHtmlTagHandler_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     subroutine kwxHtmlTagHandler_SetSupportedTags(pObject, tags) &
@@ -648,11 +668,11 @@ module kwxffi_html
 
     type(c_ptr) function wxHtmlCell_FindCellByPos(pObject, x, y, flags) &
         bind(C, name='wxHtmlCell_FindCellByPos')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       integer(c_int), value :: x
       integer(c_int), value :: y
-      integer(c_int), value :: flags
+      integer(c_int32_t), value :: flags
     end function
 
     type(c_ptr) function wxHtmlCell_GetAbsPos(pObject, rootCell) &
@@ -1600,11 +1620,12 @@ module kwxffi_html
       type(c_ptr), value :: file
     end function
 
-    integer(c_int) function wxHtmlHelpController_KeywordSearch(pObject, keyword) &
+    integer(c_int) function wxHtmlHelpController_KeywordSearch(pObject, keyword, mode) &
         bind(C, name='wxHtmlHelpController_KeywordSearch')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: keyword
+      integer(c_int), value :: mode
     end function
 
     integer(c_int) function wxHtmlHelpController_LoadFile(pObject, file) &

@@ -77,7 +77,7 @@ contains
 
     subroutine wx_rearrange_list_check(self, item, check)
         class(wxrearrangelist_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         logical, intent(in) :: check
         call wxRearrangeList_Check(self%ptr, item, merge(1_c_int, 0_c_int, check))
     end subroutine wx_rearrange_list_check

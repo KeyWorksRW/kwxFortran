@@ -67,7 +67,7 @@ contains
     function wx_data_view_column_create_with_renderer(title, renderer, modelcolumn, width, align, flags) result(result_object)
         character(len=*), intent(in) :: title
         class(wxdataviewrenderer_t), intent(in) :: renderer
-        integer(c_int), intent(in) :: modelcolumn
+        integer(c_int32_t), intent(in) :: modelcolumn
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
         integer(c_int), intent(in) :: flags

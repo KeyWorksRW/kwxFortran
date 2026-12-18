@@ -90,28 +90,28 @@ contains
     function wx_text_input_stream_read16(self, base) result(result_value)
         class(wxtextinputstream_t), intent(in) :: self
         integer(c_int), intent(in) :: base
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxTextInputStream_Read16(self%ptr, base)
     end function wx_text_input_stream_read16
 
     function wx_text_input_stream_read16s(self, base) result(result_value)
         class(wxtextinputstream_t), intent(in) :: self
         integer(c_int), intent(in) :: base
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxTextInputStream_Read16S(self%ptr, base)
     end function wx_text_input_stream_read16s
 
     function wx_text_input_stream_read32(self, base) result(result_value)
         class(wxtextinputstream_t), intent(in) :: self
         integer(c_int), intent(in) :: base
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxTextInputStream_Read32(self%ptr, base)
     end function wx_text_input_stream_read32
 
     function wx_text_input_stream_read32s(self, base) result(result_value)
         class(wxtextinputstream_t), intent(in) :: self
         integer(c_int), intent(in) :: base
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxTextInputStream_Read32S(self%ptr, base)
     end function wx_text_input_stream_read32s
 
@@ -139,7 +139,7 @@ contains
     function wx_text_input_stream_read8s(self, base) result(result_value)
         class(wxtextinputstream_t), intent(in) :: self
         integer(c_int), intent(in) :: base
-        integer(c_int) :: result_value
+        integer(c_int8_t) :: result_value
         result_value = wxTextInputStream_Read8S(self%ptr, base)
     end function wx_text_input_stream_read8s
 

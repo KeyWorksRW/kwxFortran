@@ -23,8 +23,8 @@ module wx_integer_validator
 contains
 
     function wx_integer_validator_create(min_value, max_value, style) result(result_object)
-        integer(c_int), intent(in) :: min_value
-        integer(c_int), intent(in) :: max_value
+        integer(c_int32_t), intent(in) :: min_value
+        integer(c_int32_t), intent(in) :: max_value
         integer(c_int), intent(in) :: style
         type(wxintegervalidator_t) :: result_object
         result_object%ptr = wxIntegerValidator_Create(min_value, max_value, style)
@@ -33,8 +33,8 @@ contains
 
     function wx_integer_validator_create_with_value(value, min_value, max_value, style) result(result_object)
         integer(c_int), intent(inout), target :: value
-        integer(c_int), intent(in) :: min_value
-        integer(c_int), intent(in) :: max_value
+        integer(c_int32_t), intent(in) :: min_value
+        integer(c_int32_t), intent(in) :: max_value
         integer(c_int), intent(in) :: style
         type(wxintegervalidator_t) :: result_object
         result_object%ptr = wxIntegerValidator_CreateWithValue(c_loc(value), min_value, max_value, style)
@@ -78,14 +78,14 @@ contains
 
     function wx_integer_validator_get_value(self) result(result_value)
         class(wxintegervalidator_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxIntegerValidator_GetValue(self%ptr)
     end function wx_integer_validator_get_value
 
     subroutine wx_integer_validator_set_range(self, min_value, max_value)
         class(wxintegervalidator_t), intent(in) :: self
-        integer(c_int), intent(in) :: min_value
-        integer(c_int), intent(in) :: max_value
+        integer(c_int32_t), intent(in) :: min_value
+        integer(c_int32_t), intent(in) :: max_value
         call wxIntegerValidator_SetRange(self%ptr, min_value, max_value)
     end subroutine wx_integer_validator_set_range
 
@@ -97,7 +97,7 @@ contains
 
     subroutine wx_integer_validator_set_value(self, value)
         class(wxintegervalidator_t), intent(in) :: self
-        integer(c_int), intent(in) :: value
+        integer(c_int32_t), intent(in) :: value
         call wxIntegerValidator_SetValue(self%ptr, value)
     end subroutine wx_integer_validator_set_value
 

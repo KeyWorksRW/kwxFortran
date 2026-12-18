@@ -3,8 +3,8 @@ module wx_web_view_history_item
     use, intrinsic :: iso_c_binding
     use kwx_types_webview, only: wxwebviewhistoryitem_from_ptr, wxwebviewhistoryitem_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_webview, only: wxWebViewHistoryItem_Create, wxWebViewHistoryItem_GetTitle,  &
-        wxWebViewHistoryItem_GetUrl
+    use kwxffi_webview, only: wxWebViewHistoryItem_Create, wxWebViewHistoryItem_Delete,  &
+        wxWebViewHistoryItem_GetTitle, wxWebViewHistoryItem_GetUrl
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
     private
@@ -12,6 +12,7 @@ module wx_web_view_history_item
     public :: wx_web_view_history_item_create
     public :: wx_web_view_history_item_get_url
     public :: wx_web_view_history_item_get_title
+    public :: wx_web_view_history_item_delete
 
 contains
 
@@ -46,5 +47,14 @@ contains
         result_text = from_wxstring(result_text_ptr)
         call wxString_Delete(result_text_ptr)
     end function wx_web_view_history_item_get_title
+
+    subroutine wx_web_view_history_item_delete(self)
+        class(wxwebviewhistoryitem_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxWebViewHistoryItem_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_web_view_history_item_delete
 
 end module wx_web_view_history_item

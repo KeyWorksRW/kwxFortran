@@ -27,7 +27,7 @@ contains
 
     subroutine wx_data_output_stream_write16(self, i)
         class(wxdataoutputstream_t), intent(in) :: self
-        integer(c_int), intent(in) :: i
+        integer(c_int16_t), intent(in) :: i
         call wxDataOutputStream_Write16(self%ptr, i)
     end subroutine wx_data_output_stream_write16
 

@@ -248,21 +248,21 @@ contains
 
     function wx_data_view_ctrl_get_column_at(self, pos) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(wxdataviewcolumn_t) :: result_object
         result_object = wxdataviewcolumn_from_ptr(wxDataViewCtrl_GetColumnAt(self%ptr, pos), .false.)
     end function wx_data_view_ctrl_get_column_at
 
     function wx_data_view_ctrl_get_model_column_index(self, model_column) result(result_value)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int) :: result_value
         result_value = wxDataViewCtrl_GetModelColumnIndex(self%ptr, model_column)
     end function wx_data_view_ctrl_get_model_column_index
 
     subroutine wx_data_view_ctrl_on_column_change(self, idx)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxDataViewCtrl_OnColumnChange(self%ptr, idx)
     end subroutine wx_data_view_ctrl_on_column_change
 
@@ -273,7 +273,7 @@ contains
 
     subroutine wx_data_view_ctrl_on_column_width_change(self, idx)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxDataViewCtrl_OnColumnWidthChange(self%ptr, idx)
     end subroutine wx_data_view_ctrl_on_column_width_change
 
@@ -464,7 +464,7 @@ contains
     function wx_data_view_ctrl_append_text_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -479,7 +479,7 @@ contains
     function wx_data_view_ctrl_append_toggle_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -494,7 +494,7 @@ contains
     function wx_data_view_ctrl_append_progress_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -509,7 +509,7 @@ contains
     function wx_data_view_ctrl_append_bitmap_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -537,7 +537,7 @@ contains
 
     function wx_data_view_ctrl_insert_column(self, pos, col) result(result_value)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         class(wxdataviewcolumn_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewCtrl_InsertColumn(self%ptr, pos, col%ptr) /= 0)
@@ -551,7 +551,7 @@ contains
 
     function wx_data_view_ctrl_get_column(self, pos) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(wxdataviewcolumn_t) :: result_object
         result_object = wxdataviewcolumn_from_ptr(wxDataViewCtrl_GetColumn(self%ptr, pos), .false.)
     end function wx_data_view_ctrl_get_column
@@ -800,7 +800,7 @@ contains
     function wx_data_view_ctrl_append_icon_text_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -815,7 +815,7 @@ contains
     function wx_data_view_ctrl_append_date_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -830,7 +830,7 @@ contains
     function wx_data_view_ctrl_prepend_text_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -845,7 +845,7 @@ contains
     function wx_data_view_ctrl_prepend_icon_text_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -860,7 +860,7 @@ contains
     function wx_data_view_ctrl_prepend_toggle_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -875,7 +875,7 @@ contains
     function wx_data_view_ctrl_prepend_progress_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -890,7 +890,7 @@ contains
     function wx_data_view_ctrl_prepend_date_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align
@@ -905,7 +905,7 @@ contains
     function wx_data_view_ctrl_prepend_bitmap_column(self, label, model_column, mode, width, align, flags) result(result_object)
         class(wxdataviewctrl_t), intent(in) :: self
         character(len=*), intent(in) :: label
-        integer(c_int), intent(in) :: model_column
+        integer(c_int32_t), intent(in) :: model_column
         integer(c_int), intent(in) :: mode
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: align

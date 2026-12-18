@@ -6,24 +6,34 @@ module wx_styled_text_ctrl_mini_map
     use kwx_types_stc, only: wxstyledtextctrl_from_ptr, wxstyledtextctrl_t,  &
         wxstyledtextctrlminimap_from_ptr, wxstyledtextctrlminimap_t
     use kwxffi_stc, only: wxStyledTextCtrlMiniMap_Create, wxStyledTextCtrlMiniMap_CreateDefault,  &
-        wxStyledTextCtrlMiniMap_SetEdit, wxStyledTextCtrlMiniMap_SetThumbColours
+        wxStyledTextCtrlMiniMap_CreateOnExisting, wxStyledTextCtrlMiniMap_SetEdit,  &
+        wxStyledTextCtrlMiniMap_SetThumbColours
     implicit none
     private
 
     public :: wx_styled_text_ctrl_mini_map_create
+    public :: wx_styled_text_ctrl_mini_map_create_on_existing
     public :: wx_styled_text_ctrl_mini_map_set_edit
     public :: wx_styled_text_ctrl_mini_map_set_thumb_colours
     public :: wx_styled_text_ctrl_mini_map_create_default
 
 contains
 
-    function wx_styled_text_ctrl_mini_map_create(self, parent, edit) result(result_value)
+    function wx_styled_text_ctrl_mini_map_create(parent, edit) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        class(wxstyledtextctrl_t), intent(in) :: edit
+        type(wxstyledtextctrlminimap_t) :: result_object
+        result_object%ptr = wxStyledTextCtrlMiniMap_Create(parent%ptr, edit%ptr)
+        result_object%owned = .true.
+    end function wx_styled_text_ctrl_mini_map_create
+
+    function wx_styled_text_ctrl_mini_map_create_on_existing(self, parent, edit) result(result_value)
         class(wxstyledtextctrlminimap_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         class(wxstyledtextctrl_t), intent(in) :: edit
         logical :: result_value
-        result_value = (wxStyledTextCtrlMiniMap_Create(self%ptr, parent%ptr, edit%ptr) /= 0)
-    end function wx_styled_text_ctrl_mini_map_create
+        result_value = (wxStyledTextCtrlMiniMap_CreateOnExisting(self%ptr, parent%ptr, edit%ptr) /= 0)
+    end function wx_styled_text_ctrl_mini_map_create_on_existing
 
     subroutine wx_styled_text_ctrl_mini_map_set_edit(self, edit)
         class(wxstyledtextctrlminimap_t), intent(in) :: self

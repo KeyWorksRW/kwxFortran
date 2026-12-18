@@ -7,8 +7,15 @@ module kwxffi_stc
 
     ! wxStyledTextCtrlMiniMap
 
-    integer(c_int) function wxStyledTextCtrlMiniMap_Create(pObject, parent, edit) &
+    type(c_ptr) function wxStyledTextCtrlMiniMap_Create(parent, edit) &
         bind(C, name='wxStyledTextCtrlMiniMap_Create')
+      import :: c_ptr
+      type(c_ptr), value :: parent
+      type(c_ptr), value :: edit
+    end function
+
+    integer(c_int) function wxStyledTextCtrlMiniMap_CreateOnExisting(pObject, parent, edit) &
+        bind(C, name='wxStyledTextCtrlMiniMap_CreateOnExisting')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent

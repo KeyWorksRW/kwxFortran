@@ -218,7 +218,7 @@ contains
 
     subroutine wx_data_view_model_set_get_children_count_result(self, count)
         class(wxdataviewmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: count
         call wxDataViewModel_SetGetChildrenCountResult(self%ptr, count)
     end subroutine wx_data_view_model_set_get_children_count_result
 
@@ -268,7 +268,7 @@ contains
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: variant
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewModel_GetValue(self%ptr, variant%ptr, item%ptr, col)
     end subroutine wx_data_view_model_get_value
 
@@ -276,7 +276,7 @@ contains
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: variant
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewModel_SetValue(self%ptr, variant%ptr, item%ptr, col) /= 0)
     end function wx_data_view_model_set_value
@@ -285,7 +285,7 @@ contains
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: variant
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewModel_ChangeValue(self%ptr, variant%ptr, item%ptr, col) /= 0)
     end function wx_data_view_model_change_value
@@ -293,7 +293,7 @@ contains
     function wx_data_view_model_has_value(self, item, col) result(result_value)
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewModel_HasValue(self%ptr, item%ptr, col) /= 0)
     end function wx_data_view_model_has_value
@@ -301,7 +301,7 @@ contains
     function wx_data_view_model_is_enabled(self, item, col) result(result_value)
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewModel_IsEnabled(self%ptr, item%ptr, col) /= 0)
     end function wx_data_view_model_is_enabled
@@ -309,7 +309,7 @@ contains
     function wx_data_view_model_get_attr(self, item, col, attr) result(result_value)
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         class(wxdataviewitemattr_t), intent(in) :: attr
         logical :: result_value
         result_value = (wxDataViewModel_GetAttr(self%ptr, item%ptr, col, attr%ptr) /= 0)
@@ -393,7 +393,7 @@ contains
     function wx_data_view_model_value_changed(self, item, col) result(result_value)
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: item
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewModel_ValueChanged(self%ptr, item%ptr, col) /= 0)
     end function wx_data_view_model_value_changed
@@ -420,7 +420,7 @@ contains
         class(wxdataviewmodel_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: item1
         class(wxdataviewitem_t), intent(in) :: item2
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         logical, intent(in) :: ascending
         integer(c_int) :: result_value
         result_value = wxDataViewModel_Compare(self%ptr, item1%ptr, item2%ptr, column, merge(1_c_int, 0_c_int, ascending))

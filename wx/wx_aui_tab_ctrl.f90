@@ -282,7 +282,7 @@ contains
 
     function wx_aui_tab_ctrl_is_flag_set(self, flag) result(result_value)
         class(wxauitabctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: flag
+        integer(c_int32_t), intent(in) :: flag
         logical :: result_value
         result_value = (wxAuiTabCtrl_IsFlagSet(self%ptr, flag) /= 0)
     end function wx_aui_tab_ctrl_is_flag_set

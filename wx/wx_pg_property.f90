@@ -154,7 +154,7 @@ contains
 
     subroutine wx_pg_property_fix_indices_of_children(self, start_here)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: start_here
+        integer(c_int32_t), intent(in) :: start_here
         call wxPGProperty_FixIndicesOfChildren(self%ptr, start_here)
     end subroutine wx_pg_property_fix_indices_of_children
 
@@ -285,15 +285,15 @@ contains
 
     function wx_pg_property_get_item_at_y(self, y) result(result_object)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: y
+        integer(c_int32_t), intent(in) :: y
         type(wxpgproperty_t) :: result_object
         result_object = wxpgproperty_from_ptr(wxPGProperty_GetItemAtY(self%ptr, y), .false.)
     end function wx_pg_property_get_item_at_y
 
     function wx_pg_property_get_item_at_y_with_line_height(self, y, line_height, next_item_y) result(result_object)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: y
-        integer(c_int), intent(in) :: line_height
+        integer(c_int32_t), intent(in) :: y
+        integer(c_int32_t), intent(in) :: line_height
         integer(c_int), intent(out), target :: next_item_y
         type(wxpgproperty_t) :: result_object
         result_object = wxpgproperty_from_ptr(wxPGProperty_GetItemAtYWithLineHeight(self%ptr, y, line_height, c_loc(next_item_y)), .false.)
@@ -313,7 +313,7 @@ contains
 
     function wx_pg_property_get_or_create_cell(self, column) result(result_object)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         type(wxpgcell_t) :: result_object
         result_object = wxpgcell_from_ptr(wxPGProperty_GetOrCreateCell(self%ptr, column), .false.)
     end function wx_pg_property_get_or_create_cell
@@ -501,7 +501,7 @@ contains
 
     function wx_pg_property_get_cell(self, column) result(result_object)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         type(wxpgcell_t) :: result_object
         result_object = wxpgcell_from_ptr(wxPGProperty_GetCell(self%ptr, column), .true.)
     end function wx_pg_property_get_cell
@@ -637,7 +637,7 @@ contains
 
     function wx_pg_property_item(self, index) result(result_object)
         class(wxpgproperty_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxpgproperty_t) :: result_object
         result_object = wxpgproperty_from_ptr(wxPGProperty_Item(self%ptr, index), .false.)
     end function wx_pg_property_item

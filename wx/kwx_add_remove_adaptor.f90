@@ -5,9 +5,10 @@ module kwx_add_remove_adaptor
         wxwindow_from_ptr, wxwindow_t
     use kwxffi_core, only: kwxAddRemoveAdaptor_Create, kwxAddRemoveAdaptor_Delete,  &
         kwxAddRemoveAdaptor_SetCanAdd, kwxAddRemoveAdaptor_SetCanRemove,  &
-        kwxAddRemoveAdaptor_SetItemsCtrl, kwxAddRemoveAdaptor_SetOnAdd,  &
-        kwxAddRemoveAdaptor_SetOnCanAdd, kwxAddRemoveAdaptor_SetOnCanRemove,  &
-        kwxAddRemoveAdaptor_SetOnGetItemsCtrl, kwxAddRemoveAdaptor_SetOnRemove
+        kwxAddRemoveAdaptor_SetHookResult, kwxAddRemoveAdaptor_SetItemsCtrl,  &
+        kwxAddRemoveAdaptor_SetOnAdd, kwxAddRemoveAdaptor_SetOnCanAdd,  &
+        kwxAddRemoveAdaptor_SetOnCanRemove, kwxAddRemoveAdaptor_SetOnGetItemsCtrl,  &
+        kwxAddRemoveAdaptor_SetOnRemove
     implicit none
     private
 
@@ -17,6 +18,7 @@ module kwx_add_remove_adaptor
     public :: kwx_add_remove_adaptor_set_on_can_remove
     public :: kwx_add_remove_adaptor_set_on_add
     public :: kwx_add_remove_adaptor_set_on_remove
+    public :: kwx_add_remove_adaptor_set_hook_result
     public :: kwx_add_remove_adaptor_set_items_ctrl
     public :: kwx_add_remove_adaptor_set_can_add
     public :: kwx_add_remove_adaptor_set_can_remove
@@ -60,6 +62,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxAddRemoveAdaptor_SetOnRemove(self%ptr, pfunction)
     end subroutine kwx_add_remove_adaptor_set_on_remove
+
+    subroutine kwx_add_remove_adaptor_set_hook_result(self, result)
+        class(kwxaddremoveadaptor_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxAddRemoveAdaptor_SetHookResult(self%ptr, result)
+    end subroutine kwx_add_remove_adaptor_set_hook_result
 
     subroutine kwx_add_remove_adaptor_set_items_ctrl(self, ctrl)
         class(kwxaddremoveadaptor_t), intent(in) :: self

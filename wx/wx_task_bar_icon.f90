@@ -34,7 +34,7 @@ contains
         class(wxtaskbaricon_t), intent(in) :: self
         character(len=*), intent(in) :: title
         character(len=*), intent(in) :: text
-        integer(c_int), intent(in) :: msec
+        integer(c_int32_t), intent(in) :: msec
         integer(c_int), intent(in) :: flags
         type(c_ptr) :: title_ptr
         type(c_ptr) :: text_ptr

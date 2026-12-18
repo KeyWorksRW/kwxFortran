@@ -7,8 +7,8 @@ module kwx_native_window
     use kwxffi_window, only: kwxNativeWindow_Create, kwxNativeWindow_CreateWithSplitButton,  &
         kwxNativeWindow_Delete, kwxNativeWindow_DestroyNativeHandle,  &
         kwxNativeWindow_GetNotifyButtonRect, kwxNativeWindow_GetNotifyCode,  &
-        kwxNativeWindow_MakeNativeHandle, kwxNativeWindow_SetNotifyResult,  &
-        kwxNativeWindow_SetOnMSWNotify
+        kwxNativeWindow_MakeNativeHandle, kwxNativeWindow_SetHookResult,  &
+        kwxNativeWindow_SetNotifyResult, kwxNativeWindow_SetOnMSWNotify
     use wx_string, only: to_wxstring
     implicit none
     private
@@ -22,6 +22,7 @@ module kwx_native_window
     public :: kwx_native_window_get_notify_code
     public :: kwx_native_window_get_notify_button_rect
     public :: kwx_native_window_set_notify_result
+    public :: kwx_native_window_set_hook_result
 
 contains
 
@@ -113,5 +114,11 @@ contains
         integer(c_size_t), intent(in) :: value
         call kwxNativeWindow_SetNotifyResult(self%ptr, result, value)
     end subroutine kwx_native_window_set_notify_result
+
+    subroutine kwx_native_window_set_hook_result(self, result)
+        class(kwxnativewindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxNativeWindow_SetHookResult(self%ptr, result)
+    end subroutine kwx_native_window_set_hook_result
 
 end module kwx_native_window

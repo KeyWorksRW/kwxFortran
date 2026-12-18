@@ -381,13 +381,13 @@ contains
 
     subroutine wx_date_time_set_from_dos(self, dos_date_time)
         class(wxdatetime_t), intent(in) :: self
-        integer(c_int), intent(in) :: dos_date_time
+        integer(c_int32_t), intent(in) :: dos_date_time
         call wxDateTime_SetFromDOS(self%ptr, dos_date_time)
     end subroutine wx_date_time_set_from_dos
 
     function wx_date_time_get_as_dos(self) result(result_value)
         class(wxdatetime_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxDateTime_GetAsDOS(self%ptr)
     end function wx_date_time_get_as_dos
 
@@ -1116,7 +1116,7 @@ contains
 
     function wx_date_time_set_to_week_of_year(year, num_week, weekday) result(result_object)
         integer(c_int), intent(in) :: year
-        integer(c_int), intent(in) :: num_week
+        integer(c_int16_t), intent(in) :: num_week
         integer(c_int), intent(in) :: weekday
         type(wxdatetime_t) :: result_object
         result_object = wxdatetime_from_ptr(wxDateTime_SetToWeekOfYear(year, num_week, weekday), .true.)

@@ -4,8 +4,9 @@ module kwx_combo_ctrl
     use kwx_types_controls, only: kwxcomboctrl_from_ptr, kwxcomboctrl_t, wxwindow_from_ptr,  &
         wxwindow_t
     use kwxffi_controls, only: kwxComboCtrl_Create, kwxComboCtrl_CreateDefault,  &
-        kwxComboCtrl_CreateWith, kwxComboCtrl_SetOnAnimateShow, kwxComboCtrl_SetOnButtonClick,  &
-        kwxComboCtrl_SetOnDoSetPopupControl, kwxComboCtrl_SetOnDoShowPopup
+        kwxComboCtrl_CreateWith, kwxComboCtrl_SetHookResult, kwxComboCtrl_SetOnAnimateShow,  &
+        kwxComboCtrl_SetOnButtonClick, kwxComboCtrl_SetOnDoSetPopupControl,  &
+        kwxComboCtrl_SetOnDoShowPopup
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
     implicit none
@@ -18,6 +19,7 @@ module kwx_combo_ctrl
     public :: kwx_combo_ctrl_set_on_animate_show
     public :: kwx_combo_ctrl_set_on_do_set_popup_control
     public :: kwx_combo_ctrl_set_on_do_show_popup
+    public :: kwx_combo_ctrl_set_hook_result
 
 contains
 
@@ -86,5 +88,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxComboCtrl_SetOnDoShowPopup(self%ptr, pfunction)
     end subroutine kwx_combo_ctrl_set_on_do_show_popup
+
+    subroutine kwx_combo_ctrl_set_hook_result(self, result)
+        class(kwxcomboctrl_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxComboCtrl_SetHookResult(self%ptr, result)
+    end subroutine kwx_combo_ctrl_set_hook_result
 
 end module kwx_combo_ctrl

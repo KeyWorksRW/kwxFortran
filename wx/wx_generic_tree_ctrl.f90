@@ -16,9 +16,10 @@ module wx_generic_tree_ctrl
         wxGenericTreeCtrl_AdjustScrollbars, wxGenericTreeCtrl_AssignButtonsImageList,  &
         wxGenericTreeCtrl_CalcScrolledPosition, wxGenericTreeCtrl_CalcUnscrolledPosition,  &
         wxGenericTreeCtrl_ClearFocusedItem, wxGenericTreeCtrl_Collapse,  &
-        wxGenericTreeCtrl_CollapseAndReset, wxGenericTreeCtrl_Create, wxGenericTreeCtrl_Delete,  &
-        wxGenericTreeCtrl_DeleteAllItems, wxGenericTreeCtrl_DeleteChildren,  &
-        wxGenericTreeCtrl_DisableAutoScrollOutside,  &
+        wxGenericTreeCtrl_CollapseAndReset, wxGenericTreeCtrl_Create,  &
+        wxGenericTreeCtrl_CreateDefault, wxGenericTreeCtrl_CreateOnExisting,  &
+        wxGenericTreeCtrl_Delete, wxGenericTreeCtrl_DeleteAllItems,  &
+        wxGenericTreeCtrl_DeleteChildren, wxGenericTreeCtrl_DisableAutoScrollOutside,  &
         wxGenericTreeCtrl_DisableAutoscrollWithoutCapture,  &
         wxGenericTreeCtrl_DisableKeyboardScrolling, wxGenericTreeCtrl_EditLabel,  &
         wxGenericTreeCtrl_EnableAutoscrollWithoutCapture, wxGenericTreeCtrl_EnableBellOnNoMatch,  &
@@ -70,7 +71,9 @@ module wx_generic_tree_ctrl
     implicit none
     private
 
+    public :: wx_generic_tree_ctrl_create_default
     public :: wx_generic_tree_ctrl_create
+    public :: wx_generic_tree_ctrl_create_on_existing
     public :: wx_generic_tree_ctrl_get_count
     public :: wx_generic_tree_ctrl_get_indent
     public :: wx_generic_tree_ctrl_set_indent
@@ -185,7 +188,31 @@ module wx_generic_tree_ctrl
 
 contains
 
-    function wx_generic_tree_ctrl_create(self, parent, id, x, y, width, height, style, validator, name) result(result_value)
+    function wx_generic_tree_ctrl_create_default() result(result_object)
+        type(wxgenerictreectrl_t) :: result_object
+        result_object%ptr = wxGenericTreeCtrl_CreateDefault()
+        result_object%owned = .true.
+    end function wx_generic_tree_ctrl_create_default
+
+    function wx_generic_tree_ctrl_create(parent, id, x, y, width, height, style, validator, name) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_long), intent(in) :: style
+        class(wxvalidator_t), intent(in) :: validator
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: name_ptr
+        type(wxgenerictreectrl_t) :: result_object
+        name_ptr = to_wxstring(name)
+        result_object%ptr = wxGenericTreeCtrl_Create(parent%ptr, id, x, y, width, height, style, validator%ptr, name_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(name_ptr)
+    end function wx_generic_tree_ctrl_create
+
+    function wx_generic_tree_ctrl_create_on_existing(self, parent, id, x, y, width, height, style, validator, name) result(result_value)
         class(wxgenerictreectrl_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -199,9 +226,9 @@ contains
         type(c_ptr) :: name_ptr
         logical :: result_value
         name_ptr = to_wxstring(name)
-        result_value = (wxGenericTreeCtrl_Create(self%ptr, parent%ptr, id, x, y, width, height, style, validator%ptr, name_ptr) /= 0)
+        result_value = (wxGenericTreeCtrl_CreateOnExisting(self%ptr, parent%ptr, id, x, y, width, height, style, validator%ptr, name_ptr) /= 0)
         call wxString_Delete(name_ptr)
-    end function wx_generic_tree_ctrl_create
+    end function wx_generic_tree_ctrl_create_on_existing
 
     function wx_generic_tree_ctrl_get_count(self) result(result_value)
         class(wxgenerictreectrl_t), intent(in) :: self
@@ -217,7 +244,7 @@ contains
 
     subroutine wx_generic_tree_ctrl_set_indent(self, indent)
         class(wxgenerictreectrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: indent
+        integer(c_int32_t), intent(in) :: indent
         call wxGenericTreeCtrl_SetIndent(self%ptr, indent)
     end subroutine wx_generic_tree_ctrl_set_indent
 

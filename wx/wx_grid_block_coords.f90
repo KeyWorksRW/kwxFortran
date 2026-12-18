@@ -6,7 +6,7 @@ module wx_grid_block_coords
         wxgridcellcoords_t
     use kwxffi_grid, only: wxGridBlockCoords_Canonicalize, wxGridBlockCoords_Contains,  &
         wxGridBlockCoords_Contains2, wxGridBlockCoords_Create, wxGridBlockCoords_CreateDefault,  &
-        wxGridBlockCoords_Difference, wxGridBlockCoords_GetBottomRight,  &
+        wxGridBlockCoords_Delete, wxGridBlockCoords_Difference, wxGridBlockCoords_GetBottomRight,  &
         wxGridBlockCoords_GetBottomRow, wxGridBlockCoords_GetLeftCol,  &
         wxGridBlockCoords_GetRightCol, wxGridBlockCoords_GetTopLeft, wxGridBlockCoords_GetTopRow,  &
         wxGridBlockCoords_Intersects, wxGridBlockCoords_SetBottomRow, wxGridBlockCoords_SetLeftCol,  &
@@ -32,6 +32,7 @@ module wx_grid_block_coords
     public :: wx_grid_block_coords_contains2
     public :: wx_grid_block_coords_difference
     public :: wx_grid_block_coords_sym_difference
+    public :: wx_grid_block_coords_delete
 
 contains
 
@@ -152,5 +153,14 @@ contains
         type(wxgridblockdiffresult_t) :: result_object
         result_object = wxgridblockdiffresult_from_ptr(wxGridBlockCoords_SymDifference(self%ptr, other%ptr), .true.)
     end function wx_grid_block_coords_sym_difference
+
+    subroutine wx_grid_block_coords_delete(self)
+        class(wxgridblockcoords_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxGridBlockCoords_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_grid_block_coords_delete
 
 end module wx_grid_block_coords

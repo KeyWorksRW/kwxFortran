@@ -2,11 +2,12 @@
 module kwx_app
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxapp_from_ptr, kwxapp_t
-    use kwxffi_core, only: kwxApp_Create, kwxApp_Delete, kwxApp_SetOnCreateTraits,  &
-        kwxApp_SetOnFilterEvent, kwxApp_SetOnGetClassInfo, kwxApp_SetOnOnAssertFailure,  &
-        kwxApp_SetOnOnCmdLineParsed, kwxApp_SetOnOnExceptionInMainLoop, kwxApp_SetOnOnExit,  &
-        kwxApp_SetOnOnFatalException, kwxApp_SetOnOnInit, kwxApp_SetOnOnInitCmdLine,  &
-        kwxApp_SetOnOnRun, kwxApp_SetOnOnUnhandledException, kwxApp_SetOnRethrowStoredException,  &
+    use kwxffi_core, only: kwxApp_Create, kwxApp_Delete, kwxApp_SetHookResult,  &
+        kwxApp_SetOnCreateTraits, kwxApp_SetOnFilterEvent, kwxApp_SetOnGetClassInfo,  &
+        kwxApp_SetOnOnAssertFailure, kwxApp_SetOnOnCmdLineParsed,  &
+        kwxApp_SetOnOnExceptionInMainLoop, kwxApp_SetOnOnExit, kwxApp_SetOnOnFatalException,  &
+        kwxApp_SetOnOnInit, kwxApp_SetOnOnInitCmdLine, kwxApp_SetOnOnRun,  &
+        kwxApp_SetOnOnUnhandledException, kwxApp_SetOnRethrowStoredException,  &
         kwxApp_SetOnStoreCurrentException
     implicit none
     private
@@ -27,6 +28,7 @@ module kwx_app
     public :: kwx_app_set_on_store_current_exception
     public :: kwx_app_set_on_on_exception_in_main_loop
     public :: kwx_app_set_on_rethrow_stored_exception
+    public :: kwx_app_set_hook_result
 
 contains
 
@@ -128,5 +130,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxApp_SetOnRethrowStoredException(self%ptr, pfunction)
     end subroutine kwx_app_set_on_rethrow_stored_exception
+
+    subroutine kwx_app_set_hook_result(self, result)
+        class(kwxapp_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxApp_SetHookResult(self%ptr, result)
+    end subroutine kwx_app_set_hook_result
 
 end module kwx_app

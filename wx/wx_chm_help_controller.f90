@@ -4,17 +4,18 @@ module wx_chm_help_controller
     use kwx_types_controls, only: wxchmhelpcontroller_from_ptr, wxchmhelpcontroller_t,  &
         wxwindow_from_ptr, wxwindow_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_window, only: wxCHMHelpController_DisplayBlock, wxCHMHelpController_DisplayContents,  &
-        wxCHMHelpController_DisplayContextPopup, wxCHMHelpController_DisplaySection,  &
-        wxCHMHelpController_DisplaySection2, wxCHMHelpController_DisplayTextPopup,  &
-        wxCHMHelpController_GetHelpFile, wxCHMHelpController_Initialize,  &
-        wxCHMHelpController_Initialize2, wxCHMHelpController_KeywordSearch,  &
-        wxCHMHelpController_LoadFile, wxCHMHelpController_Quit,  &
+    use kwxffi_window, only: wxCHMHelpController_CreateDefault, wxCHMHelpController_DisplayBlock,  &
+        wxCHMHelpController_DisplayContents, wxCHMHelpController_DisplayContextPopup,  &
+        wxCHMHelpController_DisplaySection, wxCHMHelpController_DisplaySection2,  &
+        wxCHMHelpController_DisplayTextPopup, wxCHMHelpController_GetHelpFile,  &
+        wxCHMHelpController_Initialize, wxCHMHelpController_Initialize2,  &
+        wxCHMHelpController_KeywordSearch, wxCHMHelpController_LoadFile, wxCHMHelpController_Quit,  &
         wxCHMHelpController_ShowContextHelpPopup
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
     private
 
+    public :: wx_chm_help_controller_create_default
     public :: wx_chm_help_controller_initialize
     public :: wx_chm_help_controller_initialize2
     public :: wx_chm_help_controller_load_file
@@ -30,6 +31,13 @@ module wx_chm_help_controller
     public :: wx_chm_help_controller_show_context_help_popup
 
 contains
+
+    function wx_chm_help_controller_create_default(parentwindow) result(result_object)
+        class(wxwindow_t), intent(in) :: parentwindow
+        type(wxchmhelpcontroller_t) :: result_object
+        result_object%ptr = wxCHMHelpController_CreateDefault(parentwindow%ptr)
+        result_object%owned = .true.
+    end function wx_chm_help_controller_create_default
 
     function wx_chm_help_controller_initialize(self, file) result(result_value)
         class(wxchmhelpcontroller_t), intent(in) :: self

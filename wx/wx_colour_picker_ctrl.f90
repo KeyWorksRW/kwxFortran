@@ -5,8 +5,9 @@ module wx_colour_picker_ctrl
         wxcolourpickerevent_from_ptr, wxcolourpickerevent_t, wxvalidator_from_ptr, wxvalidator_t,  &
         wxwindow_from_ptr, wxwindow_t
     use kwx_types_gdi, only: wxcolour_from_ptr, wxcolour_t
-    use kwxffi_controls, only: wxColourPickerCtrl_Create, wxColourPickerCtrl_GetColour,  &
-        wxColourPickerCtrl_New, wxColourPickerCtrl_OnColourChange, wxColourPickerCtrl_SetColour,  &
+    use kwxffi_controls, only: wxColourPickerCtrl_Create, wxColourPickerCtrl_CreateDefault,  &
+        wxColourPickerCtrl_CreateOnExisting, wxColourPickerCtrl_GetColour, wxColourPickerCtrl_New,  &
+        wxColourPickerCtrl_OnColourChange, wxColourPickerCtrl_SetColour,  &
         wxColourPickerCtrl_SetColour2, wxColourPickerCtrl_SetFocusIgnoringChildren,  &
         wxColourPickerCtrl_UpdatePickerFromTextCtrl, wxColourPickerCtrl_UpdateTextCtrlFromPicker
     use kwxffi_string, only: wxString_Delete
@@ -14,7 +15,9 @@ module wx_colour_picker_ctrl
     implicit none
     private
 
+    public :: wx_colour_picker_ctrl_create_default
     public :: wx_colour_picker_ctrl_create
+    public :: wx_colour_picker_ctrl_create_on_existing
     public :: wx_colour_picker_ctrl_get_colour
     public :: wx_colour_picker_ctrl_set_colour
     public :: wx_colour_picker_ctrl_set_colour2
@@ -26,7 +29,32 @@ module wx_colour_picker_ctrl
 
 contains
 
-    function wx_colour_picker_ctrl_create(self, parent, id, col, x, y, width, height, style, validator, name) result(result_value)
+    function wx_colour_picker_ctrl_create_default() result(result_object)
+        type(wxcolourpickerctrl_t) :: result_object
+        result_object%ptr = wxColourPickerCtrl_CreateDefault()
+        result_object%owned = .true.
+    end function wx_colour_picker_ctrl_create_default
+
+    function wx_colour_picker_ctrl_create(parent, id, col, x, y, width, height, style, validator, name) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        class(wxcolour_t), intent(in) :: col
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_long), intent(in) :: style
+        class(wxvalidator_t), intent(in) :: validator
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: name_ptr
+        type(wxcolourpickerctrl_t) :: result_object
+        name_ptr = to_wxstring(name)
+        result_object%ptr = wxColourPickerCtrl_Create(parent%ptr, id, col%ptr, x, y, width, height, style, validator%ptr, name_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(name_ptr)
+    end function wx_colour_picker_ctrl_create
+
+    function wx_colour_picker_ctrl_create_on_existing(self, parent, id, col, x, y, width, height, style, validator, name) result(result_value)
         class(wxcolourpickerctrl_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -41,9 +69,9 @@ contains
         type(c_ptr) :: name_ptr
         logical :: result_value
         name_ptr = to_wxstring(name)
-        result_value = (wxColourPickerCtrl_Create(self%ptr, parent%ptr, id, col%ptr, x, y, width, height, style, validator%ptr, name_ptr) /= 0)
+        result_value = (wxColourPickerCtrl_CreateOnExisting(self%ptr, parent%ptr, id, col%ptr, x, y, width, height, style, validator%ptr, name_ptr) /= 0)
         call wxString_Delete(name_ptr)
-    end function wx_colour_picker_ctrl_create
+    end function wx_colour_picker_ctrl_create_on_existing
 
     function wx_colour_picker_ctrl_get_colour(self) result(result_object)
         class(wxcolourpickerctrl_t), intent(in) :: self

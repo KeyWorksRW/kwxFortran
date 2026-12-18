@@ -7,7 +7,8 @@ module wx_backstage
         wxcolour_t
     use kwxffi_core, only: wxBackstage_AddButton, wxBackstage_AddFlexibleSpace,  &
         wxBackstage_AddPage, wxBackstage_AddSeparator, wxBackstage_Create,  &
-        wxBackstage_EnableButton, wxBackstage_GetCurrentPageId, wxBackstage_GetHighlightColour,  &
+        wxBackstage_CreateDefault, wxBackstage_CreateOnExisting, wxBackstage_EnableButton,  &
+        wxBackstage_GetCurrentPageId, wxBackstage_GetHighlightColour,  &
         wxBackstage_GetHighlightStyle, wxBackstage_GetNavBackgroundColour, wxBackstage_GetPage,  &
         wxBackstage_GetPageBackgroundColour, wxBackstage_GetPageForegroundColour,  &
         wxBackstage_IsButtonEnabled, wxBackstage_KeepWindowColours, wxBackstage_RemovePage,  &
@@ -19,7 +20,9 @@ module wx_backstage
     implicit none
     private
 
+    public :: wx_backstage_create_default
     public :: wx_backstage_create
+    public :: wx_backstage_create_on_existing
     public :: wx_backstage_add_button
     public :: wx_backstage_add_separator
     public :: wx_backstage_add_flexible_space
@@ -45,13 +48,27 @@ module wx_backstage
 
 contains
 
-    function wx_backstage_create(self, parent, id) result(result_value)
+    function wx_backstage_create_default() result(result_object)
+        type(wxbackstage_t) :: result_object
+        result_object%ptr = wxBackstage_CreateDefault()
+        result_object%owned = .true.
+    end function wx_backstage_create_default
+
+    function wx_backstage_create(parent, id) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        integer(c_int), intent(in) :: id
+        type(wxbackstage_t) :: result_object
+        result_object%ptr = wxBackstage_Create(parent%ptr, id)
+        result_object%owned = .true.
+    end function wx_backstage_create
+
+    function wx_backstage_create_on_existing(self, parent, id) result(result_value)
         class(wxbackstage_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
         logical :: result_value
-        result_value = (wxBackstage_Create(self%ptr, parent%ptr, id) /= 0)
-    end function wx_backstage_create
+        result_value = (wxBackstage_CreateOnExisting(self%ptr, parent%ptr, id) /= 0)
+    end function wx_backstage_create_on_existing
 
     function wx_backstage_add_button(self, id, label, icon) result(result_value)
         class(wxbackstage_t), intent(in) :: self

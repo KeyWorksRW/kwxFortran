@@ -12,7 +12,7 @@ module wx_ribbon_msw_art_provider
         wxribbonmswartprovider_t, wxribbonpage_from_ptr, wxribbonpage_t,  &
         wxribbonpagetabinfo_from_ptr, wxribbonpagetabinfo_t, wxribbonpagetabinfoarray_from_ptr,  &
         wxribbonpagetabinfoarray_t, wxribbonpanel_from_ptr, wxribbonpanel_t
-    use kwxffi_ribbon, only: wxRibbonMSWArtProvider_Clone,  &
+    use kwxffi_ribbon, only: wxRibbonMSWArtProvider_Clone, wxRibbonMSWArtProvider_CreateDefault,  &
         wxRibbonMSWArtProvider_DrawButtonBarBackground, wxRibbonMSWArtProvider_DrawButtonBarButton,  &
         wxRibbonMSWArtProvider_DrawGalleryBackground,  &
         wxRibbonMSWArtProvider_DrawGalleryItemBackground, wxRibbonMSWArtProvider_DrawHelpButton,  &
@@ -43,6 +43,7 @@ module wx_ribbon_msw_art_provider
     implicit none
     private
 
+    public :: wx_ribbon_msw_art_provider_create_default
     public :: wx_ribbon_msw_art_provider_clone
     public :: wx_ribbon_msw_art_provider_set_flags
     public :: wx_ribbon_msw_art_provider_get_flags
@@ -89,6 +90,13 @@ module wx_ribbon_msw_art_provider
     public :: wx_ribbon_msw_art_provider_get_ribbon_help_button_area
 
 contains
+
+    function wx_ribbon_msw_art_provider_create_default(set_colour_scheme) result(result_object)
+        logical, intent(in) :: set_colour_scheme
+        type(wxribbonmswartprovider_t) :: result_object
+        result_object%ptr = wxRibbonMSWArtProvider_CreateDefault(merge(1_c_int, 0_c_int, set_colour_scheme))
+        result_object%owned = .true.
+    end function wx_ribbon_msw_art_provider_create_default
 
     function wx_ribbon_msw_art_provider_clone(self) result(result_object)
         class(wxribbonmswartprovider_t), intent(in) :: self

@@ -3,13 +3,30 @@ module wx_clipboard_text_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxclipboardtextevent_from_ptr, wxclipboardtextevent_t,  &
         wxevent_from_ptr, wxevent_t
-    use kwxffi_core, only: wxClipboardTextEvent_Clone
+    use kwxffi_core, only: wxClipboardTextEvent_Clone, wxClipboardTextEvent_Create,  &
+        wxClipboardTextEvent_CreateDefault
     implicit none
     private
 
+    public :: wx_clipboard_text_event_create_default
+    public :: wx_clipboard_text_event_create
     public :: wx_clipboard_text_event_clone
 
 contains
+
+    function wx_clipboard_text_event_create_default(type, winid) result(result_object)
+        integer(c_int), intent(in) :: type
+        integer(c_int), intent(in) :: winid
+        type(wxclipboardtextevent_t) :: result_object
+        result_object%ptr = wxClipboardTextEvent_CreateDefault(type, winid)
+        result_object%owned = .true.
+    end function wx_clipboard_text_event_create_default
+
+    function wx_clipboard_text_event_create(self) result(result_object)
+        class(wxclipboardtextevent_t), intent(in) :: self
+        type(wxclipboardtextevent_t) :: result_object
+        result_object = wxclipboardtextevent_from_ptr(wxClipboardTextEvent_Create(self%ptr), .false.)
+    end function wx_clipboard_text_event_create
 
     function wx_clipboard_text_event_clone(self) result(result_object)
         class(wxclipboardtextevent_t), intent(in) :: self

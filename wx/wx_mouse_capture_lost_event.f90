@@ -3,13 +3,29 @@ module wx_mouse_capture_lost_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t, wxmousecapturelostevent_from_ptr,  &
         wxmousecapturelostevent_t
-    use kwxffi_core, only: wxMouseCaptureLostEvent_Clone
+    use kwxffi_core, only: wxMouseCaptureLostEvent_Clone, wxMouseCaptureLostEvent_Create,  &
+        wxMouseCaptureLostEvent_CreateDefault
     implicit none
     private
 
+    public :: wx_mouse_capture_lost_event_create_default
+    public :: wx_mouse_capture_lost_event_create
     public :: wx_mouse_capture_lost_event_clone
 
 contains
+
+    function wx_mouse_capture_lost_event_create_default(winid) result(result_object)
+        integer(c_int), intent(in) :: winid
+        type(wxmousecapturelostevent_t) :: result_object
+        result_object%ptr = wxMouseCaptureLostEvent_CreateDefault(winid)
+        result_object%owned = .true.
+    end function wx_mouse_capture_lost_event_create_default
+
+    function wx_mouse_capture_lost_event_create(self) result(result_object)
+        class(wxmousecapturelostevent_t), intent(in) :: self
+        type(wxmousecapturelostevent_t) :: result_object
+        result_object = wxmousecapturelostevent_from_ptr(wxMouseCaptureLostEvent_Create(self%ptr), .false.)
+    end function wx_mouse_capture_lost_event_create
 
     function wx_mouse_capture_lost_event_clone(self) result(result_object)
         class(wxmousecapturelostevent_t), intent(in) :: self

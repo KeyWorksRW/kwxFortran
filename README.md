@@ -7,22 +7,25 @@ Fortran language bindings for [wxWidgets](https://www.wxwidgets.org/) via [kwxFF
 **Do not use this Fortran/wxWidgets interface in production.**
 
 - The kwxFFI ABI interface is **not stable** and can change without warning.
-- Very little testing has been done, and won't be until late Q2 of 2026.
+- Very little testing has been done so far.
 - API surface may change as idioms are refined.
 
 ## Overview
 
 kwxFortran provides a two-layer binding architecture:
 
-1. **FFI Layer** (`wx/kwxffi_<area>.f90`, modules `kwxffi_core`, `kwxffi_window`, `kwxffi_controls`, ...) — Raw
+1. **FFI Layer** (`wx/kwxffi_<area>.f90`, modules `kwxffi_core`, `kwxffi_window`, `kwxffi_controls`, `kwxffi_string`, ...) — Raw
    `ISO_C_BINDING` interface declarations mapping directly to the kwxFFI C function exports. All pointers are `c_ptr`.
    The interfaces are split by wxWidgets area, so changing one area only invalidates the modules that import it;
    `wx/kwxffi_gen.f90` declares the umbrella module `kwxffi`, which re-exports every area for convenience.
 2. **Wrapper Layer** (`wx/wx_*.f90` for the classes, `wx/kwx_types_<area>.f90` for the handle types) — Idiomatic
-   Fortran wrappers with optional parameters, automatic string conversion, type safety, and sensible defaults.
+   Fortran wrappers with automatic string conversion, type safety, and sensible defaults.
    `wx/kwx_types.f90` declares the umbrella module `kwx_types`, which re-exports every type area.
 
 Users should work with the wrapper layer. The FFI layer is available for direct access when needed.
+
+Everything under `wx/` is generated from the kwxFFI headers by `kwxgen` (configured by
+`kwxgen.config.json`) — **do not edit it by hand**. Regenerate instead.
 
 ```
 Fortran code  →  ISO_C_BINDING interfaces  →  kwxFFI (C functions)  →  wxWidgets (C++)
@@ -120,36 +123,23 @@ end program hello
 
 More examples are in the [`examples/`](examples/) directory.
 
-## Type Hierarchy
+## Types
 
-Types mirror the wxWidgets C++ class hierarchy using Fortran derived type extension:
+Every wxWidgets object is represented by an opaque handle type derived from `wxobject_t`
+(`wx/kwx_types_base.f90`), holding a `ptr` (`c_ptr`) and an `owned` flag, with an `is_valid()` method.
+Always check `%is_valid()` after creation.
 
-```
-wxWindow_t
-├── wxFrame_t
-├── wxDialog_t
-├── wxPanel_t
-├── wxButton_t
-├── wxStaticText_t
-├── wxTextCtrl_t
-├── wxCheckBox_t
-├── wxRadioButton_t
-├── wxChoice_t
-├── wxListBox_t
-├── wxComboBox_t
-├── wxStatusBar_t
-└── wxToolBar_t
+```fortran
+type, extends(wxobject_t), public :: wxwindow_t
+end type
 
-wxSizer_t
-├── wxBoxSizer_t
-├── wxFlexGridSizer_t
-└── wxGridSizer_t
-
-wxEvent_t
-└── wxCommandEvent_t
+! handle constructors: wxwindow_from_ptr(ptr, owned)
 ```
 
-All types wrap an opaque `c_ptr` with an `is_valid()` method. Always check after creation.
+The types are grouped by wxWidgets area into `kwx_types_<area>` modules (`kwx_types_base`,
+`kwx_types_controls`, `kwx_types_gdi`, `kwx_types_stc`, ...); `kwx_types` re-exports them all.
+The Fortran types do not reproduce the wxWidgets C++ inheritance tree — they are flat wrappers
+around the opaque C pointer.
 
 ## Naming Conventions
 
@@ -169,16 +159,61 @@ Modern Fortran is widely used in scientific and engineering domains, but GUI opt
 
 | Toolchain | Status |
 |-----------|--------|
-| Intel `ifx` + MSVC `cl.exe` (Windows) | ✅ Primary |
-| `gfortran` + MinGW (Windows) | ✅ Supported |
+| `gfortran` + clang/clang++ (Windows, GNU ABI) | ✅ Primary |
+| Intel `ifx` + MSVC `cl.exe` / `clang-cl` (Windows, MSVC ABI) | ✅ Supported |
 | `gfortran` (Linux / macOS) | 🔧 Planned |
+
+Do not mix ABIs: `gfortran` pairs with `clang`/`clang++` (or `g++`), while `ifx` requires
+`cl.exe` or `clang-cl` on Windows. CMake errors out on an invalid pairing.
 
 ## Building
 
 Prerequisites:
-- CMake 3.30+
+- CMake 3.30+ and Ninja
 - A supported Fortran compiler (see above)
-- Internet access for FetchContent (kwxFFI and wxWidgets are fetched automatically)
+- Internet access for FetchContent (kwxFFI and wxWidgets are fetched automatically; on Windows a
+  prebuilt kwxFFI + wxWidgets bundle is downloaded by default — set `KWXFFI_USE_PREBUILT=OFF` to
+  build them from source)
+
+Configure and build with a preset:
+
+```sh
+cmake --preset ninja-gfortran-release
+cmake --build build-release
+```
+
+Presets: `ninja-gfortran-debug` / `ninja-gfortran-release` (default), `ninja-ifx-debug` /
+`ninja-ifx-release`, `ninja-ifx-clangcl-debug` / `ninja-ifx-clangcl-release`, and
+`ninja-unix-debug` / `ninja-unix-release`. Each configuration uses its own single-config Ninja tree
+(`build-debug/`, `build-release/`, `build-ifx-debug/`, `build-ifx-release/`).
+
+`examples/` is built by default; `samples/` targets are excluded from the default build and can be
+built individually with `cmake --build build-release --target <name>`.
+
+## Using the SDK (writing your own program)
+
+A released SDK bundle lets a project consume kwxFortran with `find_package` instead of building
+from source. Download `kwxfortran-win-clang-Release.tar.xz` from the `kwxfortran-win-clang-latest`
+prerelease (or install the one-click `kwxFortran-SDK-<version>-setup.exe`, which also carries the
+matching gfortran 15.2 / clang 21 / CMake / Ninja toolchain), extract it, and either:
+
+```sh
+kwxnew hello        # creates, configures and builds .\hello from the template
+```
+
+or point your own `CMakeLists.txt` at the SDK:
+
+```cmake
+find_package(kwxFortran REQUIRED)
+target_link_libraries(myapp PRIVATE kwxFortran::kwxFortran)
+set_target_properties(myapp PROPERTIES LINKER_LANGUAGE CXX)
+```
+
+The SDK's static runtime archives make the resulting `.exe` standalone (only Windows system DLLs
+are imported). See [docs/sdk.md](docs/sdk.md) for the layout, package variables, installer and
+compiler-compatibility rules.
+
+To produce an SDK from a local build: `cmake --install build-release --prefix <dir>`.
 
 ## License
 

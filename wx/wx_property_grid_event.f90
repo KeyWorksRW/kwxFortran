@@ -94,7 +94,7 @@ contains
 
     subroutine wx_property_grid_event_set_column(self, column)
         class(wxpropertygridevent_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         call wxPropertyGridEvent_SetColumn(self%ptr, column)
     end subroutine wx_property_grid_event_set_column
 

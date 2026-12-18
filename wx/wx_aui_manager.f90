@@ -109,7 +109,7 @@ contains
 
     subroutine wx_aui_manager_set_docks_for_min_panes_style(self, style)
         class(wxauimanager_t), intent(in) :: self
-        integer(c_int), intent(in) :: style
+        integer(c_int32_t), intent(in) :: style
         call wxAuiManager_SetDocksForMinPanesStyle(self%ptr, style)
     end subroutine wx_aui_manager_set_docks_for_min_panes_style
 

@@ -2,7 +2,7 @@
 module kwx_grid_table_base
     use, intrinsic :: iso_c_binding
     use kwx_types_grid, only: kwxgridtablebase_from_ptr, kwxgridtablebase_t
-    use kwxffi_grid, only: kwxGridTableBase_SetOnCanGetValueAs,  &
+    use kwxffi_grid, only: kwxGridTableBase_SetHookResult, kwxGridTableBase_SetOnCanGetValueAs,  &
         kwxGridTableBase_SetOnCanSetValueAs, kwxGridTableBase_SetOnGetColLabelValue,  &
         kwxGridTableBase_SetOnGetNumberCols, kwxGridTableBase_SetOnGetNumberRows,  &
         kwxGridTableBase_SetOnGetTypeName, kwxGridTableBase_SetOnGetValue,  &
@@ -27,6 +27,7 @@ module kwx_grid_table_base
     public :: kwx_grid_table_base_set_on_get_value_as_bool
     public :: kwx_grid_table_base_set_on_set_value_as_long
     public :: kwx_grid_table_base_set_on_set_value_as_bool
+    public :: kwx_grid_table_base_set_hook_result
 
 contains
 
@@ -113,5 +114,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxGridTableBase_SetOnSetValueAsBool(self%ptr, pfunction)
     end subroutine kwx_grid_table_base_set_on_set_value_as_bool
+
+    subroutine kwx_grid_table_base_set_hook_result(self, result)
+        class(kwxgridtablebase_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxGridTableBase_SetHookResult(self%ptr, result)
+    end subroutine kwx_grid_table_base_set_hook_result
 
 end module kwx_grid_table_base

@@ -1,0 +1,300 @@
+name: Publish SDK
+
+# Builds kwxFortran from source and publishes a self-contained SDK bundle
+# (libraries, .mod files, wxWidgets static archives + headers, starter template,
+# kwxnew launcher, CMake package config) as a rolling prerelease, mirroring
+# kwxFFI's publish-binaries.yml. A second job turns the bundle plus a pruned
+# gfortran/clang/CMake/Ninja toolchain into a one-click Windows installer.
+#
+# Tags:
+#   kwxfortran-win-clang-latest            rolling prerelease, replaced each push
+#   kwxfortran-win-clang-<version>         plain git tag, created once
+# Assets on the rolling prerelease:
+#   kwxfortran-win-clang-Release.tar.xz    the SDK bundle (extract anywhere)
+#   kwxFortran-SDK-<version>-setup.exe     installer (SDK + toolchain + kwxnew)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'src/**'
+      - 'wx/**'
+      - 'template/**'
+      - 'scripts/**'
+      - 'installer/**'
+      - '.github/workflows/publish-sdk.yml'
+  workflow_dispatch:
+
+env:
+  SCCACHE_GHA_ENABLED: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-sdk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdk:
+    name: build and publish SDK bundle
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    steps:
+      - name: Checkout kwxFortran
+        uses: actions/checkout@v7
+        with:
+          path: kwxFortran
+
+      - name: Checkout kwxFFI (binding generator and headers)
+        uses: actions/checkout@v7
+        with:
+          repository: KeyWorksRW/kwxFFI
+          path: kwxFFI
+
+      - name: Setup CMake 4.2+
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: '~4.2.0'
+          ninjaVersion: 'latest'
+
+      - name: Setup sccache
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Setup MSYS2 toolchain (clang64 + ucrt64 gfortran)
+        shell: pwsh
+        run: |
+          $msys_bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys_bash)) {
+            choco install msys2 --params="/InstallDir:C:\msys64" -y --no-progress
+          }
+          if (-not (Test-Path $msys_bash)) { throw "MSYS2 is not installed at C:\msys64." }
+          & $msys_bash -lc "pacman -Sy --noconfirm --needed mingw-w64-clang-x86_64-toolchain mingw-w64-ucrt-x86_64-gcc-fortran"
+          if ($LASTEXITCODE -ne 0) { throw "pacman failed (exit $LASTEXITCODE)." }
+          "C:\msys64\clang64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "C:\msys64\ucrt64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Report the compilers
+        shell: pwsh
+        run: |
+          & 'C:\msys64\clang64\bin\clang.exe' --version | Select-Object -First 1
+          & 'C:\msys64\ucrt64\bin\gfortran.exe' --version | Select-Object -First 1
+
+      - name: Configure (source build of kwxFFI and wxWidgets)
+        working-directory: kwxFortran
+        shell: pwsh
+        run: |
+          cmake --preset ninja-gfortran-release -DKWXFFI_USE_PREBUILT=OFF `
+            -DFETCHCONTENT_SOURCE_DIR_KWXFFI="${{ github.workspace }}/kwxFFI"
+          if ($LASTEXITCODE -ne 0) { throw "cmake configure failed (exit $LASTEXITCODE)." }
+
+      - name: Build library, examples and kwxFortran SDK rules
+        working-directory: kwxFortran
+        shell: pwsh
+        run: |
+          cmake --build build-release
+          if ($LASTEXITCODE -ne 0) { throw "cmake build failed (exit $LASTEXITCODE)." }
+
+      - name: Stage the SDK layout
+        working-directory: kwxFortran
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = "${{ runner.temp }}/sdk-stage"
+          if (Test-Path $sdk) { Remove-Item -Recurse -Force $sdk }
+          cmake --install build-release --prefix $sdk
+          if ($LASTEXITCODE -ne 0) { throw "cmake --install failed (exit $LASTEXITCODE)." }
+          # Version marker consumed by the installer stage.
+          $config = Get-Content build-release/kwxFortranConfig.cmake -Raw
+          $version = [regex]::Match($config, 'set\(KWXFORTRAN_VERSION "([^"]+)"\)').Groups[1].Value
+          if (-not $version) { throw "KWXFORTRAN_VERSION missing from kwxFortranConfig.cmake." }
+          Set-Content -Path "$sdk/VERSION.txt" -Value $version -Encoding utf8
+          "version=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "kwxFortran SDK version: $version"
+          Get-ChildItem $sdk | Select-Object Name
+
+      - name: Smoke-test the SDK with kwxnew (headless)
+        working-directory: kwxFortran
+        shell: pwsh
+        env:
+          KWXFORTRAN_SDK: ${{ runner.temp }}/sdk-stage
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $proj = "${{ runner.temp }}/sdk-smoke"
+          if (Test-Path $proj) { Remove-Item -Recurse -Force $proj }
+          & "$env:KWXFORTRAN_SDK\bin\kwxnew.cmd" smoke $proj
+          if ($LASTEXITCODE -ne 0) { throw "kwxnew smoke build failed (exit $LASTEXITCODE)." }
+          if (-not (Test-Path "$proj\build\bin\smoke.exe")) { throw "kwxnew did not produce smoke.exe." }
+
+      - name: Package SDK archive
+        working-directory: kwxFortran
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = "${{ runner.temp }}/sdk-stage"
+          $archive = "kwxfortran-win-clang-Release.tar.xz"
+          $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+          & $tar -a -c -f $archive -C $sdk .
+          if ($LASTEXITCODE -ne 0) {
+            Remove-Item -Force $archive -ErrorAction SilentlyContinue
+            & 7z a -ttar kwxfortran-win-clang-Release.tar -C $sdk *
+            if ($LASTEXITCODE -ne 0) { throw "7z tar failed." }
+            & 7z a -txz $archive kwxfortran-win-clang-Release.tar
+            if ($LASTEXITCODE -ne 0) { throw "7z xz failed." }
+            Remove-Item -Force kwxfortran-win-clang-Release.tar
+          }
+          & $tar -t -f $archive | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "archive verification failed." }
+
+      - name: Compute hashes and release notes
+        working-directory: kwxFortran
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = "kwxfortran-win-clang-Release.tar.xz"
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $archive).Hash.ToLower()
+          $clang = (& clang --version | Select-Object -First 1)
+          $gfortran = (& gfortran --version | Select-Object -First 1)
+          $lines = @(
+            "version=$env:version",
+            "commit=${{ github.sha }}",
+            "clang=$clang",
+            "gfortran=$gfortran",
+            "sha256=$hash"
+          )
+          $lines | Set-Content -Path release-notes.txt -Encoding utf8
+          $lines | ForEach-Object { Write-Host $_ }
+
+      - name: Publish rolling prerelease and immutable tag
+        working-directory: kwxFortran
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $version = $env:version
+          $archive = "kwxfortran-win-clang-Release.tar.xz"
+          $rolling = "kwxfortran-win-clang-latest"
+          $immutable = "kwxfortran-win-clang-$version"
+
+          function Test-ReleaseExists([string]$tag) {
+            $prev = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try { gh release view $tag *> $null; return ($LASTEXITCODE -eq 0) }
+            finally { $ErrorActionPreference = $prev }
+          }
+
+          $title = "kwxFortran SDK win-clang $version (latest)"
+          if (Test-ReleaseExists $rolling) {
+            gh release edit $rolling --title $title --notes-file release-notes.txt --prerelease
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed for $rolling" }
+            gh release upload $rolling $archive --clobber
+            if ($LASTEXITCODE -ne 0) { throw "gh release upload failed for $rolling" }
+          } else {
+            gh release create $rolling --title $title --notes-file release-notes.txt --prerelease $archive
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed for $rolling" }
+          }
+
+          $existingTag = git ls-remote --tags origin "refs/tags/$immutable"
+          if ($LASTEXITCODE -ne 0) { throw "git ls-remote failed while checking $immutable" }
+          if ($existingTag) {
+            Write-Host "::notice::Tag $immutable already exists; leaving it untouched."
+          } else {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag $immutable ${{ github.sha }}
+            git push origin "refs/tags/$immutable"
+          }
+
+      - name: Upload SDK staging directory (for the installer job)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-stage
+          path: ${{ runner.temp }}/sdk-stage
+          retention-days: 1
+
+  installer:
+    name: build Windows installer
+    needs: sdk
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
+    steps:
+      - name: Checkout kwxFortran
+        uses: actions/checkout@v7
+
+      - name: Setup MSYS2 packages (for the staged toolchain file lists)
+        shell: pwsh
+        run: |
+          $msys_bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys_bash)) {
+            choco install msys2 --params="/InstallDir:C:\msys64" -y --no-progress
+          }
+          & $msys_bash -lc "pacman -Sy --noconfirm --needed mingw-w64-clang-x86_64-toolchain mingw-w64-ucrt-x86_64-gcc-fortran"
+          if ($LASTEXITCODE -ne 0) { throw "pacman failed (exit $LASTEXITCODE)." }
+
+      - name: Setup CMake 4.2+ (for the staged CMake tree)
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: '~4.2.0'
+          ninjaVersion: 'latest'
+
+      - name: Download SDK staging directory
+        uses: actions/download-artifact@v4
+        with:
+          name: sdk-stage
+          path: ${{ runner.temp }}/sdk-stage
+
+      - name: Stage installer payload (SDK + pruned toolchain)
+        shell: pwsh
+        run: |
+          $stage = "${{ runner.temp }}/installer-stage"
+          $sdk = "${{ runner.temp }}/sdk-stage"
+          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/stage-installer-payload.ps1 `
+            -SdkDir $sdk -StageDir $stage -MsysRoot 'C:\msys64'
+          if ($LASTEXITCODE -ne 0) { throw "payload staging failed." }
+          $version = (Get-Content "$stage/version.txt" -Raw).Trim()
+          if (-not $version) { throw "version.txt is empty; cannot build the installer." }
+          "stage=$stage" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "version=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "Installers for version $version"
+
+      - name: Verify the staged toolchain builds a project (no MSYS2 on PATH)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = "$env:stage"
+          $proj = "${{ runner.temp }}/installer-smoke"
+          if (Test-Path $proj) { Remove-Item -Recurse -Force $proj }
+          $env:PATH = "$stage\toolchain\clang64\bin;$stage\toolchain\ucrt64\bin;$stage\toolchain\tools\cmake\bin;$stage\toolchain\tools;C:\Windows\System32;C:\Windows"
+          $env:KWXFORTRAN_SDK = "$stage\sdk"
+          & "$stage\sdk\bin\kwxnew.cmd" smoke $proj
+          if ($LASTEXITCODE -ne 0) { throw "staged toolchain build failed." }
+          if (-not (Test-Path "$proj\build\bin\smoke.exe")) { throw "smoke.exe missing." }
+
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = @('C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe') |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found." }
+          & $iscc "/DStageDir=$env:stage" "/DOutputDir=$PWD/dist" "/DAppVersion=$env:version" installer\kwxFortran.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed (exit $LASTEXITCODE)." }
+
+      - name: Upload installer to the rolling prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem dist/kwxFortran-SDK-*-setup.exe | Select-Object -First 1
+          if (-not $setup) { throw "installer not produced." }
+          gh release upload kwxfortran-win-clang-latest $setup.FullName --repo ${{ github.repository }} --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed." }

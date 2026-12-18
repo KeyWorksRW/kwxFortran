@@ -3,14 +3,16 @@ module wx_stylus_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxdouble_from_ptr, wxdouble_t, wxevent_from_ptr, wxevent_t,  &
         wxpoint_from_ptr, wxpoint_t, wxstylusevent_from_ptr, wxstylusevent_t
-    use kwxffi_core, only: wxStylusEvent_Clone, wxStylusEvent_GetPosition,  &
-        wxStylusEvent_GetPressure, wxStylusEvent_GetRotation, wxStylusEvent_GetTiltX,  &
-        wxStylusEvent_GetTiltY, wxStylusEvent_IsUsingEraser, wxStylusEvent_SetPosition,  &
-        wxStylusEvent_SetPressure, wxStylusEvent_SetRotation, wxStylusEvent_SetTiltX,  &
-        wxStylusEvent_SetTiltY, wxStylusEvent_SetUsingEraser
+    use kwxffi_core, only: wxStylusEvent_Clone, wxStylusEvent_Create, wxStylusEvent_CreateDefault,  &
+        wxStylusEvent_GetPosition, wxStylusEvent_GetPressure, wxStylusEvent_GetRotation,  &
+        wxStylusEvent_GetTiltX, wxStylusEvent_GetTiltY, wxStylusEvent_IsUsingEraser,  &
+        wxStylusEvent_SetPosition, wxStylusEvent_SetPressure, wxStylusEvent_SetRotation,  &
+        wxStylusEvent_SetTiltX, wxStylusEvent_SetTiltY, wxStylusEvent_SetUsingEraser
     implicit none
     private
 
+    public :: wx_stylus_event_create_default
+    public :: wx_stylus_event_create
     public :: wx_stylus_event_get_pressure
     public :: wx_stylus_event_set_pressure
     public :: wx_stylus_event_get_tilt_x
@@ -26,6 +28,20 @@ module wx_stylus_event
     public :: wx_stylus_event_clone
 
 contains
+
+    function wx_stylus_event_create_default(winid, type) result(result_object)
+        integer(c_int), intent(in) :: winid
+        integer(c_int), intent(in) :: type
+        type(wxstylusevent_t) :: result_object
+        result_object%ptr = wxStylusEvent_CreateDefault(winid, type)
+        result_object%owned = .true.
+    end function wx_stylus_event_create_default
+
+    function wx_stylus_event_create(self) result(result_object)
+        class(wxstylusevent_t), intent(in) :: self
+        type(wxstylusevent_t) :: result_object
+        result_object = wxstylusevent_from_ptr(wxStylusEvent_Create(self%ptr), .false.)
+    end function wx_stylus_event_create
 
     function wx_stylus_event_get_pressure(self) result(result_object)
         class(wxstylusevent_t), intent(in) :: self

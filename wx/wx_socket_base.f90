@@ -173,7 +173,7 @@ contains
 
     function wx_socket_base_last_count(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_LastCount(self%ptr)
     end function wx_socket_base_last_count
 
@@ -192,7 +192,7 @@ contains
     function wx_socket_base_peek(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_Peek(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_peek
@@ -200,7 +200,7 @@ contains
     function wx_socket_base_read(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_Read(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_read
@@ -208,7 +208,7 @@ contains
     function wx_socket_base_read_msg(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_ReadMsg(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_read_msg
@@ -264,7 +264,7 @@ contains
     function wx_socket_base_unread(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_Unread(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_unread
@@ -304,7 +304,7 @@ contains
     function wx_socket_base_write(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_Write(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_write
@@ -312,7 +312,7 @@ contains
     function wx_socket_base_write_msg(self, buffer, nbytes) result(result_object)
         class(wxsocketbase_t), intent(in) :: self
         type(c_ptr), intent(in), value :: buffer
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxsocketbase_t) :: result_object
         result_object = wxsocketbase_from_ptr(wxSocketBase_WriteMsg(self%ptr, buffer, nbytes), .false.)
     end function wx_socket_base_write_msg
@@ -331,31 +331,31 @@ contains
 
     function wx_socket_base_last_read_count(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_LastReadCount(self%ptr)
     end function wx_socket_base_last_read_count
 
     function wx_socket_base_last_write_count(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_LastWriteCount(self%ptr)
     end function wx_socket_base_last_write_count
 
     function wx_socket_base_get_last_io_size(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_GetLastIOSize(self%ptr)
     end function wx_socket_base_get_last_io_size
 
     function wx_socket_base_get_last_io_read_size(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_GetLastIOReadSize(self%ptr)
     end function wx_socket_base_get_last_io_read_size
 
     function wx_socket_base_get_last_io_write_size(self) result(result_value)
         class(wxsocketbase_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxSocketBase_GetLastIOWriteSize(self%ptr)
     end function wx_socket_base_get_last_io_write_size
 

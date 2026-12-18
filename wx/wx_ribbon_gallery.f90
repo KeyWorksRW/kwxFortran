@@ -7,22 +7,22 @@ module wx_ribbon_gallery
         wxribbongallery_from_ptr, wxribbongallery_t, wxribbongalleryitem_from_ptr,  &
         wxribbongalleryitem_t
     use kwxffi_ribbon, only: wxRibbonGallery_ActivateFocusedItem, wxRibbonGallery_Append,  &
-        wxRibbonGallery_Append_WithClientData, wxRibbonGallery_Clear,  &
-        wxRibbonGallery_ClearFocusedItem, wxRibbonGallery_Create, wxRibbonGallery_EnsureVisible,  &
-        wxRibbonGallery_FocusFirstItem, wxRibbonGallery_FocusLastItem,  &
-        wxRibbonGallery_FocusNextItem, wxRibbonGallery_GetActiveItem,  &
-        wxRibbonGallery_GetArtProvider, wxRibbonGallery_GetCount,  &
+        wxRibbonGallery_AppendWithLabel, wxRibbonGallery_Append_WithClientData,  &
+        wxRibbonGallery_Clear, wxRibbonGallery_ClearFocusedItem, wxRibbonGallery_Create,  &
+        wxRibbonGallery_EnsureVisible, wxRibbonGallery_FocusFirstItem,  &
+        wxRibbonGallery_FocusLastItem, wxRibbonGallery_FocusNextItem,  &
+        wxRibbonGallery_GetActiveItem, wxRibbonGallery_GetArtProvider, wxRibbonGallery_GetCount,  &
         wxRibbonGallery_GetDownButtonState, wxRibbonGallery_GetExtensionButtonState,  &
         wxRibbonGallery_GetHoveredItem, wxRibbonGallery_GetItem, wxRibbonGallery_GetItemClientData,  &
-        wxRibbonGallery_GetItemClientObject, wxRibbonGallery_GetKeyTip,  &
-        wxRibbonGallery_GetSelection, wxRibbonGallery_GetUpButtonState,  &
+        wxRibbonGallery_GetItemClientObject, wxRibbonGallery_GetItemLabel,  &
+        wxRibbonGallery_GetKeyTip, wxRibbonGallery_GetSelection, wxRibbonGallery_GetUpButtonState,  &
         wxRibbonGallery_HasFocusableItems, wxRibbonGallery_IsEmpty, wxRibbonGallery_IsHovered,  &
         wxRibbonGallery_IsSizingContinuous, wxRibbonGallery_ScrollLines,  &
         wxRibbonGallery_ScrollPixels, wxRibbonGallery_SetArtProvider,  &
         wxRibbonGallery_SetItemClientData, wxRibbonGallery_SetItemClientObject,  &
-        wxRibbonGallery_SetKeyTip, wxRibbonGallery_SetSelection
+        wxRibbonGallery_SetItemLabel, wxRibbonGallery_SetKeyTip, wxRibbonGallery_SetSelection
     use kwxffi_string, only: wxString_Delete
-    use wx_string, only: to_wxstring, from_cstring, free_cstring
+    use wx_string, only: to_wxstring, from_wxstring, from_cstring, free_cstring
     implicit none
     private
 
@@ -33,6 +33,9 @@ module wx_ribbon_gallery
     public :: wx_ribbon_gallery_focus_next_item
     public :: wx_ribbon_gallery_clear_focused_item
     public :: wx_ribbon_gallery_activate_focused_item
+    public :: wx_ribbon_gallery_append_with_label
+    public :: wx_ribbon_gallery_get_item_label
+    public :: wx_ribbon_gallery_set_item_label
     public :: wx_ribbon_gallery_create
     public :: wx_ribbon_gallery_get_item_client_object
     public :: wx_ribbon_gallery_set_item_client_object
@@ -107,6 +110,38 @@ contains
         call wxRibbonGallery_ActivateFocusedItem(self%ptr, merge(1_c_int, 0_c_int, dropdown))
     end subroutine wx_ribbon_gallery_activate_focused_item
 
+    function wx_ribbon_gallery_append_with_label(self, bitmap, id, label) result(result_object)
+        class(wxribbongallery_t), intent(in) :: self
+        class(wxbitmap_t), intent(in) :: bitmap
+        integer(c_int), intent(in) :: id
+        character(len=*), intent(in) :: label
+        type(c_ptr) :: label_ptr
+        type(wxribbongalleryitem_t) :: result_object
+        label_ptr = to_wxstring(label)
+        result_object = wxribbongalleryitem_from_ptr(wxRibbonGallery_AppendWithLabel(self%ptr, bitmap%ptr, id, label_ptr), .false.)
+        call wxString_Delete(label_ptr)
+    end function wx_ribbon_gallery_append_with_label
+
+    function wx_ribbon_gallery_get_item_label(self, item) result(result_text)
+        class(wxribbongallery_t), intent(in) :: self
+        class(wxribbongalleryitem_t), intent(in) :: item
+        type(c_ptr) :: result_text_ptr
+        character(len=:), allocatable :: result_text
+        result_text_ptr = wxRibbonGallery_GetItemLabel(self%ptr, item%ptr)
+        result_text = from_wxstring(result_text_ptr)
+        call wxString_Delete(result_text_ptr)
+    end function wx_ribbon_gallery_get_item_label
+
+    subroutine wx_ribbon_gallery_set_item_label(self, item, label)
+        class(wxribbongallery_t), intent(in) :: self
+        class(wxribbongalleryitem_t), intent(in) :: item
+        character(len=*), intent(in) :: label
+        type(c_ptr) :: label_ptr
+        label_ptr = to_wxstring(label)
+        call wxRibbonGallery_SetItemLabel(self%ptr, item%ptr, label_ptr)
+        call wxString_Delete(label_ptr)
+    end subroutine wx_ribbon_gallery_set_item_label
+
     function wx_ribbon_gallery_create(parent, id, x, y, width, height, style) result(result_object)
         class(wxwindow_t), intent(in) :: parent
         integer(c_int), intent(in) :: id
@@ -179,7 +214,7 @@ contains
 
     function wx_ribbon_gallery_get_item(self, index) result(result_object)
         class(wxribbongallery_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxribbongalleryitem_t) :: result_object
         result_object = wxribbongalleryitem_from_ptr(wxRibbonGallery_GetItem(self%ptr, index), .false.)
     end function wx_ribbon_gallery_get_item

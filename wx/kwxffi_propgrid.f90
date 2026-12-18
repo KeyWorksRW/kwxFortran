@@ -129,6 +129,12 @@ module kwxffi_propgrid
       type(c_ptr), value :: pObject
     end function
 
+    subroutine wxPGWindowList_Delete(pObject) &
+        bind(C, name='wxPGWindowList_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxPGEditor
 
     type(c_ptr) function wxPGEditor_GetName(pObject) &
@@ -161,16 +167,16 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGMultiButton_GetButton(pObject, index) &
         bind(C, name='wxPGMultiButton_GetButton')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxPGMultiButton_GetButtonId(pObject, index) &
         bind(C, name='wxPGMultiButton_GetButtonId')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxPGMultiButton_GetCount(pObject) &
@@ -625,10 +631,10 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxUIntProperty_Create(label, name, value_) &
         bind(C, name='wxUIntProperty_Create')
-      import :: c_long, c_ptr
+      import :: c_int64_t, c_ptr
       type(c_ptr), value :: label
       type(c_ptr), value :: name
-      integer(c_long), value :: value_
+      integer(c_int64_t), value :: value_
     end function
 
     subroutine wxUIntProperty_Delete(pObject) &
@@ -952,8 +958,8 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxColourPropertyValue_CreateWithType(type_, colour) &
         bind(C, name='wxColourPropertyValue_CreateWithType')
-      import :: c_int, c_ptr
-      integer(c_int), value :: type_
+      import :: c_int32_t, c_ptr
+      integer(c_int32_t), value :: type_
       type(c_ptr), value :: colour
     end function
 
@@ -971,9 +977,9 @@ module kwxffi_propgrid
 
     subroutine wxColourPropertyValue_Init(pObject, type_, colour) &
         bind(C, name='wxColourPropertyValue_Init')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: type_
+      integer(c_int32_t), value :: type_
       type(c_ptr), value :: colour
     end subroutine
 
@@ -985,9 +991,9 @@ module kwxffi_propgrid
 
     subroutine wxColourPropertyValue_SetType(pObject, type_) &
         bind(C, name='wxColourPropertyValue_SetType')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: type_
+      integer(c_int32_t), value :: type_
     end subroutine
 
     type(c_ptr) function wxColourPropertyValue_GetColour(pObject) &
@@ -1024,23 +1030,23 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGChoices_GetLabel(pObject, index) &
         bind(C, name='wxPGChoices_GetLabel')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxPGChoices_GetValue(pObject, index) &
         bind(C, name='wxPGChoices_GetValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     type(c_ptr) function wxPGChoices_Item(pObject, index) &
         bind(C, name='wxPGChoices_Item')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     type(c_ptr) function wxPGChoices_Add(pObject, label, value_) &
@@ -1077,10 +1083,10 @@ module kwxffi_propgrid
 
     subroutine wxPGChoices_RemoveAt(pObject, index, count) &
         bind(C, name='wxPGChoices_RemoveAt')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: index
+      integer(c_int32_t), value :: count
     end subroutine
 
     integer(c_int) function wxPGChoices_Index(pObject, label) &
@@ -1165,9 +1171,9 @@ module kwxffi_propgrid
 
     subroutine wxPGProperty_FixIndicesOfChildren(pObject, start_here) &
         bind(C, name='wxPGProperty_FixIndicesOfChildren')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: start_here
+      integer(c_int32_t), value :: start_here
     end subroutine
 
     type(c_ptr) function wxPGProperty_GenerateComposedValue(pObject) &
@@ -1273,17 +1279,17 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGProperty_GetItemAtY(pObject, y) &
         bind(C, name='wxPGProperty_GetItemAtY')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: y
+      integer(c_int32_t), value :: y
     end function
 
     type(c_ptr) function wxPGProperty_GetItemAtYWithLineHeight(pObject, y, line_height, next_item_y) &
         bind(C, name='wxPGProperty_GetItemAtYWithLineHeight')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: y
-      integer(c_int), value :: line_height
+      integer(c_int32_t), value :: y
+      integer(c_int32_t), value :: line_height
       type(c_ptr), value :: next_item_y
     end function
 
@@ -1301,9 +1307,9 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGProperty_GetOrCreateCell(pObject, column) &
         bind(C, name='wxPGProperty_GetOrCreateCell')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     type(c_ptr) function wxPGProperty_GetParentState(pObject) &
@@ -1483,9 +1489,9 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGProperty_GetCell(pObject, column) &
         bind(C, name='wxPGProperty_GetCell')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     type(c_ptr) function wxPGProperty_GetDisplayedString(pObject) &
@@ -1611,9 +1617,9 @@ module kwxffi_propgrid
 
     type(c_ptr) function wxPGProperty_Item(pObject, index) &
         bind(C, name='wxPGProperty_Item')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxPGProperty_GetChildCount(pObject) &

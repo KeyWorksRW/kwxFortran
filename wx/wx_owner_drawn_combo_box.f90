@@ -163,7 +163,7 @@ contains
 
     subroutine wx_owner_drawn_combo_box_delete(self, index)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         call wxOwnerDrawnComboBox_Delete(self%ptr, index)
     end subroutine wx_owner_drawn_combo_box_delete
 
@@ -180,14 +180,14 @@ contains
 
     function wx_owner_drawn_combo_box_get_client_data(self, index) result(result_object)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxOwnerDrawnComboBox_GetClientData(self%ptr, index), .false.)
     end function wx_owner_drawn_combo_box_get_client_data
 
     function wx_owner_drawn_combo_box_get_client_object(self, index) result(result_object)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxOwnerDrawnComboBox_GetClientObject(self%ptr, index), .false.)
     end function wx_owner_drawn_combo_box_get_client_object
@@ -206,7 +206,7 @@ contains
 
     function wx_owner_drawn_combo_box_get_string(self, index) result(result_text)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxOwnerDrawnComboBox_GetString(self%ptr, index)
@@ -232,7 +232,7 @@ contains
     function wx_owner_drawn_combo_box_insert(self, item, pos) result(result_value)
         class(wxownerdrawncombobox_t), intent(in) :: self
         character(len=*), intent(in) :: item
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(c_ptr) :: item_ptr
         integer(c_int) :: result_value
         item_ptr = to_wxstring(item)
@@ -243,7 +243,7 @@ contains
     function wx_owner_drawn_combo_box_insert_with_client_data(self, item, pos, clientdata) result(result_value)
         class(wxownerdrawncombobox_t), intent(in) :: self
         character(len=*), intent(in) :: item
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(c_ptr), intent(in), value :: clientdata
         type(c_ptr) :: item_ptr
         integer(c_int) :: result_value
@@ -266,14 +266,14 @@ contains
 
     subroutine wx_owner_drawn_combo_box_set_client_data(self, index, data)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(c_ptr), intent(in), value :: data
         call wxOwnerDrawnComboBox_SetClientData(self%ptr, index, data)
     end subroutine wx_owner_drawn_combo_box_set_client_data
 
     subroutine wx_owner_drawn_combo_box_set_client_object(self, index, data)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         class(wxclientdata_t), intent(in) :: data
         call wxOwnerDrawnComboBox_SetClientObject(self%ptr, index, data%ptr)
     end subroutine wx_owner_drawn_combo_box_set_client_object
@@ -286,7 +286,7 @@ contains
 
     subroutine wx_owner_drawn_combo_box_set_string(self, index, str)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         character(len=*), intent(in) :: str
         type(c_ptr) :: str_ptr
         str_ptr = to_wxstring(str)
@@ -338,7 +338,7 @@ contains
 
     function wx_owner_drawn_combo_box_detach_client_object(self, n) result(result_object)
         class(wxownerdrawncombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_DetachClientObject(self%ptr, n), .false.)
     end function wx_owner_drawn_combo_box_detach_client_object
@@ -413,7 +413,7 @@ contains
         class(wxownerdrawncombobox_t), intent(in) :: self
         integer(c_int), intent(in) :: count
         type(c_ptr), intent(in), value :: items
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer(c_int) :: result_value
         result_value = wxItemContainer_InsertItems(self%ptr, count, items, pos)
     end function wx_owner_drawn_combo_box_insert_items
@@ -421,7 +421,7 @@ contains
     subroutine wx_owner_drawn_combo_box_insert_strings(self, arg, pos)
         class(wxownerdrawncombobox_t), intent(in) :: self
         character(len=*), intent(in) :: arg(:)
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer :: arg_count, arg_index, arg_maxlen
         character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
         type(c_ptr), allocatable, target :: arg_ptrs(:)

@@ -65,7 +65,7 @@ contains
     end function wx_colour_create_from_int
 
     function wx_colour_create_from_unsigned_int(rgba) result(result_object)
-        integer(c_int), intent(in) :: rgba
+        integer(c_int32_t), intent(in) :: rgba
         type(wxcolour_t) :: result_object
         result_object%ptr = wxColour_CreateFromUnsignedInt(rgba)
         result_object%owned = .true.
@@ -227,25 +227,25 @@ contains
 
     function wx_colour_get_red(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetRed(self%ptr)
     end function wx_colour_get_red
 
     function wx_colour_get_green(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetGreen(self%ptr)
     end function wx_colour_get_green
 
     function wx_colour_get_blue(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetBlue(self%ptr)
     end function wx_colour_get_blue
 
     function wx_colour_get_alpha(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetAlpha(self%ptr)
     end function wx_colour_get_alpha
 
@@ -257,13 +257,13 @@ contains
 
     function wx_colour_get_rgb(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetRGB(self%ptr)
     end function wx_colour_get_rgb
 
     function wx_colour_get_rgba(self) result(result_value)
         class(wxcolour_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxColour_GetRGBA(self%ptr)
     end function wx_colour_get_rgba
 

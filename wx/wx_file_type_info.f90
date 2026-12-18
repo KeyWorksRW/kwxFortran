@@ -4,12 +4,13 @@ module wx_file_type_info
     use kwx_types_controls, only: wxarraystring_from_ptr, wxarraystring_t, wxfiletypeinfo_from_ptr,  &
         wxfiletypeinfo_t
     use kwxffi_core, only: wxFileTypeInfo_AddExtension, wxFileTypeInfo_Create,  &
-        wxFileTypeInfo_Create2, wxFileTypeInfo_CreateDefault, wxFileTypeInfo_GetDescription,  &
-        wxFileTypeInfo_GetExtensions, wxFileTypeInfo_GetExtensionsCount,  &
-        wxFileTypeInfo_GetIconFile, wxFileTypeInfo_GetIconIndex, wxFileTypeInfo_GetMimeType,  &
-        wxFileTypeInfo_GetOpenCommand, wxFileTypeInfo_GetPrintCommand, wxFileTypeInfo_GetShortDesc,  &
-        wxFileTypeInfo_IsValid, wxFileTypeInfo_SetDescription, wxFileTypeInfo_SetIcon,  &
-        wxFileTypeInfo_SetOpenCommand, wxFileTypeInfo_SetPrintCommand, wxFileTypeInfo_SetShortDesc
+        wxFileTypeInfo_Create2, wxFileTypeInfo_CreateDefault, wxFileTypeInfo_Delete,  &
+        wxFileTypeInfo_GetDescription, wxFileTypeInfo_GetExtensions,  &
+        wxFileTypeInfo_GetExtensionsCount, wxFileTypeInfo_GetIconFile, wxFileTypeInfo_GetIconIndex,  &
+        wxFileTypeInfo_GetMimeType, wxFileTypeInfo_GetOpenCommand, wxFileTypeInfo_GetPrintCommand,  &
+        wxFileTypeInfo_GetShortDesc, wxFileTypeInfo_IsValid, wxFileTypeInfo_SetDescription,  &
+        wxFileTypeInfo_SetIcon, wxFileTypeInfo_SetOpenCommand, wxFileTypeInfo_SetPrintCommand,  &
+        wxFileTypeInfo_SetShortDesc
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -34,6 +35,7 @@ module wx_file_type_info
     public :: wx_file_type_info_get_extensions_count
     public :: wx_file_type_info_get_icon_file
     public :: wx_file_type_info_get_icon_index
+    public :: wx_file_type_info_delete
 
 contains
 
@@ -192,5 +194,14 @@ contains
         integer(c_int) :: result_value
         result_value = wxFileTypeInfo_GetIconIndex(self%ptr)
     end function wx_file_type_info_get_icon_index
+
+    subroutine wx_file_type_info_delete(self)
+        class(wxfiletypeinfo_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxFileTypeInfo_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_file_type_info_delete
 
 end module wx_file_type_info

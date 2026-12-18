@@ -5,9 +5,10 @@ module kwx_connection
     use kwxffi_core, only: kwxConnection_Advise, kwxConnection_Compress, kwxConnection_Create,  &
         kwxConnection_CreateDefault, kwxConnection_Delete, kwxConnection_Disconnect,  &
         kwxConnection_Execute, kwxConnection_Poke, kwxConnection_Request,  &
-        kwxConnection_SetOnAdvise, kwxConnection_SetOnDisconnect, kwxConnection_SetOnExecute,  &
-        kwxConnection_SetOnPoke, kwxConnection_SetOnRequest, kwxConnection_SetOnStartAdvise,  &
-        kwxConnection_SetOnStopAdvise, kwxConnection_StartAdvise, kwxConnection_StopAdvise
+        kwxConnection_SetHookResult, kwxConnection_SetOnAdvise, kwxConnection_SetOnDisconnect,  &
+        kwxConnection_SetOnExecute, kwxConnection_SetOnPoke, kwxConnection_SetOnRequest,  &
+        kwxConnection_SetOnStartAdvise, kwxConnection_SetOnStopAdvise, kwxConnection_StartAdvise,  &
+        kwxConnection_StopAdvise
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
     implicit none
@@ -29,6 +30,7 @@ module kwx_connection
     public :: kwx_connection_set_on_request
     public :: kwx_connection_set_on_start_advise
     public :: kwx_connection_set_on_stop_advise
+    public :: kwx_connection_set_hook_result
     public :: kwx_connection_start_advise
     public :: kwx_connection_stop_advise
 
@@ -62,10 +64,10 @@ contains
         result_object%owned = .true.
     end function kwx_connection_create
 
-    function kwx_connection_create_default(self) result(result_object)
-        class(kwxconnection_t), intent(in) :: self
+    function kwx_connection_create_default() result(result_object)
         type(kwxconnection_t) :: result_object
-        result_object = kwxconnection_from_ptr(kwxConnection_CreateDefault(self%ptr), .false.)
+        result_object%ptr = kwxConnection_CreateDefault()
+        result_object%owned = .true.
     end function kwx_connection_create_default
 
     subroutine kwx_connection_delete(self)
@@ -161,6 +163,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxConnection_SetOnStopAdvise(self%ptr, pfunction)
     end subroutine kwx_connection_set_on_stop_advise
+
+    subroutine kwx_connection_set_hook_result(self, result)
+        class(kwxconnection_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxConnection_SetHookResult(self%ptr, result)
+    end subroutine kwx_connection_set_hook_result
 
     function kwx_connection_start_advise(self, item) result(result_value)
         class(kwxconnection_t), intent(in) :: self

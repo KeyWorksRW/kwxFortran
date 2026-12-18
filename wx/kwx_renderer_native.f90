@@ -3,7 +3,8 @@ module kwx_renderer_native
     use, intrinsic :: iso_c_binding
     use kwx_types_gdi, only: kwxrenderernative_from_ptr, kwxrenderernative_t
     use kwxffi_gdi, only: kwxRendererNative_Create, kwxRendererNative_Delete,  &
-        kwxRendererNative_SetOnDrawHeaderButton, kwxRendererNative_SetOnGetVersion
+        kwxRendererNative_SetHookResult, kwxRendererNative_SetOnDrawHeaderButton,  &
+        kwxRendererNative_SetOnGetVersion
     implicit none
     private
 
@@ -11,6 +12,7 @@ module kwx_renderer_native
     public :: kwx_renderer_native_delete
     public :: kwx_renderer_native_set_on_draw_header_button
     public :: kwx_renderer_native_set_on_get_version
+    public :: kwx_renderer_native_set_hook_result
 
 contains
 
@@ -40,5 +42,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxRendererNative_SetOnGetVersion(self%ptr, pfunction)
     end subroutine kwx_renderer_native_set_on_get_version
+
+    subroutine kwx_renderer_native_set_hook_result(self, result)
+        class(kwxrenderernative_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxRendererNative_SetHookResult(self%ptr, result)
+    end subroutine kwx_renderer_native_set_hook_result
 
 end module kwx_renderer_native

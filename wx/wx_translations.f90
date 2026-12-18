@@ -193,7 +193,7 @@ contains
     function wx_translations_get_translated_string_plural(self, text, n, domain, context) result(result_text)
         class(wxtranslations_t), intent(in) :: self
         character(len=*), intent(in) :: text
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         character(len=*), intent(in) :: domain
         character(len=*), intent(in) :: context
         type(c_ptr) :: text_ptr

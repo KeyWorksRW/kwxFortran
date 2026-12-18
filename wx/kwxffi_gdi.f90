@@ -90,6 +90,11 @@ module kwxffi_gdi
 
     ! wxDelegateRendererNative
 
+    type(c_ptr) function wxDelegateRendererNative_CreateDefault() &
+        bind(C, name='wxDelegateRendererNative_CreateDefault')
+      import :: c_ptr
+    end function
+
     integer(c_int) function wxDelegateRendererNative_DrawHeaderButton(pObject, win, dc, left, top, width, height, flags, sortArrow, params) &
         bind(C, name='wxDelegateRendererNative_DrawHeaderButton')
       import :: c_int, c_ptr
@@ -891,6 +896,12 @@ module kwxffi_gdi
       integer(c_int), value :: y
     end subroutine
 
+    subroutine wxInfoDC_Delete(pObject) &
+        bind(C, name='wxInfoDC_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxInternetFSHandler
 
     integer(c_int) function wxInternetFSHandler_CanOpen(pObject, location) &
@@ -1000,6 +1011,12 @@ module kwxffi_gdi
 
     ! wxPostScriptPrinter
 
+    type(c_ptr) function wxPostScriptPrinter_CreateDefault(data_) &
+        bind(C, name='wxPostScriptPrinter_CreateDefault')
+      import :: c_ptr
+      type(c_ptr), value :: data_
+    end function
+
     integer(c_int) function wxPostScriptPrinter_Print(pObject, parent, printout, prompt) &
         bind(C, name='wxPostScriptPrinter_Print')
       import :: c_int, c_ptr
@@ -1048,6 +1065,12 @@ module kwxffi_gdi
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
     end function
+
+    subroutine wxPrintPageRange_Delete(pObject) &
+        bind(C, name='wxPrintPageRange_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
 
     integer(c_int) function wxPrintPageRange_GetFromPage(pObject) &
         bind(C, name='wxPrintPageRange_GetFromPage')
@@ -1123,6 +1146,39 @@ module kwxffi_gdi
     type(c_ptr) function wxPrintPaperType_GetSizeDeviceUnits(pObject) &
         bind(C, name='wxPrintPaperType_GetSizeDeviceUnits')
       import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    ! wxRendererVersion
+
+    type(c_ptr) function wxRendererVersion_Create(version_, age_) &
+        bind(C, name='wxRendererVersion_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: version_
+      integer(c_int), value :: age_
+    end function
+
+    integer(c_int) function wxRendererVersion_IsCompatible(ver) &
+        bind(C, name='wxRendererVersion_IsCompatible')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: ver
+    end function
+
+    subroutine wxRendererVersion_Delete(pObject) &
+        bind(C, name='wxRendererVersion_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    integer(c_int) function wxRendererVersion_GetVersion(pObject) &
+        bind(C, name='wxRendererVersion_GetVersion')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    integer(c_int) function wxRendererVersion_GetAge(pObject) &
+        bind(C, name='wxRendererVersion_GetAge')
+      import :: c_int, c_ptr
       type(c_ptr), value :: pObject
     end function
 
@@ -1660,8 +1716,8 @@ module kwxffi_gdi
 
     type(c_ptr) function wxColour_CreateFromUnsignedInt(rgba) &
         bind(C, name='wxColour_CreateFromUnsignedInt')
-      import :: c_int, c_ptr
-      integer(c_int), value :: rgba
+      import :: c_int32_t, c_ptr
+      integer(c_int32_t), value :: rgba
     end function
 
     integer(c_int) function wxColour_GetInt(pObject) &
@@ -1804,27 +1860,27 @@ module kwxffi_gdi
       integer(c_int), value :: alpha
     end function
 
-    integer(c_int) function wxColour_GetRed(pObject) &
+    integer(c_int32_t) function wxColour_GetRed(pObject) &
         bind(C, name='wxColour_GetRed')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxColour_GetGreen(pObject) &
+    integer(c_int32_t) function wxColour_GetGreen(pObject) &
         bind(C, name='wxColour_GetGreen')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxColour_GetBlue(pObject) &
+    integer(c_int32_t) function wxColour_GetBlue(pObject) &
         bind(C, name='wxColour_GetBlue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxColour_GetAlpha(pObject) &
+    integer(c_int32_t) function wxColour_GetAlpha(pObject) &
         bind(C, name='wxColour_GetAlpha')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
@@ -1834,15 +1890,15 @@ module kwxffi_gdi
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxColour_GetRGB(pObject) &
+    integer(c_int32_t) function wxColour_GetRGB(pObject) &
         bind(C, name='wxColour_GetRGB')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxColour_GetRGBA(pObject) &
+    integer(c_int32_t) function wxColour_GetRGBA(pObject) &
         bind(C, name='wxColour_GetRGBA')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
@@ -4658,9 +4714,9 @@ module kwxffi_gdi
       type(c_ptr), value :: data_
     end function
 
-    integer(c_int) function wxImage_GetAlpha(pObject, x, y) &
+    integer(c_int8_t) function wxImage_GetAlpha(pObject, x, y) &
         bind(C, name='wxImage_GetAlpha')
-      import :: c_int, c_ptr
+      import :: c_int, c_int8_t, c_ptr
       type(c_ptr), value :: pObject
       integer(c_int), value :: x
       integer(c_int), value :: y
@@ -5891,6 +5947,13 @@ module kwxffi_gdi
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxRendererNative_SetHookResult(pObject, result_) &
+        bind(C, name='kwxRendererNative_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     ! wxRendererNative
 
     subroutine wxRendererNative_SetOnDrawHeaderButton(pObject, pFunction) &
@@ -5909,6 +5972,21 @@ module kwxffi_gdi
 
     integer(c_int) function wxRendererNative_DrawHeaderButton(pObject, win, dc, left, top, width, height, flags, sortArrow, params) &
         bind(C, name='wxRendererNative_DrawHeaderButton')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: win
+      type(c_ptr), value :: dc
+      integer(c_int), value :: left
+      integer(c_int), value :: top
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      integer(c_int), value :: flags
+      integer(c_int), value :: sortArrow
+      type(c_ptr), value :: params
+    end function
+
+    integer(c_int) function wxRendererNative_DrawHeaderButtonContents(pObject, win, dc, left, top, width, height, flags, sortArrow, params) &
+        bind(C, name='wxRendererNative_DrawHeaderButtonContents')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: win
@@ -6173,6 +6251,13 @@ module kwxffi_gdi
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxFileSystemHandler_SetHookResult(pObject, result_) &
+        bind(C, name='kwxFileSystemHandler_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     ! wxFont
@@ -7945,11 +8030,11 @@ module kwxffi_gdi
 
     integer(c_int) function wxTaskBarIcon_ShowBalloon(pObject, title, text, msec, flags) &
         bind(C, name='wxTaskBarIcon_ShowBalloon')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: title
       type(c_ptr), value :: text
-      integer(c_int), value :: msec
+      integer(c_int32_t), value :: msec
       integer(c_int), value :: flags
     end function
 
@@ -9756,10 +9841,11 @@ module kwxffi_gdi
 
     ! wxMirrorDC
 
-    type(c_ptr) function wxMirrorDC_Create(dc) &
+    type(c_ptr) function wxMirrorDC_Create(dc, mirror) &
         bind(C, name='wxMirrorDC_Create')
-      import :: c_ptr
+      import :: c_int, c_ptr
       type(c_ptr), value :: dc
+      integer(c_int), value :: mirror
     end function
 
     subroutine wxMirrorDC_Delete(pObject) &

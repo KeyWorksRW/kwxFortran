@@ -5,10 +5,10 @@ module kwx_wizard_page
         wxwizard_t
     use kwx_types_gdi, only: wxbitmapbundle_from_ptr, wxbitmapbundle_t
     use kwxffi_window, only: kwxWizardPage_Create, kwxWizardPage_Create2, kwxWizardPage_Delete,  &
-        kwxWizardPage_SetOnGetNext, kwxWizardPage_SetOnGetNextOut, kwxWizardPage_SetOnGetPrev,  &
-        kwxWizardPage_SetOnGetPrevOut, kwxWizardPage_SetOnTransferDataFromWindow,  &
-        kwxWizardPage_SetOnTransferDataFromWindowOut, kwxWizardPage_SetOnTransferDataToWindow,  &
-        kwxWizardPage_SetOnTransferDataToWindowOut
+        kwxWizardPage_SetHookResult, kwxWizardPage_SetOnGetNext, kwxWizardPage_SetOnGetNextOut,  &
+        kwxWizardPage_SetOnGetPrev, kwxWizardPage_SetOnGetPrevOut,  &
+        kwxWizardPage_SetOnTransferDataFromWindow, kwxWizardPage_SetOnTransferDataFromWindowOut,  &
+        kwxWizardPage_SetOnTransferDataToWindow, kwxWizardPage_SetOnTransferDataToWindowOut
     implicit none
     private
 
@@ -23,6 +23,7 @@ module kwx_wizard_page
     public :: kwx_wizard_page_set_on_get_prev_out
     public :: kwx_wizard_page_set_on_transfer_data_from_window_out
     public :: kwx_wizard_page_set_on_transfer_data_to_window_out
+    public :: kwx_wizard_page_set_hook_result
 
 contains
 
@@ -96,5 +97,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxWizardPage_SetOnTransferDataToWindowOut(self%ptr, pfunction)
     end subroutine kwx_wizard_page_set_on_transfer_data_to_window_out
+
+    subroutine kwx_wizard_page_set_hook_result(self, result)
+        class(kwxwizardpage_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxWizardPage_SetHookResult(self%ptr, result)
+    end subroutine kwx_wizard_page_set_hook_result
 
 end module kwx_wizard_page

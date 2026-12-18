@@ -34,7 +34,7 @@ contains
 
     function wx_tree_item_id_get_value(self) result(result_value)
         class(wxtreeitemid_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_intptr_t) :: result_value
         result_value = wxTreeItemId_GetValue(self%ptr)
     end function wx_tree_item_id_get_value
 

@@ -43,7 +43,7 @@ module wx_display
 contains
 
     function wx_display_create(index) result(result_value)
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(c_ptr) :: result_value
         result_value = wxDisplay_Create(index)
     end function wx_display_create

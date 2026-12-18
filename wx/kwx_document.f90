@@ -6,13 +6,13 @@ module kwx_document
     use kwxffi_core, only: kwxDocument_Create, kwxDocument_CreateWithParent, kwxDocument_Delete,  &
         kwxDocument_IsModifiedBase, kwxDocument_ModifyBase, kwxDocument_OnCreateBase,  &
         kwxDocument_OnOpenDocumentBase, kwxDocument_SetDoOpenDocumentResult,  &
-        kwxDocument_SetDoSaveDocumentResult, kwxDocument_SetIsModifiedResult,  &
-        kwxDocument_SetOnCreateResult, kwxDocument_SetOnDoOpenDocument,  &
-        kwxDocument_SetOnDoOpenDocumentWithData, kwxDocument_SetOnDoSaveDocument,  &
-        kwxDocument_SetOnDoSaveDocumentWithData, kwxDocument_SetOnGetClassInfo,  &
-        kwxDocument_SetOnIsModified, kwxDocument_SetOnIsModifiedWithData,  &
-        kwxDocument_SetOnLoadObjectWithData, kwxDocument_SetOnModify,  &
-        kwxDocument_SetOnModifyWithData, kwxDocument_SetOnOnCreate,  &
+        kwxDocument_SetDoSaveDocumentResult, kwxDocument_SetHookResult,  &
+        kwxDocument_SetIsModifiedResult, kwxDocument_SetOnCreateResult,  &
+        kwxDocument_SetOnDoOpenDocument, kwxDocument_SetOnDoOpenDocumentWithData,  &
+        kwxDocument_SetOnDoSaveDocument, kwxDocument_SetOnDoSaveDocumentWithData,  &
+        kwxDocument_SetOnGetClassInfo, kwxDocument_SetOnIsModified,  &
+        kwxDocument_SetOnIsModifiedWithData, kwxDocument_SetOnLoadObjectWithData,  &
+        kwxDocument_SetOnModify, kwxDocument_SetOnModifyWithData, kwxDocument_SetOnOnCreate,  &
         kwxDocument_SetOnOnCreateWithData, kwxDocument_SetOnOnOpenDocument,  &
         kwxDocument_SetOnOnOpenDocumentWithData, kwxDocument_SetOnOpenDocumentResult,  &
         kwxDocument_SetOnSaveObjectWithData
@@ -26,6 +26,7 @@ module kwx_document
     public :: kwx_document_set_on_do_open_document
     public :: kwx_document_set_on_do_save_document
     public :: kwx_document_set_on_get_class_info
+    public :: kwx_document_set_hook_result
     public :: kwx_document_set_on_is_modified
     public :: kwx_document_set_on_modify
     public :: kwx_document_set_on_on_create
@@ -83,6 +84,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxDocument_SetOnGetClassInfo(self%ptr, pfunction)
     end subroutine kwx_document_set_on_get_class_info
+
+    subroutine kwx_document_set_hook_result(self, result)
+        class(kwxdocument_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxDocument_SetHookResult(self%ptr, result)
+    end subroutine kwx_document_set_hook_result
 
     subroutine kwx_document_set_on_is_modified(self, pfunction)
         class(kwxdocument_t), intent(in) :: self

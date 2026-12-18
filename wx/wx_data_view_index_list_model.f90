@@ -66,7 +66,7 @@ contains
 
     function wx_data_view_index_list_model_create(pobject, initialsize) result(result_object)
         type(c_ptr), intent(in), value :: pobject
-        integer(c_int), intent(in) :: initialsize
+        integer(c_int32_t), intent(in) :: initialsize
         type(wxdataviewindexlistmodel_t) :: result_object
         result_object%ptr = wxDataViewIndexListModel_Create(pobject, initialsize)
         result_object%owned = .true.
@@ -160,13 +160,13 @@ contains
 
     subroutine wx_data_view_index_list_model_set_get_row_result(self, row)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewIndexListModel_SetGetRowResult(self%ptr, row)
     end subroutine wx_data_view_index_list_model_set_get_row_result
 
     subroutine wx_data_view_index_list_model_set_get_count_result(self, count)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: count
         call wxDataViewIndexListModel_SetGetCountResult(self%ptr, count)
     end subroutine wx_data_view_index_list_model_set_get_count_result
 
@@ -207,7 +207,7 @@ contains
 
     subroutine wx_data_view_index_list_model_row_inserted(self, before)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: before
+        integer(c_int32_t), intent(in) :: before
         call wxDataViewIndexListModel_RowInserted(self%ptr, before)
     end subroutine wx_data_view_index_list_model_row_inserted
 
@@ -218,7 +218,7 @@ contains
 
     subroutine wx_data_view_index_list_model_row_deleted(self, row)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewIndexListModel_RowDeleted(self%ptr, row)
     end subroutine wx_data_view_index_list_model_row_deleted
 
@@ -230,26 +230,26 @@ contains
 
     subroutine wx_data_view_index_list_model_row_changed(self, row)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewIndexListModel_RowChanged(self%ptr, row)
     end subroutine wx_data_view_index_list_model_row_changed
 
     subroutine wx_data_view_index_list_model_row_value_changed(self, row, col)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewIndexListModel_RowValueChanged(self%ptr, row, col)
     end subroutine wx_data_view_index_list_model_row_value_changed
 
     subroutine wx_data_view_index_list_model_reset(self, newsize)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: newsize
+        integer(c_int32_t), intent(in) :: newsize
         call wxDataViewIndexListModel_Reset(self%ptr, newsize)
     end subroutine wx_data_view_index_list_model_reset
 
     subroutine wx_data_view_index_list_model_get_item(self, row, result)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         class(wxdataviewitem_t), intent(in) :: result
         call wxDataViewIndexListModel_GetItem(self%ptr, row, result%ptr)
     end subroutine wx_data_view_index_list_model_get_item
@@ -262,8 +262,8 @@ contains
 
     function wx_data_view_index_list_model_is_enabled_by_row(self, row, col) result(result_value)
         class(wxdataviewindexlistmodel_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewIndexListModel_IsEnabledByRow(self%ptr, row, col) /= 0)
     end function wx_data_view_index_list_model_is_enabled_by_row

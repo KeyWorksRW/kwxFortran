@@ -16,8 +16,8 @@ module wx_single_instance_checker
 
 contains
 
-    function wx_single_instance_checker_create(pobject, name, path) result(result_value)
-        type(c_ptr), intent(in), value :: pobject
+    function wx_single_instance_checker_create(self, name, path) result(result_value)
+        class(wxsingleinstancechecker_t), intent(in) :: self
         character(len=*), intent(in) :: name
         character(len=*), intent(in) :: path
         type(c_ptr) :: name_ptr
@@ -25,7 +25,7 @@ contains
         logical :: result_value
         name_ptr = to_wxstring(name)
         path_ptr = to_wxstring(path)
-        result_value = (wxSingleInstanceChecker_Create(pobject, name_ptr, path_ptr) /= 0)
+        result_value = (wxSingleInstanceChecker_Create(self%ptr, name_ptr, path_ptr) /= 0)
         call wxString_Delete(name_ptr)
         call wxString_Delete(path_ptr)
     end function wx_single_instance_checker_create

@@ -4,8 +4,9 @@ module kwx_html_tag_handler
     use kwx_types_html, only: kwxhtmltaghandler_from_ptr, kwxhtmltaghandler_t
     use kwxffi_html, only: kwxHtmlTagHandler_Create, kwxHtmlTagHandler_Delete,  &
         kwxHtmlTagHandler_GetParser, kwxHtmlTagHandler_SetHandleTagResult,  &
-        kwxHtmlTagHandler_SetOnGetSupportedTags, kwxHtmlTagHandler_SetOnHandleTag,  &
-        kwxHtmlTagHandler_SetOnHandleTagWithData, kwxHtmlTagHandler_SetSupportedTags
+        kwxHtmlTagHandler_SetHookResult, kwxHtmlTagHandler_SetOnGetSupportedTags,  &
+        kwxHtmlTagHandler_SetOnHandleTag, kwxHtmlTagHandler_SetOnHandleTagWithData,  &
+        kwxHtmlTagHandler_SetSupportedTags
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
     implicit none
@@ -15,6 +16,7 @@ module kwx_html_tag_handler
     public :: kwx_html_tag_handler_delete
     public :: kwx_html_tag_handler_set_on_get_supported_tags
     public :: kwx_html_tag_handler_set_on_handle_tag
+    public :: kwx_html_tag_handler_set_hook_result
     public :: kwx_html_tag_handler_set_supported_tags
     public :: kwx_html_tag_handler_set_on_handle_tag_with_data
     public :: kwx_html_tag_handler_set_handle_tag_result
@@ -48,6 +50,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxHtmlTagHandler_SetOnHandleTag(self%ptr, pfunction)
     end subroutine kwx_html_tag_handler_set_on_handle_tag
+
+    subroutine kwx_html_tag_handler_set_hook_result(self, result)
+        class(kwxhtmltaghandler_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxHtmlTagHandler_SetHookResult(self%ptr, result)
+    end subroutine kwx_html_tag_handler_set_hook_result
 
     subroutine kwx_html_tag_handler_set_supported_tags(self, tags)
         class(kwxhtmltaghandler_t), intent(in) :: self

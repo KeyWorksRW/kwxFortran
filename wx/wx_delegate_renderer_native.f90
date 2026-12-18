@@ -7,12 +7,12 @@ module wx_delegate_renderer_native
     use kwx_types_gdi, only: wxdc_from_ptr, wxdc_t, wxdelegaterenderernative_from_ptr,  &
         wxdelegaterenderernative_t, wxreadonlydc_from_ptr, wxreadonlydc_t,  &
         wxrendererversion_from_ptr, wxrendererversion_t
-    use kwxffi_gdi, only: wxDelegateRendererNative_Create, wxDelegateRendererNative_DrawCheckBox,  &
-        wxDelegateRendererNative_DrawCheckMark, wxDelegateRendererNative_DrawChoice,  &
-        wxDelegateRendererNative_DrawCollapseButton, wxDelegateRendererNative_DrawComboBox,  &
-        wxDelegateRendererNative_DrawComboBoxDropButton, wxDelegateRendererNative_DrawDropArrow,  &
-        wxDelegateRendererNative_DrawFocusRect, wxDelegateRendererNative_DrawGauge,  &
-        wxDelegateRendererNative_DrawHeaderButton,  &
+    use kwxffi_gdi, only: wxDelegateRendererNative_Create, wxDelegateRendererNative_CreateDefault,  &
+        wxDelegateRendererNative_DrawCheckBox, wxDelegateRendererNative_DrawCheckMark,  &
+        wxDelegateRendererNative_DrawChoice, wxDelegateRendererNative_DrawCollapseButton,  &
+        wxDelegateRendererNative_DrawComboBox, wxDelegateRendererNative_DrawComboBoxDropButton,  &
+        wxDelegateRendererNative_DrawDropArrow, wxDelegateRendererNative_DrawFocusRect,  &
+        wxDelegateRendererNative_DrawGauge, wxDelegateRendererNative_DrawHeaderButton,  &
         wxDelegateRendererNative_DrawHeaderButtonContents,  &
         wxDelegateRendererNative_DrawItemSelectionRect, wxDelegateRendererNative_DrawItemText,  &
         wxDelegateRendererNative_DrawPushButton, wxDelegateRendererNative_DrawRadioBitmap,  &
@@ -28,6 +28,7 @@ module wx_delegate_renderer_native
     implicit none
     private
 
+    public :: wx_delegate_renderer_native_create_default
     public :: wx_delegate_renderer_native_draw_header_button
     public :: wx_delegate_renderer_native_draw_header_button_contents
     public :: wx_delegate_renderer_native_get_header_button_height
@@ -59,6 +60,12 @@ module wx_delegate_renderer_native
     public :: wx_delegate_renderer_native_create
 
 contains
+
+    function wx_delegate_renderer_native_create_default() result(result_object)
+        type(wxdelegaterenderernative_t) :: result_object
+        result_object%ptr = wxDelegateRendererNative_CreateDefault()
+        result_object%owned = .true.
+    end function wx_delegate_renderer_native_create_default
 
     function wx_delegate_renderer_native_draw_header_button(self, win, dc, left, top, width, height, flags, sortarrow, params) result(result_value)
         class(wxdelegaterenderernative_t), intent(in) :: self

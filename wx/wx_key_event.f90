@@ -51,13 +51,13 @@ contains
 
     function wx_key_event_get_raw_key_code(self) result(result_value)
         class(wxkeyevent_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxKeyEvent_GetRawKeyCode(self%ptr)
     end function wx_key_event_get_raw_key_code
 
     function wx_key_event_get_raw_key_flags(self) result(result_value)
         class(wxkeyevent_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxKeyEvent_GetRawKeyFlags(self%ptr)
     end function wx_key_event_get_raw_key_flags
 

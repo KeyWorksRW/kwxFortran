@@ -413,7 +413,7 @@ contains
 
     function wx_property_grid_manager_get_page(self, index) result(result_object)
         class(wxpropertygridmanager_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxpropertygridpage_t) :: result_object
         result_object = wxpropertygridpage_from_ptr(wxPropertyGridManager_GetPage(self%ptr, index), .false.)
     end function wx_property_grid_manager_get_page
@@ -1020,7 +1020,7 @@ contains
 
     function wx_property_grid_manager_set_column_proportion(self, column, proportion) result(result_value)
         class(wxpropertygridmanager_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int), intent(in) :: proportion
         logical :: result_value
         result_value = (wxPropertyGridInterface_SetColumnProportion(self%ptr, column, proportion) /= 0)
@@ -1028,7 +1028,7 @@ contains
 
     function wx_property_grid_manager_get_column_proportion(self, column) result(result_value)
         class(wxpropertygridmanager_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridInterface_GetColumnProportion(self%ptr, column)
     end function wx_property_grid_manager_get_column_proportion

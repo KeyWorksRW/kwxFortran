@@ -62,7 +62,7 @@ contains
 
     function wx_radio_box_get_item_help_text(self, n) result(result_text)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxRadioBox_GetItemHelpText(self%ptr, n)
@@ -72,7 +72,7 @@ contains
 
     function wx_radio_box_get_item_tool_tip(self, item) result(result_object)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         type(wxtooltip_t) :: result_object
         result_object = wxtooltip_from_ptr(wxRadioBox_GetItemToolTip(self%ptr, item), .false.)
     end function wx_radio_box_get_item_tool_tip
@@ -85,7 +85,7 @@ contains
 
     subroutine wx_radio_box_set_item_help_text(self, n, helptext)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         character(len=*), intent(in) :: helptext
         type(c_ptr) :: helptext_ptr
         helptext_ptr = to_wxstring(helptext)
@@ -95,7 +95,7 @@ contains
 
     subroutine wx_radio_box_set_item_tool_tip(self, item, text)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         character(len=*), intent(in) :: text
         type(c_ptr) :: text_ptr
         text_ptr = to_wxstring(text)
@@ -136,7 +136,7 @@ contains
 
     function wx_radio_box_enable(self, n, enable) result(result_value)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         logical, intent(in) :: enable
         logical :: result_value
         result_value = (wxRadioBox_Enable(self%ptr, n, merge(1_c_int, 0_c_int, enable)) /= 0)
@@ -144,7 +144,7 @@ contains
 
     function wx_radio_box_show(self, n, show) result(result_value)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         logical, intent(in) :: show
         logical :: result_value
         result_value = (wxRadioBox_Show(self%ptr, n, merge(1_c_int, 0_c_int, show)) /= 0)
@@ -292,7 +292,7 @@ contains
 
     function wx_radio_box_get_string(self, n) result(result_text)
         class(wxradiobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxItemContainerImmutable_GetString(self%ptr, n)

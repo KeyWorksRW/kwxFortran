@@ -616,21 +616,21 @@ contains
 
     subroutine wx_combo_box_set_client_object(self, n, clientdata)
         class(wxcombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         class(wxclientdata_t), intent(in) :: clientdata
         call wxItemContainer_SetClientObject(self%ptr, n, clientdata%ptr)
     end subroutine wx_combo_box_set_client_object
 
     function wx_combo_box_get_client_object(self, n) result(result_object)
         class(wxcombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_GetClientObject(self%ptr, n), .false.)
     end function wx_combo_box_get_client_object
 
     function wx_combo_box_detach_client_object(self, n) result(result_object)
         class(wxcombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_DetachClientObject(self%ptr, n), .false.)
     end function wx_combo_box_detach_client_object
@@ -725,7 +725,7 @@ contains
     function wx_combo_box_insert(self, item, pos) result(result_value)
         class(wxcombobox_t), intent(in) :: self
         character(len=*), intent(in) :: item
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(c_ptr) :: item_ptr
         integer(c_int) :: result_value
         item_ptr = to_wxstring(item)
@@ -737,7 +737,7 @@ contains
         class(wxcombobox_t), intent(in) :: self
         integer(c_int), intent(in) :: count
         type(c_ptr), intent(in), value :: items
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer(c_int) :: result_value
         result_value = wxItemContainer_InsertItems(self%ptr, count, items, pos)
     end function wx_combo_box_insert_items
@@ -745,7 +745,7 @@ contains
     subroutine wx_combo_box_insert_strings(self, arg, pos)
         class(wxcombobox_t), intent(in) :: self
         character(len=*), intent(in) :: arg(:)
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer :: arg_count, arg_index, arg_maxlen
         character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
         type(c_ptr), allocatable, target :: arg_ptrs(:)
@@ -794,7 +794,7 @@ contains
 
     subroutine wx_combo_box_set_client_data_2(self, n, clientdata)
         class(wxcombobox_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr), intent(in), value :: clientdata
         call wxItemContainer_SetClientData(self%ptr, n, clientdata)
     end subroutine wx_combo_box_set_client_data_2

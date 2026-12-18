@@ -4,6 +4,7 @@ module wx_file_system_watcher_event
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t, wxfilename_from_ptr, wxfilename_t,  &
         wxfilesystemwatcherevent_from_ptr, wxfilesystemwatcherevent_t
     use kwxffi_core, only: wxFileSystemWatcherEvent_Clone, wxFileSystemWatcherEvent_Create,  &
+        wxFileSystemWatcherEvent_Create2, wxFileSystemWatcherEvent_CreateDefault,  &
         wxFileSystemWatcherEvent_Delete, wxFileSystemWatcherEvent_GetChangeType,  &
         wxFileSystemWatcherEvent_GetErrorDescription, wxFileSystemWatcherEvent_GetEventCategory,  &
         wxFileSystemWatcherEvent_GetNewPath, wxFileSystemWatcherEvent_GetPath,  &
@@ -15,6 +16,8 @@ module wx_file_system_watcher_event
     implicit none
     private
 
+    public :: wx_file_system_watcher_event_create_default
+    public :: wx_file_system_watcher_event_create2
     public :: wx_file_system_watcher_event_get_path
     public :: wx_file_system_watcher_event_set_path
     public :: wx_file_system_watcher_event_get_new_path
@@ -30,6 +33,24 @@ module wx_file_system_watcher_event
     public :: wx_file_system_watcher_event_delete
 
 contains
+
+    function wx_file_system_watcher_event_create_default(changetype, watchid) result(result_object)
+        integer(c_int), intent(in) :: changetype
+        integer(c_int), intent(in) :: watchid
+        type(wxfilesystemwatcherevent_t) :: result_object
+        result_object%ptr = wxFileSystemWatcherEvent_CreateDefault(changetype, watchid)
+        result_object%owned = .true.
+    end function wx_file_system_watcher_event_create_default
+
+    function wx_file_system_watcher_event_create2(changetype, path, newpath, watchid) result(result_object)
+        integer(c_int), intent(in) :: changetype
+        class(wxfilename_t), intent(in) :: path
+        class(wxfilename_t), intent(in) :: newpath
+        integer(c_int), intent(in) :: watchid
+        type(wxfilesystemwatcherevent_t) :: result_object
+        result_object%ptr = wxFileSystemWatcherEvent_Create2(changetype, path%ptr, newpath%ptr, watchid)
+        result_object%owned = .true.
+    end function wx_file_system_watcher_event_create2
 
     function wx_file_system_watcher_event_get_path(self) result(result_object)
         class(wxfilesystemwatcherevent_t), intent(in) :: self

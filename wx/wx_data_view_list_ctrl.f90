@@ -81,7 +81,7 @@ contains
 
     function wx_data_view_list_ctrl_insert_column(self, pos, column, varianttype) result(result_value)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         class(wxdataviewcolumn_t), intent(in) :: column
         character(len=*), intent(in) :: varianttype
         type(c_ptr) :: varianttype_ptr
@@ -188,13 +188,13 @@ contains
 
     subroutine wx_data_view_list_ctrl_select_row(self, row)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewListCtrl_SelectRow(self%ptr, row)
     end subroutine wx_data_view_list_ctrl_select_row
 
     subroutine wx_data_view_list_ctrl_unselect_row(self, row)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewListCtrl_UnselectRow(self%ptr, row)
     end subroutine wx_data_view_list_ctrl_unselect_row
 
@@ -214,7 +214,7 @@ contains
 
     subroutine wx_data_view_list_ctrl_insert_item(self, row, values, data)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         type(c_ptr), intent(in), value :: values
         integer(c_size_t), intent(in) :: data
         call wxDataViewListCtrl_InsertItem(self%ptr, row, values, data)
@@ -222,7 +222,7 @@ contains
 
     subroutine wx_data_view_list_ctrl_delete_item(self, row)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         call wxDataViewListCtrl_DeleteItem(self%ptr, row)
     end subroutine wx_data_view_list_ctrl_delete_item
 
@@ -234,24 +234,24 @@ contains
     subroutine wx_data_view_list_ctrl_set_value(self, value, row, col)
         class(wxdataviewlistctrl_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewListCtrl_SetValue(self%ptr, value%ptr, row, col)
     end subroutine wx_data_view_list_ctrl_set_value
 
     subroutine wx_data_view_list_ctrl_get_value(self, value, row, col)
         class(wxdataviewlistctrl_t), intent(in) :: self
         class(wxvariant_t), intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewListCtrl_GetValue(self%ptr, value%ptr, row, col)
     end subroutine wx_data_view_list_ctrl_get_value
 
     subroutine wx_data_view_list_ctrl_set_text_value(self, value, row, col)
         class(wxdataviewlistctrl_t), intent(in) :: self
         character(len=*), intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         type(c_ptr) :: value_ptr
         value_ptr = to_wxstring(value)
         call wxDataViewListCtrl_SetTextValue(self%ptr, value_ptr, row, col)
@@ -260,8 +260,8 @@ contains
 
     function wx_data_view_list_ctrl_get_text_value(self, row, col) result(result_text)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxDataViewListCtrl_GetTextValue(self%ptr, row, col)
@@ -272,15 +272,15 @@ contains
     subroutine wx_data_view_list_ctrl_set_toggle_value(self, value, row, col)
         class(wxdataviewlistctrl_t), intent(in) :: self
         logical, intent(in) :: value
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         call wxDataViewListCtrl_SetToggleValue(self%ptr, merge(1_c_int, 0_c_int, value), row, col)
     end subroutine wx_data_view_list_ctrl_set_toggle_value
 
     function wx_data_view_list_ctrl_get_toggle_value(self, row, col) result(result_value)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
-        integer(c_int), intent(in) :: col
+        integer(c_int32_t), intent(in) :: row
+        integer(c_int32_t), intent(in) :: col
         logical :: result_value
         result_value = (wxDataViewListCtrl_GetToggleValue(self%ptr, row, col) /= 0)
     end function wx_data_view_list_ctrl_get_toggle_value
@@ -307,7 +307,7 @@ contains
 
     function wx_data_view_list_ctrl_is_row_selected(self, row) result(result_value)
         class(wxdataviewlistctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: row
+        integer(c_int32_t), intent(in) :: row
         logical :: result_value
         result_value = (wxDataViewListCtrl_IsRowSelected(self%ptr, row) /= 0)
     end function wx_data_view_list_ctrl_is_row_selected

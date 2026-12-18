@@ -11,7 +11,7 @@ module wx_ribbon_aui_art_provider
         wxribbongallery_t, wxribbongalleryitem_from_ptr, wxribbongalleryitem_t,  &
         wxribbonpagetabinfo_from_ptr, wxribbonpagetabinfo_t, wxribbonpagetabinfoarray_from_ptr,  &
         wxribbonpagetabinfoarray_t, wxribbonpanel_from_ptr, wxribbonpanel_t
-    use kwxffi_ribbon, only: wxRibbonAUIArtProvider_Clone,  &
+    use kwxffi_ribbon, only: wxRibbonAUIArtProvider_Clone, wxRibbonAUIArtProvider_CreateDefault,  &
         wxRibbonAUIArtProvider_DrawButtonBarBackground, wxRibbonAUIArtProvider_DrawButtonBarButton,  &
         wxRibbonAUIArtProvider_DrawGalleryBackground,  &
         wxRibbonAUIArtProvider_DrawGalleryItemBackground,  &
@@ -31,6 +31,7 @@ module wx_ribbon_aui_art_provider
     implicit none
     private
 
+    public :: wx_ribbon_aui_art_provider_create_default
     public :: wx_ribbon_aui_art_provider_clone
     public :: wx_ribbon_aui_art_provider_get_colour
     public :: wx_ribbon_aui_art_provider_set_colour
@@ -58,6 +59,12 @@ module wx_ribbon_aui_art_provider
     public :: wx_ribbon_aui_art_provider_draw_tool
 
 contains
+
+    function wx_ribbon_aui_art_provider_create_default() result(result_object)
+        type(wxribbonauiartprovider_t) :: result_object
+        result_object%ptr = wxRibbonAUIArtProvider_CreateDefault()
+        result_object%owned = .true.
+    end function wx_ribbon_aui_art_provider_create_default
 
     function wx_ribbon_aui_art_provider_clone(self) result(result_object)
         class(wxribbonauiartprovider_t), intent(in) :: self

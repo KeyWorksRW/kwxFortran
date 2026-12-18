@@ -26,7 +26,7 @@ contains
         class(wxdatagramsocket_t), intent(in) :: self
         class(wxsockaddress_t), intent(in) :: addr
         type(c_ptr), intent(in), value :: buf
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxdatagramsocket_t) :: result_object
         result_object = wxdatagramsocket_from_ptr(wxDatagramSocket_RecvFrom(self%ptr, addr%ptr, buf, nbytes), .false.)
     end function wx_datagram_socket_recv_from
@@ -35,7 +35,7 @@ contains
         class(wxdatagramsocket_t), intent(in) :: self
         class(wxsockaddress_t), intent(in) :: addr
         type(c_ptr), intent(in), value :: buf
-        integer(c_int), intent(in) :: nbytes
+        integer(c_int32_t), intent(in) :: nbytes
         type(wxdatagramsocket_t) :: result_object
         result_object = wxdatagramsocket_from_ptr(wxDatagramSocket_SendTo(self%ptr, addr%ptr, buf, nbytes), .false.)
     end function wx_datagram_socket_send_to

@@ -11,10 +11,11 @@ module wx_mirror_dc
 
 contains
 
-    function wx_mirror_dc_create(dc) result(result_object)
+    function wx_mirror_dc_create(dc, mirror) result(result_object)
         class(wxdc_t), intent(in) :: dc
+        logical, intent(in) :: mirror
         type(wxmirrordc_t) :: result_object
-        result_object%ptr = wxMirrorDC_Create(dc%ptr)
+        result_object%ptr = wxMirrorDC_Create(dc%ptr, merge(1_c_int, 0_c_int, mirror))
         result_object%owned = .true.
     end function wx_mirror_dc_create
 

@@ -1418,7 +1418,7 @@ contains
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: x
         integer(c_int), intent(in) :: y
-        integer(c_int), intent(in) :: rgba
+        integer(c_int32_t), intent(in) :: rgba
         call kwxSetPixelRGBA(buffer, width, x, y, rgba)
     end subroutine kwx_set_pixel_rgba
 
@@ -1438,9 +1438,9 @@ contains
         integer(c_int), intent(in) :: width
         integer(c_int), intent(in) :: x
         integer(c_int), intent(in) :: y
-        integer(c_int), intent(in) :: rgba0
-        integer(c_int), intent(in) :: rgba1
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: rgba0
+        integer(c_int32_t), intent(in) :: rgba1
+        integer(c_int32_t), intent(in) :: count
         call kwxSetPixelRowRGBA(buffer, width, x, y, rgba0, rgba1, count)
     end subroutine kwx_set_pixel_row_rgba
 
@@ -3174,7 +3174,7 @@ contains
 
     subroutine wx_secure_zero_memory(data, count)
         type(c_ptr), intent(in), value :: data
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: count
         call wxSecureZeroMemory(data, count)
     end subroutine wx_secure_zero_memory
 

@@ -271,7 +271,7 @@ contains
     subroutine wx_data_view_tree_ctrl_get_nth_child(self, parent, pos, result)
         class(wxdataviewtreectrl_t), intent(in) :: self
         class(wxdataviewitem_t), intent(in) :: parent
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         class(wxdataviewitem_t), intent(in) :: result
         call wxDataViewTreeCtrl_GetNthChild(self%ptr, parent%ptr, pos, result%ptr)
     end subroutine wx_data_view_tree_ctrl_get_nth_child

@@ -46,7 +46,7 @@ contains
 
     function wx_ipv4address_hostname_addr(self, address) result(result_value)
         class(wxipv4address_t), intent(in) :: self
-        integer(c_int), intent(in) :: address
+        integer(c_int32_t), intent(in) :: address
         logical :: result_value
         result_value = (wxIPV4address_HostnameAddr(self%ptr, address) /= 0)
     end function wx_ipv4address_hostname_addr
@@ -78,7 +78,7 @@ contains
 
     function wx_ipv4address_service(self) result(result_value)
         class(wxipv4address_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxIPV4address_Service(self%ptr)
     end function wx_ipv4address_service
 

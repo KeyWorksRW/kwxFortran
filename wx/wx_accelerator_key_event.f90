@@ -2,13 +2,16 @@
 module wx_accelerator_key_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxacceleratorkeyevent_from_ptr, wxacceleratorkeyevent_t,  &
-        wxevent_from_ptr, wxevent_t, wxmenuitem_from_ptr, wxmenuitem_t
-    use kwxffi_core, only: wxAcceleratorKeyEvent_Clone, wxAcceleratorKeyEvent_CreateDefault,  &
-        wxAcceleratorKeyEvent_GetCommand, wxAcceleratorKeyEvent_GetMenuItem,  &
-        wxAcceleratorKeyEvent_ShouldUseAccelerator, wxAcceleratorKeyEvent_UseAccelerator
+        wxevent_from_ptr, wxevent_t, wxkeyevent_from_ptr, wxkeyevent_t, wxmenuitem_from_ptr,  &
+        wxmenuitem_t
+    use kwxffi_core, only: wxAcceleratorKeyEvent_Clone, wxAcceleratorKeyEvent_Create,  &
+        wxAcceleratorKeyEvent_CreateDefault, wxAcceleratorKeyEvent_GetCommand,  &
+        wxAcceleratorKeyEvent_GetMenuItem, wxAcceleratorKeyEvent_ShouldUseAccelerator,  &
+        wxAcceleratorKeyEvent_UseAccelerator
     implicit none
     private
 
+    public :: wx_accelerator_key_event_create
     public :: wx_accelerator_key_event_get_command
     public :: wx_accelerator_key_event_get_menu_item
     public :: wx_accelerator_key_event_use_accelerator
@@ -17,6 +20,15 @@ module wx_accelerator_key_event
     public :: wx_accelerator_key_event_create_default
 
 contains
+
+    function wx_accelerator_key_event_create(event, command, menuitem) result(result_object)
+        class(wxkeyevent_t), intent(in) :: event
+        integer(c_int), intent(in) :: command
+        class(wxmenuitem_t), intent(in) :: menuitem
+        type(wxacceleratorkeyevent_t) :: result_object
+        result_object%ptr = wxAcceleratorKeyEvent_Create(event%ptr, command, menuitem%ptr)
+        result_object%owned = .true.
+    end function wx_accelerator_key_event_create
 
     function wx_accelerator_key_event_get_command(self) result(result_value)
         class(wxacceleratorkeyevent_t), intent(in) :: self

@@ -9,6 +9,7 @@ module wx_ribbon_msw_flat_art_provider
         wxribbonmswflatartprovider_t, wxribbonpagetabinfo_from_ptr, wxribbonpagetabinfo_t,  &
         wxribbonpanel_from_ptr, wxribbonpanel_t
     use kwxffi_ribbon, only: wxRibbonMSWFlatArtProvider_Clone,  &
+        wxRibbonMSWFlatArtProvider_CreateDefault,  &
         wxRibbonMSWFlatArtProvider_DrawButtonBarBackground,  &
         wxRibbonMSWFlatArtProvider_DrawButtonBarButton,  &
         wxRibbonMSWFlatArtProvider_DrawGalleryBackground,  &
@@ -24,6 +25,7 @@ module wx_ribbon_msw_flat_art_provider
     implicit none
     private
 
+    public :: wx_ribbon_msw_flat_art_provider_create_default
     public :: wx_ribbon_msw_flat_art_provider_clone
     public :: wx_ribbon_msw_flat_art_provider_draw_tab
     public :: wx_ribbon_msw_flat_art_provider_draw_tab_separator
@@ -41,6 +43,12 @@ module wx_ribbon_msw_flat_art_provider
     public :: wx_ribbon_msw_flat_art_provider_draw_help_button
 
 contains
+
+    function wx_ribbon_msw_flat_art_provider_create_default() result(result_object)
+        type(wxribbonmswflatartprovider_t) :: result_object
+        result_object%ptr = wxRibbonMSWFlatArtProvider_CreateDefault()
+        result_object%owned = .true.
+    end function wx_ribbon_msw_flat_art_provider_create_default
 
     function wx_ribbon_msw_flat_art_provider_clone(self) result(result_object)
         class(wxribbonmswflatartprovider_t), intent(in) :: self

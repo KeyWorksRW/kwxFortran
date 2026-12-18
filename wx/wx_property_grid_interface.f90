@@ -693,7 +693,7 @@ contains
 
     function wx_property_grid_interface_set_column_proportion(self, column, proportion) result(result_value)
         class(wxpropertygridinterface_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int), intent(in) :: proportion
         logical :: result_value
         result_value = (wxPropertyGridInterface_SetColumnProportion(self%ptr, column, proportion) /= 0)
@@ -701,7 +701,7 @@ contains
 
     function wx_property_grid_interface_get_column_proportion(self, column) result(result_value)
         class(wxpropertygridinterface_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridInterface_GetColumnProportion(self%ptr, column)
     end function wx_property_grid_interface_get_column_proportion

@@ -156,7 +156,7 @@ contains
 
     subroutine wx_spin_ctrl_double_set_digits(self, digits)
         class(wxspinctrldouble_t), intent(in) :: self
-        integer(c_int), intent(in) :: digits
+        integer(c_int32_t), intent(in) :: digits
         call wxSpinCtrlDouble_SetDigits(self%ptr, digits)
     end subroutine wx_spin_ctrl_double_set_digits
 

@@ -85,7 +85,7 @@ contains
 
     function wx_data_format_get_format_id(self) result(result_value)
         class(wxdataformat_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxDataFormat_GetFormatId(self%ptr)
     end function wx_data_format_get_format_id
 

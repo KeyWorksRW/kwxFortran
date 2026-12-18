@@ -61,7 +61,7 @@ contains
 
     subroutine wx_process_set_priority(self, priority)
         class(wxprocess_t), intent(in) :: self
-        integer(c_int), intent(in) :: priority
+        integer(c_int32_t), intent(in) :: priority
         call wxProcess_SetPriority(self%ptr, priority)
     end subroutine wx_process_set_priority
 

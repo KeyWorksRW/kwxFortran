@@ -6,7 +6,8 @@ module wx_file_dialog_base
         wxfiledialogcustomizehook_t, wxwindow_from_ptr, wxwindow_t
     use kwxffi_string, only: wxString_Delete
     use kwxffi_window, only: wxFileDialogBase_AddShortcut, wxFileDialogBase_AppendExtension,  &
-        wxFileDialogBase_Create, wxFileDialogBase_GetCurrentlySelectedFilename,  &
+        wxFileDialogBase_Create, wxFileDialogBase_CreateDefault, wxFileDialogBase_CreateOnExisting,  &
+        wxFileDialogBase_GetCurrentlySelectedFilename,  &
         wxFileDialogBase_GetCurrentlySelectedFilterIndex, wxFileDialogBase_GetDirectory,  &
         wxFileDialogBase_GetExtraControl, wxFileDialogBase_GetFilename,  &
         wxFileDialogBase_GetFilenames, wxFileDialogBase_GetFilterIndex,  &
@@ -21,7 +22,9 @@ module wx_file_dialog_base
     implicit none
     private
 
+    public :: wx_file_dialog_base_create_default
     public :: wx_file_dialog_base_create
+    public :: wx_file_dialog_base_create_on_existing
     public :: wx_file_dialog_base_has_fd_flag
     public :: wx_file_dialog_base_set_message
     public :: wx_file_dialog_base_set_path
@@ -48,7 +51,46 @@ module wx_file_dialog_base
 
 contains
 
-    function wx_file_dialog_base_create(self, parent, message, defaultdir, defaultfile, wildcard, style, x, y, width, height, name) result(result_value)
+    function wx_file_dialog_base_create_default() result(result_object)
+        type(wxfiledialogbase_t) :: result_object
+        result_object%ptr = wxFileDialogBase_CreateDefault()
+        result_object%owned = .true.
+    end function wx_file_dialog_base_create_default
+
+    function wx_file_dialog_base_create(parent, message, defaultdir, defaultfile, wildcard, style, x, y, width, height, name) result(result_object)
+        class(wxwindow_t), intent(in) :: parent
+        character(len=*), intent(in) :: message
+        character(len=*), intent(in) :: defaultdir
+        character(len=*), intent(in) :: defaultfile
+        character(len=*), intent(in) :: wildcard
+        integer(c_long), intent(in) :: style
+        integer(c_int), intent(in) :: x
+        integer(c_int), intent(in) :: y
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        character(len=*), intent(in) :: name
+        type(c_ptr) :: message_ptr
+        type(c_ptr) :: defaultdir_ptr
+        type(c_ptr) :: defaultfile_ptr
+        type(c_ptr) :: wildcard_ptr
+        type(c_ptr) :: name_ptr
+        type(wxfiledialogbase_t) :: result_object
+        message_ptr = to_wxstring(message)
+        defaultdir_ptr = to_wxstring(defaultdir)
+        defaultfile_ptr = to_wxstring(defaultfile)
+        wildcard_ptr = to_wxstring(wildcard)
+        name_ptr = to_wxstring(name)
+        result_object%ptr = wxFileDialogBase_Create(parent%ptr, message_ptr, defaultdir_ptr, defaultfile_ptr, wildcard_ptr, style, x, y, width, height, name_ptr)
+        result_object%owned = .true.
+        call wxString_Delete(message_ptr)
+        call wxString_Delete(defaultdir_ptr)
+        call wxString_Delete(defaultfile_ptr)
+        call wxString_Delete(wildcard_ptr)
+        call wxString_Delete(name_ptr)
+    end function wx_file_dialog_base_create
+
+    function wx_file_dialog_base_create_on_existing(self, parent, message, defaultdir, defaultfile, wildcard, style, x, y, width,  &
+        height, name) result(result_value)
         class(wxfiledialogbase_t), intent(in) :: self
         class(wxwindow_t), intent(in) :: parent
         character(len=*), intent(in) :: message
@@ -72,14 +114,14 @@ contains
         defaultfile_ptr = to_wxstring(defaultfile)
         wildcard_ptr = to_wxstring(wildcard)
         name_ptr = to_wxstring(name)
-        result_value = (wxFileDialogBase_Create(self%ptr, parent%ptr, message_ptr, defaultdir_ptr, defaultfile_ptr, wildcard_ptr, style, x, y, width,  &
-            height, name_ptr) /= 0)
+        result_value = (wxFileDialogBase_CreateOnExisting(self%ptr, parent%ptr, message_ptr, defaultdir_ptr, defaultfile_ptr, wildcard_ptr, style, x, y,  &
+            width, height, name_ptr) /= 0)
         call wxString_Delete(message_ptr)
         call wxString_Delete(defaultdir_ptr)
         call wxString_Delete(defaultfile_ptr)
         call wxString_Delete(wildcard_ptr)
         call wxString_Delete(name_ptr)
-    end function wx_file_dialog_base_create
+    end function wx_file_dialog_base_create_on_existing
 
     function wx_file_dialog_base_has_fd_flag(self, flag) result(result_value)
         class(wxfiledialogbase_t), intent(in) :: self

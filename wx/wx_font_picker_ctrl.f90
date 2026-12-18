@@ -46,7 +46,7 @@ contains
 
     subroutine wx_font_picker_ctrl_set_min_point_size(self, min)
         class(wxfontpickerctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: min
+        integer(c_int32_t), intent(in) :: min
         call wxFontPickerCtrl_SetMinPointSize(self%ptr, min)
     end subroutine wx_font_picker_ctrl_set_min_point_size
 

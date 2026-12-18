@@ -21,7 +21,7 @@ contains
 
     function wx_header_ctrl_get_column_at(self, pos) result(result_value)
         class(wxheaderctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer(c_int) :: result_value
         result_value = wxHeaderCtrl_GetColumnAt(self%ptr, pos)
     end function wx_header_ctrl_get_column_at
@@ -34,7 +34,7 @@ contains
 
     function wx_header_ctrl_get_column_pos(self, idx) result(result_value)
         class(wxheaderctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         integer(c_int) :: result_value
         result_value = wxHeaderCtrl_GetColumnPos(self%ptr, idx)
     end function wx_header_ctrl_get_column_pos
@@ -47,8 +47,8 @@ contains
 
     subroutine wx_header_ctrl_move_column_in_order_array(self, idx, pos)
         class(wxheaderctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: pos
         call wxHeaderCtrl_MoveColumnInOrderArray(self%ptr, idx, pos)
     end subroutine wx_header_ctrl_move_column_in_order_array
 
@@ -59,13 +59,13 @@ contains
 
     subroutine wx_header_ctrl_set_column_count(self, count)
         class(wxheaderctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: count
         call wxHeaderCtrl_SetColumnCount(self%ptr, count)
     end subroutine wx_header_ctrl_set_column_count
 
     subroutine wx_header_ctrl_update_column(self, idx)
         class(wxheaderctrl_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxHeaderCtrl_UpdateColumn(self%ptr, idx)
     end subroutine wx_header_ctrl_update_column
 

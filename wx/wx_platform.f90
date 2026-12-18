@@ -4,14 +4,15 @@ module wx_platform
     use kwx_types_controls, only: wxplatform_from_ptr, wxplatform_t
     use kwxffi_core, only: wxPlatform_AddPlatform, wxPlatform_ClearPlatforms, wxPlatform_Copy,  &
         wxPlatform_Create, wxPlatform_Create2, wxPlatform_Create3, wxPlatform_Create4,  &
-        wxPlatform_Create5, wxPlatform_CreateDefault, wxPlatform_Else, wxPlatform_Else2,  &
-        wxPlatform_Else3, wxPlatform_Else4, wxPlatform_ElseIf, wxPlatform_ElseIf2,  &
-        wxPlatform_ElseIf3, wxPlatform_ElseIf4, wxPlatform_ElseIfNot, wxPlatform_ElseIfNot2,  &
-        wxPlatform_ElseIfNot3, wxPlatform_ElseIfNot4, wxPlatform_ElseIfNotDouble,  &
-        wxPlatform_ElseIfNotInt, wxPlatform_ElseIfNotStr, wxPlatform_GetDouble,  &
-        wxPlatform_GetInteger, wxPlatform_GetString, wxPlatform_If, wxPlatform_If2, wxPlatform_If3,  &
-        wxPlatform_If4, wxPlatform_IfNot, wxPlatform_IfNot2, wxPlatform_IfNot3, wxPlatform_IfNot4,  &
-        wxPlatform_IfNotDouble, wxPlatform_IfNotInt, wxPlatform_IfNotStr, wxPlatform_Is
+        wxPlatform_Create5, wxPlatform_CreateDefault, wxPlatform_Delete, wxPlatform_Else,  &
+        wxPlatform_Else2, wxPlatform_Else3, wxPlatform_Else4, wxPlatform_ElseIf,  &
+        wxPlatform_ElseIf2, wxPlatform_ElseIf3, wxPlatform_ElseIf4, wxPlatform_ElseIfNot,  &
+        wxPlatform_ElseIfNot2, wxPlatform_ElseIfNot3, wxPlatform_ElseIfNot4,  &
+        wxPlatform_ElseIfNotDouble, wxPlatform_ElseIfNotInt, wxPlatform_ElseIfNotStr,  &
+        wxPlatform_GetDouble, wxPlatform_GetInteger, wxPlatform_GetString, wxPlatform_If,  &
+        wxPlatform_If2, wxPlatform_If3, wxPlatform_If4, wxPlatform_IfNot, wxPlatform_IfNot2,  &
+        wxPlatform_IfNot3, wxPlatform_IfNot4, wxPlatform_IfNotDouble, wxPlatform_IfNotInt,  &
+        wxPlatform_IfNotStr, wxPlatform_Is
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -50,6 +51,7 @@ module wx_platform
     public :: wx_platform_add_platform
     public :: wx_platform_is
     public :: wx_platform_clear_platforms
+    public :: wx_platform_delete
     public :: wx_platform_if_not_int
     public :: wx_platform_if_not_double
     public :: wx_platform_if_not_str
@@ -306,6 +308,15 @@ contains
     subroutine wx_platform_clear_platforms()
         call wxPlatform_ClearPlatforms()
     end subroutine wx_platform_clear_platforms
+
+    subroutine wx_platform_delete(self)
+        class(wxplatform_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxPlatform_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_platform_delete
 
     function wx_platform_if_not_int(platform, value) result(result_object)
         integer(c_int), intent(in) :: platform

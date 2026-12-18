@@ -2,17 +2,25 @@
 module wx_power_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t, wxpowerevent_from_ptr, wxpowerevent_t
-    use kwxffi_core, only: wxPowerEvent_Clone, wxPowerEvent_CreateDefault, wxPowerEvent_IsVetoed,  &
-        wxPowerEvent_Veto
+    use kwxffi_core, only: wxPowerEvent_Clone, wxPowerEvent_Create, wxPowerEvent_CreateDefault,  &
+        wxPowerEvent_IsVetoed, wxPowerEvent_Veto
     implicit none
     private
 
+    public :: wx_power_event_create
     public :: wx_power_event_veto
     public :: wx_power_event_is_vetoed
     public :: wx_power_event_clone
     public :: wx_power_event_create_default
 
 contains
+
+    function wx_power_event_create(evttype) result(result_object)
+        integer(c_int), intent(in) :: evttype
+        type(wxpowerevent_t) :: result_object
+        result_object%ptr = wxPowerEvent_Create(evttype)
+        result_object%owned = .true.
+    end function wx_power_event_create
 
     subroutine wx_power_event_veto(self)
         class(wxpowerevent_t), intent(in) :: self

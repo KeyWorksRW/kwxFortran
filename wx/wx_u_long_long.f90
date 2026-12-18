@@ -42,8 +42,8 @@ contains
     end function wx_u_long_long_create
 
     function wx_u_long_long_create2(hi, lo) result(result_object)
-        integer(c_int), intent(in) :: hi
-        integer(c_int), intent(in) :: lo
+        integer(c_int32_t), intent(in) :: hi
+        integer(c_int32_t), intent(in) :: lo
         type(wxulonglong_t) :: result_object
         result_object%ptr = wxULongLong_Create2(hi, lo)
         result_object%owned = .true.
@@ -51,13 +51,13 @@ contains
 
     function wx_u_long_long_get_hi(self) result(result_value)
         class(wxulonglong_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxULongLong_GetHi(self%ptr)
     end function wx_u_long_long_get_hi
 
     function wx_u_long_long_get_lo(self) result(result_value)
         class(wxulonglong_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxULongLong_GetLo(self%ptr)
     end function wx_u_long_long_get_lo
 

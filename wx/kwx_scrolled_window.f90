@@ -4,9 +4,9 @@ module kwx_scrolled_window
     use kwx_types_controls, only: kwxscrolledwindow_from_ptr, kwxscrolledwindow_t,  &
         wxwindow_from_ptr, wxwindow_t
     use kwxffi_window, only: kwxScrolledWindow_Create, kwxScrolledWindow_CreateDefault,  &
-        kwxScrolledWindow_Delete, kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget,  &
-        kwxScrolledWindow_SetOnOnDraw, kwxScrolledWindow_SetOnScrollWindow,  &
-        kwxScrolledWindow_SetOnShouldScrollToChildOnFocus
+        kwxScrolledWindow_Delete, kwxScrolledWindow_SetHookResult,  &
+        kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget, kwxScrolledWindow_SetOnOnDraw,  &
+        kwxScrolledWindow_SetOnScrollWindow, kwxScrolledWindow_SetOnShouldScrollToChildOnFocus
     implicit none
     private
 
@@ -16,6 +16,7 @@ module kwx_scrolled_window
     public :: kwx_scrolled_window_set_on_on_draw
     public :: kwx_scrolled_window_set_on_get_size_available_for_scroll_target
     public :: kwx_scrolled_window_set_on_should_scroll_to_child_on_focus
+    public :: kwx_scrolled_window_set_hook_result
     public :: kwx_scrolled_window_set_on_scroll_window
 
 contains
@@ -69,6 +70,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(self%ptr, pfunction)
     end subroutine kwx_scrolled_window_set_on_should_scroll_to_child_on_focus
+
+    subroutine kwx_scrolled_window_set_hook_result(self, result)
+        class(kwxscrolledwindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxScrolledWindow_SetHookResult(self%ptr, result)
+    end subroutine kwx_scrolled_window_set_hook_result
 
     subroutine kwx_scrolled_window_set_on_scroll_window(self, pfunction)
         class(kwxscrolledwindow_t), intent(in) :: self

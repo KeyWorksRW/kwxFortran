@@ -4,7 +4,8 @@ module kwx_html_list_box
     use kwx_types_controls, only: wxwindow_from_ptr, wxwindow_t
     use kwx_types_html, only: kwxhtmllistbox_from_ptr, kwxhtmllistbox_t
     use kwxffi_html, only: kwxHtmlListBox_Create, kwxHtmlListBox_Delete,  &
-        kwxHtmlListBox_SetOnGetSelectedTextColour, kwxHtmlListBox_SetOnOnGetItem
+        kwxHtmlListBox_SetHookResult, kwxHtmlListBox_SetOnGetSelectedTextColour,  &
+        kwxHtmlListBox_SetOnOnGetItem
     implicit none
     private
 
@@ -12,6 +13,7 @@ module kwx_html_list_box
     public :: kwx_html_list_box_delete
     public :: kwx_html_list_box_set_on_on_get_item
     public :: kwx_html_list_box_set_on_get_selected_text_colour
+    public :: kwx_html_list_box_set_hook_result
 
 contains
 
@@ -49,5 +51,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxHtmlListBox_SetOnGetSelectedTextColour(self%ptr, pfunction)
     end subroutine kwx_html_list_box_set_on_get_selected_text_colour
+
+    subroutine kwx_html_list_box_set_hook_result(self, result)
+        class(kwxhtmllistbox_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxHtmlListBox_SetHookResult(self%ptr, result)
+    end subroutine kwx_html_list_box_set_hook_result
 
 end module kwx_html_list_box

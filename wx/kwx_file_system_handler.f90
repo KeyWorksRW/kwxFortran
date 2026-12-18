@@ -3,7 +3,8 @@ module kwx_file_system_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_gdi, only: kwxfilesystemhandler_from_ptr, kwxfilesystemhandler_t
     use kwxffi_gdi, only: kwxFileSystemHandler_Create, kwxFileSystemHandler_Delete,  &
-        kwxFileSystemHandler_SetOnCanOpen, kwxFileSystemHandler_SetOnOpenFile
+        kwxFileSystemHandler_SetHookResult, kwxFileSystemHandler_SetOnCanOpen,  &
+        kwxFileSystemHandler_SetOnOpenFile
     implicit none
     private
 
@@ -11,6 +12,7 @@ module kwx_file_system_handler
     public :: kwx_file_system_handler_delete
     public :: kwx_file_system_handler_set_on_can_open
     public :: kwx_file_system_handler_set_on_open_file
+    public :: kwx_file_system_handler_set_hook_result
 
 contains
 
@@ -40,5 +42,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxFileSystemHandler_SetOnOpenFile(self%ptr, pfunction)
     end subroutine kwx_file_system_handler_set_on_open_file
+
+    subroutine kwx_file_system_handler_set_hook_result(self, result)
+        class(kwxfilesystemhandler_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxFileSystemHandler_SetHookResult(self%ptr, result)
+    end subroutine kwx_file_system_handler_set_hook_result
 
 end module kwx_file_system_handler

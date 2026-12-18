@@ -201,7 +201,7 @@ contains
 
     subroutine wx_simplebook_set_effect_timeout(self, timeout)
         class(wxsimplebook_t), intent(in) :: self
-        integer(c_int), intent(in) :: timeout
+        integer(c_int32_t), intent(in) :: timeout
         call wxSimplebook_SetEffectTimeout(self%ptr, timeout)
     end subroutine wx_simplebook_set_effect_timeout
 

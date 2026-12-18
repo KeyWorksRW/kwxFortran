@@ -35,7 +35,7 @@ contains
 
     function wx_data_input_stream_read16(self) result(result_value)
         class(wxdatainputstream_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxDataInputStream_Read16(self%ptr)
     end function wx_data_input_stream_read16
 
@@ -80,7 +80,7 @@ contains
 
     function wx_data_input_stream_read32(self) result(result_value)
         class(wxdatainputstream_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxDataInputStream_Read32(self%ptr)
     end function wx_data_input_stream_read32
 

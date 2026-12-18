@@ -3,13 +3,14 @@ module wx_html_modal_help
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxwindow_from_ptr, wxwindow_t
     use kwx_types_html, only: wxhtmlmodalhelp_from_ptr, wxhtmlmodalhelp_t
-    use kwxffi_html, only: wxHtmlModalHelp_Create
+    use kwxffi_html, only: wxHtmlModalHelp_Create, wxHtmlModalHelp_Delete
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring
     implicit none
     private
 
     public :: wx_html_modal_help_create
+    public :: wx_html_modal_help_delete
 
 contains
 
@@ -28,5 +29,14 @@ contains
         call wxString_Delete(helpfile_ptr)
         call wxString_Delete(topic_ptr)
     end function wx_html_modal_help_create
+
+    subroutine wx_html_modal_help_delete(self)
+        class(wxhtmlmodalhelp_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxHtmlModalHelp_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_html_modal_help_delete
 
 end module wx_html_modal_help

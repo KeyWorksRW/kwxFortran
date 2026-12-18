@@ -2,7 +2,7 @@
 module kwx_evt_handler
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxevthandler_from_ptr, kwxevthandler_t
-    use kwxffi_core, only: kwxEvtHandler_Create, kwxEvtHandler_Delete,  &
+    use kwxffi_core, only: kwxEvtHandler_Create, kwxEvtHandler_Delete, kwxEvtHandler_SetHookResult,  &
         kwxEvtHandler_SetOnProcessEvent
     implicit none
     private
@@ -10,6 +10,7 @@ module kwx_evt_handler
     public :: kwx_evt_handler_create
     public :: kwx_evt_handler_delete
     public :: kwx_evt_handler_set_on_process_event
+    public :: kwx_evt_handler_set_hook_result
 
 contains
 
@@ -33,5 +34,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxEvtHandler_SetOnProcessEvent(self%ptr, pfunction)
     end subroutine kwx_evt_handler_set_on_process_event
+
+    subroutine kwx_evt_handler_set_hook_result(self, result)
+        class(kwxevthandler_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxEvtHandler_SetHookResult(self%ptr, result)
+    end subroutine kwx_evt_handler_set_hook_result
 
 end module kwx_evt_handler

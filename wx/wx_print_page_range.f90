@@ -3,7 +3,7 @@ module wx_print_page_range
     use, intrinsic :: iso_c_binding
     use kwx_types_gdi, only: wxprintpagerange_from_ptr, wxprintpagerange_t
     use kwxffi_gdi, only: wxPrintPageRange_Create, wxPrintPageRange_CreateDefault,  &
-        wxPrintPageRange_GetFromPage, wxPrintPageRange_GetNumberOfPages,  &
+        wxPrintPageRange_Delete, wxPrintPageRange_GetFromPage, wxPrintPageRange_GetNumberOfPages,  &
         wxPrintPageRange_GetToPage, wxPrintPageRange_IsValid
     implicit none
     private
@@ -12,6 +12,7 @@ module wx_print_page_range
     public :: wx_print_page_range_create
     public :: wx_print_page_range_is_valid
     public :: wx_print_page_range_get_number_of_pages
+    public :: wx_print_page_range_delete
     public :: wx_print_page_range_get_from_page
     public :: wx_print_page_range_get_to_page
 
@@ -42,6 +43,15 @@ contains
         integer(c_int) :: result_value
         result_value = wxPrintPageRange_GetNumberOfPages(self%ptr)
     end function wx_print_page_range_get_number_of_pages
+
+    subroutine wx_print_page_range_delete(self)
+        class(wxprintpagerange_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxPrintPageRange_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_print_page_range_delete
 
     function wx_print_page_range_get_from_page(self) result(result_value)
         class(wxprintpagerange_t), intent(in) :: self

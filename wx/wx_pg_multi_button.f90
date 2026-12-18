@@ -46,14 +46,14 @@ contains
 
     function wx_pg_multi_button_get_button(self, index) result(result_object)
         class(wxpgmultibutton_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxwindow_t) :: result_object
         result_object = wxwindow_from_ptr(wxPGMultiButton_GetButton(self%ptr, index), .false.)
     end function wx_pg_multi_button_get_button
 
     function wx_pg_multi_button_get_button_id(self, index) result(result_value)
         class(wxpgmultibutton_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         integer(c_int) :: result_value
         result_value = wxPGMultiButton_GetButtonId(self%ptr, index)
     end function wx_pg_multi_button_get_button_id

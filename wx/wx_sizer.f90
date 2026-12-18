@@ -633,13 +633,12 @@ contains
         result_value = (wxSizer_ShowSizer(self%ptr, sizer%ptr, merge(1_c_int, 0_c_int, show), merge(1_c_int, 0_c_int, recursive)) /= 0)
     end function wx_sizer_show_sizer
 
-    function wx_sizer_show(self, sizer, index, show) result(result_value)
+    function wx_sizer_show(self, index, show) result(result_value)
         class(wxsizer_t), intent(in) :: self
-        class(wxsizer_t), intent(in) :: sizer
         integer(c_int), intent(in) :: index
         logical, intent(in) :: show
         logical :: result_value
-        result_value = (wxSizer_Show(self%ptr, sizer%ptr, index, merge(1_c_int, 0_c_int, show)) /= 0)
+        result_value = (wxSizer_Show(self%ptr, index, merge(1_c_int, 0_c_int, show)) /= 0)
     end function wx_sizer_show
 
 end module wx_sizer

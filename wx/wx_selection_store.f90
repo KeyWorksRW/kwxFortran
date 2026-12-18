@@ -4,10 +4,10 @@ module wx_selection_store
     use kwx_types_controls, only: wxarrayint_from_ptr, wxarrayint_t, wxselectionstore_from_ptr,  &
         wxselectionstore_t
     use kwxffi_core, only: wxSelectionStore_Clear, wxSelectionStore_CreateDefault,  &
-        wxSelectionStore_GetSelectedCount, wxSelectionStore_IsEmpty, wxSelectionStore_IsSelected,  &
-        wxSelectionStore_OnItemDelete, wxSelectionStore_OnItemsDeleted,  &
-        wxSelectionStore_OnItemsInserted, wxSelectionStore_SelectItem,  &
-        wxSelectionStore_SelectRange, wxSelectionStore_SetItemCount
+        wxSelectionStore_Delete, wxSelectionStore_GetSelectedCount, wxSelectionStore_IsEmpty,  &
+        wxSelectionStore_IsSelected, wxSelectionStore_OnItemDelete,  &
+        wxSelectionStore_OnItemsDeleted, wxSelectionStore_OnItemsInserted,  &
+        wxSelectionStore_SelectItem, wxSelectionStore_SelectRange, wxSelectionStore_SetItemCount
     implicit none
     private
 
@@ -22,6 +22,7 @@ module wx_selection_store
     public :: wx_selection_store_is_selected
     public :: wx_selection_store_is_empty
     public :: wx_selection_store_get_selected_count
+    public :: wx_selection_store_delete
 
 contains
 
@@ -33,7 +34,7 @@ contains
 
     subroutine wx_selection_store_set_item_count(self, count)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: count
         call wxSelectionStore_SetItemCount(self%ptr, count)
     end subroutine wx_selection_store_set_item_count
 
@@ -44,28 +45,28 @@ contains
 
     subroutine wx_selection_store_on_items_inserted(self, item, numitems)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
-        integer(c_int), intent(in) :: numitems
+        integer(c_int32_t), intent(in) :: item
+        integer(c_int32_t), intent(in) :: numitems
         call wxSelectionStore_OnItemsInserted(self%ptr, item, numitems)
     end subroutine wx_selection_store_on_items_inserted
 
     subroutine wx_selection_store_on_item_delete(self, item)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         call wxSelectionStore_OnItemDelete(self%ptr, item)
     end subroutine wx_selection_store_on_item_delete
 
     function wx_selection_store_on_items_deleted(self, item, numitems) result(result_value)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
-        integer(c_int), intent(in) :: numitems
+        integer(c_int32_t), intent(in) :: item
+        integer(c_int32_t), intent(in) :: numitems
         logical :: result_value
         result_value = (wxSelectionStore_OnItemsDeleted(self%ptr, item, numitems) /= 0)
     end function wx_selection_store_on_items_deleted
 
     function wx_selection_store_select_item(self, item, select) result(result_value)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         logical, intent(in) :: select
         logical :: result_value
         result_value = (wxSelectionStore_SelectItem(self%ptr, item, merge(1_c_int, 0_c_int, select)) /= 0)
@@ -73,8 +74,8 @@ contains
 
     function wx_selection_store_select_range(self, itemfrom, itemto, select, itemschanged) result(result_value)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: itemfrom
-        integer(c_int), intent(in) :: itemto
+        integer(c_int32_t), intent(in) :: itemfrom
+        integer(c_int32_t), intent(in) :: itemto
         logical, intent(in) :: select
         class(wxarrayint_t), intent(in) :: itemschanged
         logical :: result_value
@@ -83,7 +84,7 @@ contains
 
     function wx_selection_store_is_selected(self, item) result(result_value)
         class(wxselectionstore_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         logical :: result_value
         result_value = (wxSelectionStore_IsSelected(self%ptr, item) /= 0)
     end function wx_selection_store_is_selected
@@ -99,5 +100,14 @@ contains
         integer(c_int) :: result_value
         result_value = wxSelectionStore_GetSelectedCount(self%ptr)
     end function wx_selection_store_get_selected_count
+
+    subroutine wx_selection_store_delete(self)
+        class(wxselectionstore_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxSelectionStore_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_selection_store_delete
 
 end module wx_selection_store

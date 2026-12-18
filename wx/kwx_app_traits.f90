@@ -2,8 +2,9 @@
 module kwx_app_traits
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxapptraits_from_ptr, kwxapptraits_t, wxlog_from_ptr, wxlog_t
-    use kwxffi_core, only: kwxAppTraits_Create, kwxAppTraits_Delete, kwxAppTraits_SetLogTarget,  &
-        kwxAppTraits_SetOnCreateLogTarget, kwxAppTraits_SetOnCreateRenderer
+    use kwxffi_core, only: kwxAppTraits_Create, kwxAppTraits_Delete, kwxAppTraits_SetHookResult,  &
+        kwxAppTraits_SetLogTarget, kwxAppTraits_SetOnCreateLogTarget,  &
+        kwxAppTraits_SetOnCreateRenderer
     implicit none
     private
 
@@ -11,6 +12,7 @@ module kwx_app_traits
     public :: kwx_app_traits_delete
     public :: kwx_app_traits_set_on_create_log_target
     public :: kwx_app_traits_set_on_create_renderer
+    public :: kwx_app_traits_set_hook_result
     public :: kwx_app_traits_set_log_target
 
 contains
@@ -41,6 +43,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxAppTraits_SetOnCreateRenderer(self%ptr, pfunction)
     end subroutine kwx_app_traits_set_on_create_renderer
+
+    subroutine kwx_app_traits_set_hook_result(self, result)
+        class(kwxapptraits_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxAppTraits_SetHookResult(self%ptr, result)
+    end subroutine kwx_app_traits_set_hook_result
 
     function kwx_app_traits_set_log_target(self, target) result(result_object)
         class(kwxapptraits_t), intent(in) :: self

@@ -7,7 +7,8 @@ module kwx_owner_drawn_combo_box
     use kwxffi_controls, only: kwxOwnerDrawnComboBox_CallBaseOnDrawBackground,  &
         kwxOwnerDrawnComboBox_Create, kwxOwnerDrawnComboBox_CreateDefault,  &
         kwxOwnerDrawnComboBox_CreateWith, kwxOwnerDrawnComboBox_GetPendingFlags,  &
-        kwxOwnerDrawnComboBox_GetPendingItem, kwxOwnerDrawnComboBox_SetOnDrawBackground,  &
+        kwxOwnerDrawnComboBox_GetPendingItem, kwxOwnerDrawnComboBox_SetHookResult,  &
+        kwxOwnerDrawnComboBox_SetOnDrawBackground,  &
         kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData, kwxOwnerDrawnComboBox_SetOnDrawItem,  &
         kwxOwnerDrawnComboBox_SetOnDrawItemWithData, kwxOwnerDrawnComboBox_SetOnMeasureItem,  &
         kwxOwnerDrawnComboBox_SetOnMeasureItemWidth
@@ -23,6 +24,7 @@ module kwx_owner_drawn_combo_box
     public :: kwx_owner_drawn_combo_box_set_on_draw_background
     public :: kwx_owner_drawn_combo_box_set_on_measure_item
     public :: kwx_owner_drawn_combo_box_set_on_measure_item_width
+    public :: kwx_owner_drawn_combo_box_set_hook_result
     public :: kwx_owner_drawn_combo_box_set_on_draw_item_with_data
     public :: kwx_owner_drawn_combo_box_set_on_draw_background_with_data
     public :: kwx_owner_drawn_combo_box_get_pending_item
@@ -96,6 +98,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self%ptr, pfunction)
     end subroutine kwx_owner_drawn_combo_box_set_on_measure_item_width
+
+    subroutine kwx_owner_drawn_combo_box_set_hook_result(self, result)
+        class(kwxownerdrawncombobox_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxOwnerDrawnComboBox_SetHookResult(self%ptr, result)
+    end subroutine kwx_owner_drawn_combo_box_set_hook_result
 
     subroutine kwx_owner_drawn_combo_box_set_on_draw_item_with_data(self, pfunction, data)
         class(kwxownerdrawncombobox_t), intent(in) :: self

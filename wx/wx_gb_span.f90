@@ -2,8 +2,9 @@
 module wx_gb_span
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxgbspan_from_ptr, wxgbspan_t
-    use kwxffi_core, only: wxGBSpan_Create, wxGBSpan_CreateDefault, wxGBSpan_GetColspan,  &
-        wxGBSpan_GetRowspan, wxGBSpan_Invalid, wxGBSpan_SetColspan, wxGBSpan_SetRowspan
+    use kwxffi_core, only: wxGBSpan_Create, wxGBSpan_CreateDefault, wxGBSpan_Delete,  &
+        wxGBSpan_GetColspan, wxGBSpan_GetRowspan, wxGBSpan_Invalid, wxGBSpan_SetColspan,  &
+        wxGBSpan_SetRowspan
     implicit none
     private
 
@@ -14,6 +15,7 @@ module wx_gb_span
     public :: wx_gb_span_get_colspan
     public :: wx_gb_span_set_rowspan
     public :: wx_gb_span_set_colspan
+    public :: wx_gb_span_delete
 
 contains
 
@@ -59,5 +61,14 @@ contains
         integer(c_int), intent(in) :: colspan
         call wxGBSpan_SetColspan(self%ptr, colspan)
     end subroutine wx_gb_span_set_colspan
+
+    subroutine wx_gb_span_delete(self)
+        class(wxgbspan_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxGBSpan_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_gb_span_delete
 
 end module wx_gb_span

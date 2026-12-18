@@ -59,15 +59,22 @@ contains
         self%owned = .false.
     end subroutine wx_file_type_delete
 
-    function wx_file_type_expand_command(self, command, params) result(result_text)
+    function wx_file_type_expand_command(self, command, filename, mime_type) result(result_text)
         class(wxfiletype_t), intent(in) :: self
         type(c_ptr), intent(in), value :: command
-        type(c_ptr), intent(in), value :: params
+        character(len=*), intent(in) :: filename
+        character(len=*), intent(in) :: mime_type
+        type(c_ptr) :: filename_ptr
+        type(c_ptr) :: mime_type_ptr
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
-        result_text_ptr = wxFileType_ExpandCommand(self%ptr, command, params)
+        filename_ptr = to_wxstring(filename)
+        mime_type_ptr = to_wxstring(mime_type)
+        result_text_ptr = wxFileType_ExpandCommand(self%ptr, command, filename_ptr, mime_type_ptr)
         result_text = from_wxstring(result_text_ptr)
         call wxString_Delete(result_text_ptr)
+        call wxString_Delete(filename_ptr)
+        call wxString_Delete(mime_type_ptr)
     end function wx_file_type_expand_command
 
     function wx_file_type_get_description(self) result(result_text)
@@ -109,20 +116,38 @@ contains
         result_value = wxFileType_GetMimeTypes(self%ptr, list%ptr)
     end function wx_file_type_get_mime_types
 
-    function wx_file_type_get_open_command(self, buffer, params) result(result_value)
+    function wx_file_type_get_open_command(self, filename, mime_type) result(result_text)
         class(wxfiletype_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer
-        type(c_ptr), intent(in), value :: params
-        integer(c_int) :: result_value
-        result_value = wxFileType_GetOpenCommand(self%ptr, buffer, params)
+        character(len=*), intent(in) :: filename
+        character(len=*), intent(in) :: mime_type
+        type(c_ptr) :: filename_ptr
+        type(c_ptr) :: mime_type_ptr
+        type(c_ptr) :: result_text_ptr
+        character(len=:), allocatable :: result_text
+        filename_ptr = to_wxstring(filename)
+        mime_type_ptr = to_wxstring(mime_type)
+        result_text_ptr = wxFileType_GetOpenCommand(self%ptr, filename_ptr, mime_type_ptr)
+        result_text = from_wxstring(result_text_ptr)
+        call wxString_Delete(result_text_ptr)
+        call wxString_Delete(filename_ptr)
+        call wxString_Delete(mime_type_ptr)
     end function wx_file_type_get_open_command
 
-    function wx_file_type_get_print_command(self, buffer, params) result(result_value)
+    function wx_file_type_get_print_command(self, filename, mime_type) result(result_text)
         class(wxfiletype_t), intent(in) :: self
-        type(c_ptr), intent(in), value :: buffer
-        type(c_ptr), intent(in), value :: params
-        integer(c_int) :: result_value
-        result_value = wxFileType_GetPrintCommand(self%ptr, buffer, params)
+        character(len=*), intent(in) :: filename
+        character(len=*), intent(in) :: mime_type
+        type(c_ptr) :: filename_ptr
+        type(c_ptr) :: mime_type_ptr
+        type(c_ptr) :: result_text_ptr
+        character(len=:), allocatable :: result_text
+        filename_ptr = to_wxstring(filename)
+        mime_type_ptr = to_wxstring(mime_type)
+        result_text_ptr = wxFileType_GetPrintCommand(self%ptr, filename_ptr, mime_type_ptr)
+        result_text = from_wxstring(result_text_ptr)
+        call wxString_Delete(result_text_ptr)
+        call wxString_Delete(filename_ptr)
+        call wxString_Delete(mime_type_ptr)
     end function wx_file_type_get_print_command
 
     function wx_file_type_set_command(self, cmd, verb, overwriteprompt) result(result_value)

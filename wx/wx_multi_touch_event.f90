@@ -4,12 +4,15 @@ module wx_multi_touch_event
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t, wxmultitouchevent_from_ptr,  &
         wxmultitouchevent_t, wxpoint2ddouble_from_ptr, wxpoint2ddouble_t,  &
         wxtouchsequenceid_from_ptr, wxtouchsequenceid_t
-    use kwxffi_core, only: wxMultiTouchEvent_Clone, wxMultiTouchEvent_GetPosition,  &
+    use kwxffi_core, only: wxMultiTouchEvent_Clone, wxMultiTouchEvent_Create,  &
+        wxMultiTouchEvent_CreateDefault, wxMultiTouchEvent_GetPosition,  &
         wxMultiTouchEvent_GetSequenceId, wxMultiTouchEvent_IsPrimary,  &
         wxMultiTouchEvent_SetPosition, wxMultiTouchEvent_SetPrimary, wxMultiTouchEvent_SetSequenceId
     implicit none
     private
 
+    public :: wx_multi_touch_event_create_default
+    public :: wx_multi_touch_event_create
     public :: wx_multi_touch_event_get_position
     public :: wx_multi_touch_event_set_position
     public :: wx_multi_touch_event_is_primary
@@ -19,6 +22,20 @@ module wx_multi_touch_event
     public :: wx_multi_touch_event_clone
 
 contains
+
+    function wx_multi_touch_event_create_default(winid, type) result(result_object)
+        integer(c_int), intent(in) :: winid
+        integer(c_int), intent(in) :: type
+        type(wxmultitouchevent_t) :: result_object
+        result_object%ptr = wxMultiTouchEvent_CreateDefault(winid, type)
+        result_object%owned = .true.
+    end function wx_multi_touch_event_create_default
+
+    function wx_multi_touch_event_create(self) result(result_object)
+        class(wxmultitouchevent_t), intent(in) :: self
+        type(wxmultitouchevent_t) :: result_object
+        result_object = wxmultitouchevent_from_ptr(wxMultiTouchEvent_Create(self%ptr), .false.)
+    end function wx_multi_touch_event_create
 
     function wx_multi_touch_event_get_position(self) result(result_object)
         class(wxmultitouchevent_t), intent(in) :: self

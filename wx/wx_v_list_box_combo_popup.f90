@@ -73,7 +73,7 @@ contains
 
     subroutine wx_v_list_box_combo_popup_remove(self, item)
         class(wxvlistboxcombopopup_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         call wxVListBoxComboPopup_Remove(self%ptr, item)
     end subroutine wx_v_list_box_combo_popup_remove
 
@@ -85,7 +85,7 @@ contains
 
     function wx_v_list_box_combo_popup_get_string(self, item) result(result_text)
         class(wxvlistboxcombopopup_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxVListBoxComboPopup_GetString(self%ptr, item)
@@ -95,7 +95,7 @@ contains
 
     subroutine wx_v_list_box_combo_popup_set_string(self, item, text)
         class(wxvlistboxcombopopup_t), intent(in) :: self
-        integer(c_int), intent(in) :: item
+        integer(c_int32_t), intent(in) :: item
         character(len=*), intent(in) :: text
         type(c_ptr) :: text_ptr
         text_ptr = to_wxstring(text)

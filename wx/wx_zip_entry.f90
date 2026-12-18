@@ -131,7 +131,7 @@ contains
 
     function wx_zip_entry_get_crc(self) result(result_value)
         class(wxzipentry_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxZipEntry_GetCrc(self%ptr)
     end function wx_zip_entry_get_crc
 
@@ -143,7 +143,7 @@ contains
 
     function wx_zip_entry_get_external_attributes(self) result(result_value)
         class(wxzipentry_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int32_t) :: result_value
         result_value = wxZipEntry_GetExternalAttributes(self%ptr)
     end function wx_zip_entry_get_external_attributes
 
@@ -209,7 +209,7 @@ contains
 
     subroutine wx_zip_entry_set_external_attributes(self, attributes)
         class(wxzipentry_t), intent(in) :: self
-        integer(c_int), intent(in) :: attributes
+        integer(c_int32_t), intent(in) :: attributes
         call wxZipEntry_SetExternalAttributes(self%ptr, attributes)
     end subroutine wx_zip_entry_set_external_attributes
 

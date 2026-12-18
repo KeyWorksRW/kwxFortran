@@ -30,7 +30,7 @@ contains
     end function wx_colour_property_value_create
 
     function wx_colour_property_value_create_with_type(type, colour) result(result_object)
-        integer(c_int), intent(in) :: type
+        integer(c_int32_t), intent(in) :: type
         class(wxcolour_t), intent(in) :: colour
         type(wxcolourpropertyvalue_t) :: result_object
         result_object%ptr = wxColourPropertyValue_CreateWithType(type, colour%ptr)
@@ -55,7 +55,7 @@ contains
 
     subroutine wx_colour_property_value_init(self, type, colour)
         class(wxcolourpropertyvalue_t), intent(in) :: self
-        integer(c_int), intent(in) :: type
+        integer(c_int32_t), intent(in) :: type
         class(wxcolour_t), intent(in) :: colour
         call wxColourPropertyValue_Init(self%ptr, type, colour%ptr)
     end subroutine wx_colour_property_value_init
@@ -68,7 +68,7 @@ contains
 
     subroutine wx_colour_property_value_set_type(self, type)
         class(wxcolourpropertyvalue_t), intent(in) :: self
-        integer(c_int), intent(in) :: type
+        integer(c_int32_t), intent(in) :: type
         call wxColourPropertyValue_SetType(self%ptr, type)
     end subroutine wx_colour_property_value_set_type
 

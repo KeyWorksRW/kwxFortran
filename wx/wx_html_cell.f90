@@ -238,7 +238,7 @@ contains
         class(wxhtmlcell_t), intent(in) :: self
         integer(c_int), intent(in) :: x
         integer(c_int), intent(in) :: y
-        integer(c_int), intent(in) :: flags
+        integer(c_int32_t), intent(in) :: flags
         type(c_ptr) :: result_value
         result_value = wxHtmlCell_FindCellByPos(self%ptr, x, y, flags)
     end function wx_html_cell_find_cell_by_pos

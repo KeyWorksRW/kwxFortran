@@ -9,10 +9,10 @@ module kwxffi_dataview
 
     integer(c_int) function wxTreeListItemComparator_Compare(pObject, treelist, column, first, second) &
         bind(C, name='wxTreeListItemComparator_Compare')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: treelist
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
       type(c_ptr), value :: first
       type(c_ptr), value :: second
     end function
@@ -169,9 +169,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewModel_SetGetChildrenCountResult(pObject, count) &
         bind(C, name='wxDataViewModel_SetGetChildrenCountResult')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: count
     end subroutine
 
     subroutine wxDataViewModel_AddChildResult(pObject, item) &
@@ -225,53 +225,53 @@ module kwxffi_dataview
 
     subroutine wxDataViewModel_GetValue(pObject, variant, item, col) &
         bind(C, name='wxDataViewModel_GetValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: variant
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end subroutine
 
     integer(c_int) function wxDataViewModel_SetValue(pObject, variant, item, col) &
         bind(C, name='wxDataViewModel_SetValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: variant
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewModel_ChangeValue(pObject, variant, item, col) &
         bind(C, name='wxDataViewModel_ChangeValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: variant
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewModel_HasValue(pObject, item, col) &
         bind(C, name='wxDataViewModel_HasValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewModel_IsEnabled(pObject, item, col) &
         bind(C, name='wxDataViewModel_IsEnabled')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewModel_GetAttr(pObject, item, col, attr) &
         bind(C, name='wxDataViewModel_GetAttr')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
       type(c_ptr), value :: attr
     end function
 
@@ -353,10 +353,10 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewModel_ValueChanged(pObject, item, col) &
         bind(C, name='wxDataViewModel_ValueChanged')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewModel_Cleared(pObject) &
@@ -379,11 +379,11 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewModel_Compare(pObject, item1, item2, column, ascending) &
         bind(C, name='wxDataViewModel_Compare')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item1
       type(c_ptr), value :: item2
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
       integer(c_int), value :: ascending
     end function
 
@@ -433,9 +433,9 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewVirtualListModel_Create(pObject, initialSize) &
         bind(C, name='wxDataViewVirtualListModel_Create')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: initialSize
+      integer(c_int32_t), value :: initialSize
     end function
 
     subroutine wxDataViewVirtualListModel_SetOnGetValueByRowWithData(pObject, pFunction, data_) &
@@ -536,16 +536,16 @@ module kwxffi_dataview
 
     subroutine wxDataViewVirtualListModel_SetGetRowResult(pObject, row) &
         bind(C, name='wxDataViewVirtualListModel_SetGetRowResult')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewVirtualListModel_SetGetCountResult(pObject, count) &
         bind(C, name='wxDataViewVirtualListModel_SetGetCountResult')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: count
     end subroutine
 
     subroutine wxDataViewVirtualListModel_SetGetAttrByRowResult(pObject, result_) &
@@ -591,9 +591,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewVirtualListModel_RowInserted(pObject, before) &
         bind(C, name='wxDataViewVirtualListModel_RowInserted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: before
+      integer(c_int32_t), value :: before
     end subroutine
 
     subroutine wxDataViewVirtualListModel_RowAppended(pObject) &
@@ -604,9 +604,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewVirtualListModel_RowDeleted(pObject, row) &
         bind(C, name='wxDataViewVirtualListModel_RowDeleted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewVirtualListModel_RowsDeleted(pObject, rows) &
@@ -618,31 +618,31 @@ module kwxffi_dataview
 
     subroutine wxDataViewVirtualListModel_RowChanged(pObject, row) &
         bind(C, name='wxDataViewVirtualListModel_RowChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewVirtualListModel_RowValueChanged(pObject, row, col) &
         bind(C, name='wxDataViewVirtualListModel_RowValueChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     subroutine wxDataViewVirtualListModel_Reset(pObject, newSize) &
         bind(C, name='wxDataViewVirtualListModel_Reset')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: newSize
+      integer(c_int32_t), value :: newSize
     end subroutine
 
     subroutine wxDataViewVirtualListModel_GetItem(pObject, row, result_) &
         bind(C, name='wxDataViewVirtualListModel_GetItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
       type(c_ptr), value :: result_
     end subroutine
 
@@ -654,19 +654,19 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewVirtualListModel_IsEnabledByRow(pObject, row, col) &
         bind(C, name='wxDataViewVirtualListModel_IsEnabledByRow')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     ! wxDataViewIndexListModel
 
     type(c_ptr) function wxDataViewIndexListModel_Create(pObject, initialSize) &
         bind(C, name='wxDataViewIndexListModel_Create')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: initialSize
+      integer(c_int32_t), value :: initialSize
     end function
 
     subroutine wxDataViewIndexListModel_SetOnGetValueByRowWithData(pObject, pFunction, data_) &
@@ -767,16 +767,16 @@ module kwxffi_dataview
 
     subroutine wxDataViewIndexListModel_SetGetRowResult(pObject, row) &
         bind(C, name='wxDataViewIndexListModel_SetGetRowResult')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewIndexListModel_SetGetCountResult(pObject, count) &
         bind(C, name='wxDataViewIndexListModel_SetGetCountResult')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: count
+      integer(c_int32_t), value :: count
     end subroutine
 
     subroutine wxDataViewIndexListModel_SetGetAttrByRowResult(pObject, result_) &
@@ -822,9 +822,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewIndexListModel_RowInserted(pObject, before) &
         bind(C, name='wxDataViewIndexListModel_RowInserted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: before
+      integer(c_int32_t), value :: before
     end subroutine
 
     subroutine wxDataViewIndexListModel_RowAppended(pObject) &
@@ -835,9 +835,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewIndexListModel_RowDeleted(pObject, row) &
         bind(C, name='wxDataViewIndexListModel_RowDeleted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewIndexListModel_RowsDeleted(pObject, rows) &
@@ -849,31 +849,31 @@ module kwxffi_dataview
 
     subroutine wxDataViewIndexListModel_RowChanged(pObject, row) &
         bind(C, name='wxDataViewIndexListModel_RowChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewIndexListModel_RowValueChanged(pObject, row, col) &
         bind(C, name='wxDataViewIndexListModel_RowValueChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     subroutine wxDataViewIndexListModel_Reset(pObject, newSize) &
         bind(C, name='wxDataViewIndexListModel_Reset')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: newSize
+      integer(c_int32_t), value :: newSize
     end subroutine
 
     subroutine wxDataViewIndexListModel_GetItem(pObject, row, result_) &
         bind(C, name='wxDataViewIndexListModel_GetItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
       type(c_ptr), value :: result_
     end subroutine
 
@@ -885,10 +885,10 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewIndexListModel_IsEnabledByRow(pObject, row, col) &
         bind(C, name='wxDataViewIndexListModel_IsEnabledByRow')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     ! wxDataViewListStore
@@ -973,9 +973,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewListStore_InsertColumn(pObject, pos, variant_type) &
         bind(C, name='wxDataViewListStore_InsertColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: variant_type
     end subroutine
 
@@ -997,18 +997,18 @@ module kwxffi_dataview
 
     subroutine wxDataViewListStore_InsertItem(pObject, row, values, data_) &
         bind(C, name='wxDataViewListStore_InsertItem')
-      import :: c_int, c_ptr, c_size_t
+      import :: c_int32_t, c_ptr, c_size_t
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
       type(c_ptr), value :: values
       integer(c_size_t), value :: data_
     end subroutine
 
     subroutine wxDataViewListStore_DeleteItem(pObject, pos) &
         bind(C, name='wxDataViewListStore_DeleteItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
     end subroutine
 
     subroutine wxDataViewListStore_DeleteAllItems(pObject) &
@@ -1046,20 +1046,20 @@ module kwxffi_dataview
 
     subroutine wxDataViewListStore_GetValueByRow(pObject, value_, row, col) &
         bind(C, name='wxDataViewListStore_GetValueByRow')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     integer(c_int) function wxDataViewListStore_SetValueByRow(pObject, value_, row, col) &
         bind(C, name='wxDataViewListStore_SetValueByRow')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     type(c_ptr) function wxDataViewListStore_Create(pObject) &
@@ -1070,18 +1070,18 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewListStore_IsEnabledByRow(pObject, row, col) &
         bind(C, name='wxDataViewListStore_IsEnabledByRow')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxDataViewListStore_GetAttrByRow(pObject, row, col, attr) &
         bind(C, name='wxDataViewListStore_GetAttrByRow')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
       type(c_ptr), value :: attr
     end function
 
@@ -1093,16 +1093,16 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewListStore_GetItem(pObject, row) &
         bind(C, name='wxDataViewListStore_GetItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end function
 
     subroutine wxDataViewListStore_Reset(pObject, new_size) &
         bind(C, name='wxDataViewListStore_Reset')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: new_size
+      integer(c_int32_t), value :: new_size
     end subroutine
 
     subroutine wxDataViewListStore_RowAppended(pObject) &
@@ -1113,23 +1113,23 @@ module kwxffi_dataview
 
     subroutine wxDataViewListStore_RowChanged(pObject, row) &
         bind(C, name='wxDataViewListStore_RowChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewListStore_RowDeleted(pObject, row) &
         bind(C, name='wxDataViewListStore_RowDeleted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewListStore_RowInserted(pObject, before) &
         bind(C, name='wxDataViewListStore_RowInserted')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: before
+      integer(c_int32_t), value :: before
     end subroutine
 
     subroutine wxDataViewListStore_RowPrepended(pObject) &
@@ -1140,10 +1140,10 @@ module kwxffi_dataview
 
     subroutine wxDataViewListStore_RowValueChanged(pObject, row, col) &
         bind(C, name='wxDataViewListStore_RowValueChanged')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     ! wxDataViewRenderer
@@ -1801,10 +1801,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewColumn_CreateWithRenderer(title, renderer, modelColumn, width, align, flags) &
         bind(C, name='wxDataViewColumn_CreateWithRenderer')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: title
       type(c_ptr), value :: renderer
-      integer(c_int), value :: modelColumn
+      integer(c_int32_t), value :: modelColumn
       integer(c_int), value :: width
       integer(c_int), value :: align
       integer(c_int), value :: flags
@@ -2043,6 +2043,34 @@ module kwxffi_dataview
       type(c_ptr), value :: pObject
     end function
 
+    ! kwxTreeListItemComparator
+
+    type(c_ptr) function kwxTreeListItemComparator_Create(pObject) &
+        bind(C, name='kwxTreeListItemComparator_Create')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine kwxTreeListItemComparator_Delete(pObject) &
+        bind(C, name='kwxTreeListItemComparator_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    subroutine kwxTreeListItemComparator_SetOnCompare(pObject, pFunction) &
+        bind(C, name='kwxTreeListItemComparator_SetOnCompare')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxTreeListItemComparator_SetCompareResult(pObject, result_) &
+        bind(C, name='kwxTreeListItemComparator_SetCompareResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: result_
+    end subroutine
+
     ! wxDataViewItemAttr
 
     type(c_ptr) function wxDataViewItemAttr_Create() &
@@ -2252,23 +2280,23 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_GetColumnAt(pObject, pos) &
         bind(C, name='wxDataViewCtrl_GetColumnAt')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
     end function
 
     integer(c_int) function wxDataViewCtrl_GetModelColumnIndex(pObject, model_column) &
         bind(C, name='wxDataViewCtrl_GetModelColumnIndex')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
     end function
 
     subroutine wxDataViewCtrl_OnColumnChange(pObject, idx) &
         bind(C, name='wxDataViewCtrl_OnColumnChange')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     subroutine wxDataViewCtrl_OnColumnResized(pObject) &
@@ -2279,9 +2307,9 @@ module kwxffi_dataview
 
     subroutine wxDataViewCtrl_OnColumnWidthChange(pObject, idx) &
         bind(C, name='wxDataViewCtrl_OnColumnWidthChange')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: idx
+      integer(c_int32_t), value :: idx
     end subroutine
 
     subroutine wxDataViewCtrl_OnColumnsCountChanged(pObject) &
@@ -2483,10 +2511,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendTextColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendTextColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2495,10 +2523,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendToggleColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendToggleColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2507,10 +2535,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendProgressColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendProgressColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2519,10 +2547,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendBitmapColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendBitmapColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2545,9 +2573,9 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewCtrl_InsertColumn(pObject, pos, col) &
         bind(C, name='wxDataViewCtrl_InsertColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: col
     end function
 
@@ -2559,9 +2587,9 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_GetColumn(pObject, pos) &
         bind(C, name='wxDataViewCtrl_GetColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
     end function
 
     integer(c_int) function wxDataViewCtrl_GetColumnPosition(pObject, column) &
@@ -2824,10 +2852,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendIconTextColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendIconTextColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2836,10 +2864,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_AppendDateColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_AppendDateColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2848,10 +2876,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependTextColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependTextColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2860,10 +2888,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependIconTextColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependIconTextColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2872,10 +2900,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependToggleColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependToggleColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2884,10 +2912,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependProgressColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependProgressColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2896,10 +2924,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependDateColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependDateColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2908,10 +2936,10 @@ module kwxffi_dataview
 
     type(c_ptr) function wxDataViewCtrl_PrependBitmapColumn(pObject, label, model_column, mode, width, align, flags) &
         bind(C, name='wxDataViewCtrl_PrependBitmapColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: label
-      integer(c_int), value :: model_column
+      integer(c_int32_t), value :: model_column
       integer(c_int), value :: mode
       integer(c_int), value :: width
       integer(c_int), value :: align
@@ -2938,9 +2966,9 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewListCtrl_InsertColumn(pObject, pos, column, variantType) &
         bind(C, name='wxDataViewListCtrl_InsertColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: column
       type(c_ptr), value :: variantType
     end function
@@ -3030,16 +3058,16 @@ module kwxffi_dataview
 
     subroutine wxDataViewListCtrl_SelectRow(pObject, row) &
         bind(C, name='wxDataViewListCtrl_SelectRow')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewListCtrl_UnselectRow(pObject, row) &
         bind(C, name='wxDataViewListCtrl_UnselectRow')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewListCtrl_AppendItem(pObject, values, data_) &
@@ -3060,18 +3088,18 @@ module kwxffi_dataview
 
     subroutine wxDataViewListCtrl_InsertItem(pObject, row, values, data_) &
         bind(C, name='wxDataViewListCtrl_InsertItem')
-      import :: c_int, c_ptr, c_size_t
+      import :: c_int32_t, c_ptr, c_size_t
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
       type(c_ptr), value :: values
       integer(c_size_t), value :: data_
     end subroutine
 
     subroutine wxDataViewListCtrl_DeleteItem(pObject, row) &
         bind(C, name='wxDataViewListCtrl_DeleteItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end subroutine
 
     subroutine wxDataViewListCtrl_DeleteAllItems(pObject) &
@@ -3082,54 +3110,54 @@ module kwxffi_dataview
 
     subroutine wxDataViewListCtrl_SetValue(pObject, value_, row, col) &
         bind(C, name='wxDataViewListCtrl_SetValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     subroutine wxDataViewListCtrl_GetValue(pObject, value_, row, col) &
         bind(C, name='wxDataViewListCtrl_GetValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     subroutine wxDataViewListCtrl_SetTextValue(pObject, value_, row, col) &
         bind(C, name='wxDataViewListCtrl_SetTextValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     type(c_ptr) function wxDataViewListCtrl_GetTextValue(pObject, row, col) &
         bind(C, name='wxDataViewListCtrl_GetTextValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     subroutine wxDataViewListCtrl_SetToggleValue(pObject, value_, row, col) &
         bind(C, name='wxDataViewListCtrl_SetToggleValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       integer(c_int), value :: value_
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end subroutine
 
     integer(c_int) function wxDataViewListCtrl_GetToggleValue(pObject, row, col) &
         bind(C, name='wxDataViewListCtrl_GetToggleValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: row
+      integer(c_int32_t), value :: col
     end function
 
     subroutine wxDataViewListCtrl_SetItemData(pObject, item, data_) &
@@ -3155,9 +3183,9 @@ module kwxffi_dataview
 
     integer(c_int) function wxDataViewListCtrl_IsRowSelected(pObject, row) &
         bind(C, name='wxDataViewListCtrl_IsRowSelected')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: row
+      integer(c_int32_t), value :: row
     end function
 
     ! wxDataViewTreeStore
@@ -3246,10 +3274,10 @@ module kwxffi_dataview
 
     subroutine wxDataViewTreeStore_GetNthChild(pObject, parent, pos, result_) &
         bind(C, name='wxDataViewTreeStore_GetNthChild')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: result_
     end subroutine
 
@@ -3535,10 +3563,10 @@ module kwxffi_dataview
 
     subroutine wxDataViewTreeCtrl_GetNthChild(pObject, parent, pos, result_) &
         bind(C, name='wxDataViewTreeCtrl_GetNthChild')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
-      integer(c_int), value :: pos
+      integer(c_int32_t), value :: pos
       type(c_ptr), value :: result_
     end subroutine
 
@@ -3862,9 +3890,9 @@ module kwxffi_dataview
 
     integer(c_int) function wxTreeListCtrl_DeleteColumn(pObject, col) &
         bind(C, name='wxTreeListCtrl_DeleteColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     subroutine wxTreeListCtrl_ClearColumns(pObject) &
@@ -3875,17 +3903,17 @@ module kwxffi_dataview
 
     subroutine wxTreeListCtrl_SetColumnWidth(pObject, col, width) &
         bind(C, name='wxTreeListCtrl_SetColumnWidth')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
       integer(c_int), value :: width
     end subroutine
 
     integer(c_int) function wxTreeListCtrl_GetColumnWidth(pObject, col) &
         bind(C, name='wxTreeListCtrl_GetColumnWidth')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     integer(c_int) function wxTreeListCtrl_WidthFor(pObject, text) &
@@ -3990,18 +4018,18 @@ module kwxffi_dataview
 
     type(c_ptr) function wxTreeListCtrl_GetItemText(pObject, item, col) &
         bind(C, name='wxTreeListCtrl_GetItemText')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
     end function
 
     subroutine wxTreeListCtrl_SetItemText(pObject, item, col, text) &
         bind(C, name='wxTreeListCtrl_SetItemText')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: item
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
       type(c_ptr), value :: text
     end subroutine
 
@@ -4012,6 +4040,20 @@ module kwxffi_dataview
       type(c_ptr), value :: item
       integer(c_int), value :: closed
       integer(c_int), value :: opened
+    end subroutine
+
+    subroutine wxTreeListCtrl_SetImageList(pObject, imageList) &
+        bind(C, name='wxTreeListCtrl_SetImageList')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: imageList
+    end subroutine
+
+    subroutine wxTreeListCtrl_AssignImageList(pObject, imageList) &
+        bind(C, name='wxTreeListCtrl_AssignImageList')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: imageList
     end subroutine
 
     subroutine wxTreeListCtrl_Expand(pObject, item) &
@@ -4041,6 +4083,13 @@ module kwxffi_dataview
       type(c_ptr), value :: pObject
       type(c_ptr), value :: result_
     end subroutine
+
+    integer(c_int) function wxTreeListCtrl_GetSelections(pObject, selections) &
+        bind(C, name='wxTreeListCtrl_GetSelections')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: selections
+    end function
 
     subroutine wxTreeListCtrl_Select(pObject, item) &
         bind(C, name='wxTreeListCtrl_Select')
@@ -4129,9 +4178,9 @@ module kwxffi_dataview
 
     subroutine wxTreeListCtrl_SetSortColumn(pObject, col, ascendingOrder) &
         bind(C, name='wxTreeListCtrl_SetSortColumn')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: col
+      integer(c_int32_t), value :: col
       integer(c_int), value :: ascendingOrder
     end subroutine
 
@@ -4387,6 +4436,33 @@ module kwxffi_dataview
         bind(C, name='wxTreeListItem_Unset')
       import :: c_ptr
       type(c_ptr), value :: pObject
+    end subroutine
+
+    ! wxTreeListItems
+
+    type(c_ptr) function wxTreeListItems_Create() &
+        bind(C, name='wxTreeListItems_Create')
+      import :: c_ptr
+    end function
+
+    subroutine wxTreeListItems_Delete(pObject) &
+        bind(C, name='wxTreeListItems_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
+    integer(c_int) function wxTreeListItems_GetCount(pObject) &
+        bind(C, name='wxTreeListItems_GetCount')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+    end function
+
+    subroutine wxTreeListItems_Item(pObject, index, item) &
+        bind(C, name='wxTreeListItems_Item')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: index
+      type(c_ptr), value :: item
     end subroutine
 
     ! wxTreeListEvent

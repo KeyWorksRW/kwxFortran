@@ -3,14 +3,23 @@ module wx_child_focus_event
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxchildfocusevent_from_ptr, wxchildfocusevent_t,  &
         wxevent_from_ptr, wxevent_t, wxwindow_from_ptr, wxwindow_t
-    use kwxffi_core, only: wxChildFocusEvent_Clone, wxChildFocusEvent_GetWindow
+    use kwxffi_core, only: wxChildFocusEvent_Clone, wxChildFocusEvent_CreateDefault,  &
+        wxChildFocusEvent_GetWindow
     implicit none
     private
 
+    public :: wx_child_focus_event_create_default
     public :: wx_child_focus_event_get_window
     public :: wx_child_focus_event_clone
 
 contains
+
+    function wx_child_focus_event_create_default(win) result(result_object)
+        class(wxwindow_t), intent(in) :: win
+        type(wxchildfocusevent_t) :: result_object
+        result_object%ptr = wxChildFocusEvent_CreateDefault(win%ptr)
+        result_object%owned = .true.
+    end function wx_child_focus_event_create_default
 
     function wx_child_focus_event_get_window(self) result(result_object)
         class(wxchildfocusevent_t), intent(in) :: self

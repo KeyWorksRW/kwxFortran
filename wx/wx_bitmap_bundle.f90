@@ -4,6 +4,7 @@ module wx_bitmap_bundle
     use kwx_types_controls, only: wxsize_from_ptr, wxsize_t
     use kwx_types_gdi, only: wxbitmap_from_ptr, wxbitmap_t, wxbitmapbundle_from_ptr,  &
         wxbitmapbundle_t, wxbitmapbundleimpl_from_ptr, wxbitmapbundleimpl_t,  &
+        wxbitmapbundleimplcallbacks_from_ptr, wxbitmapbundleimplcallbacks_t,  &
         wxbitmapvector_from_ptr, wxbitmapvector_t, wxicon_from_ptr, wxicon_t
     use kwxffi_gdi, only: wxBitmapBundle_Clear, wxBitmapBundle_CreateDefault,  &
         wxBitmapBundle_CreateFromBase64, wxBitmapBundle_CreateFromData,  &
@@ -198,11 +199,11 @@ contains
         result_object = wxbitmapbundle_from_ptr(wxBitmapBundle_MakeDisabled(self%ptr), .true.)
     end function wx_bitmap_bundle_make_disabled
 
-    function wx_bitmap_bundle_from_impl_factory(callbacks_2, userdata) result(result_object)
-        type(c_ptr), intent(in), value :: callbacks_2
+    function wx_bitmap_bundle_from_impl_factory(callbacks, userdata) result(result_object)
+        class(wxbitmapbundleimplcallbacks_t), intent(in) :: callbacks
         type(c_ptr), intent(in), value :: userdata
         type(wxbitmapbundle_t) :: result_object
-        result_object = wxbitmapbundle_from_ptr(wxBitmapBundle_FromImplFactory(callbacks_2, userdata), .false.)
+        result_object = wxbitmapbundle_from_ptr(wxBitmapBundle_FromImplFactory(callbacks%ptr, userdata), .false.)
     end function wx_bitmap_bundle_from_impl_factory
 
 end module wx_bitmap_bundle

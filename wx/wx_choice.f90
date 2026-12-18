@@ -228,21 +228,21 @@ contains
 
     subroutine wx_choice_set_client_object(self, n, clientdata)
         class(wxchoice_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         class(wxclientdata_t), intent(in) :: clientdata
         call wxItemContainer_SetClientObject(self%ptr, n, clientdata%ptr)
     end subroutine wx_choice_set_client_object
 
     function wx_choice_get_client_object(self, n) result(result_object)
         class(wxchoice_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_GetClientObject(self%ptr, n), .false.)
     end function wx_choice_get_client_object
 
     function wx_choice_detach_client_object(self, n) result(result_object)
         class(wxchoice_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_DetachClientObject(self%ptr, n), .false.)
     end function wx_choice_detach_client_object
@@ -342,7 +342,7 @@ contains
     function wx_choice_insert(self, item, pos) result(result_value)
         class(wxchoice_t), intent(in) :: self
         character(len=*), intent(in) :: item
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(c_ptr) :: item_ptr
         integer(c_int) :: result_value
         item_ptr = to_wxstring(item)
@@ -354,7 +354,7 @@ contains
         class(wxchoice_t), intent(in) :: self
         integer(c_int), intent(in) :: count
         type(c_ptr), intent(in), value :: items
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer(c_int) :: result_value
         result_value = wxItemContainer_InsertItems(self%ptr, count, items, pos)
     end function wx_choice_insert_items
@@ -362,7 +362,7 @@ contains
     subroutine wx_choice_insert_strings(self, arg, pos)
         class(wxchoice_t), intent(in) :: self
         character(len=*), intent(in) :: arg(:)
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer :: arg_count, arg_index, arg_maxlen
         character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
         type(c_ptr), allocatable, target :: arg_ptrs(:)
@@ -411,14 +411,14 @@ contains
 
     subroutine wx_choice_set_client_data(self, n, clientdata)
         class(wxchoice_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr), intent(in), value :: clientdata
         call wxItemContainer_SetClientData(self%ptr, n, clientdata)
     end subroutine wx_choice_set_client_data
 
     function wx_choice_get_client_data(self, n) result(result_value)
         class(wxchoice_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_value
         result_value = wxItemContainer_GetClientData(self%ptr, n)
     end function wx_choice_get_client_data

@@ -211,13 +211,14 @@ contains
         call wxString_Delete(file_ptr)
     end function wx_html_help_controller_initialize
 
-    function wx_html_help_controller_keyword_search(self, keyword) result(result_value)
+    function wx_html_help_controller_keyword_search(self, keyword, mode) result(result_value)
         class(wxhtmlhelpcontroller_t), intent(in) :: self
         character(len=*), intent(in) :: keyword
+        integer(c_int), intent(in) :: mode
         type(c_ptr) :: keyword_ptr
         logical :: result_value
         keyword_ptr = to_wxstring(keyword)
-        result_value = (wxHtmlHelpController_KeywordSearch(self%ptr, keyword_ptr) /= 0)
+        result_value = (wxHtmlHelpController_KeywordSearch(self%ptr, keyword_ptr, mode) /= 0)
         call wxString_Delete(keyword_ptr)
     end function wx_html_help_controller_keyword_search
 

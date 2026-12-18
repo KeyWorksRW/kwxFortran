@@ -3,8 +3,8 @@ module kwx_dialog
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxdialog_from_ptr, kwxdialog_t, wxwindow_from_ptr, wxwindow_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_window, only: kwxDialog_Create, kwxDialog_SetOnTransferDataFromWindow,  &
-        kwxDialog_SetOnTransferDataToWindow
+    use kwxffi_window, only: kwxDialog_Create, kwxDialog_SetHookResult,  &
+        kwxDialog_SetOnTransferDataFromWindow, kwxDialog_SetOnTransferDataToWindow
     use wx_string, only: to_wxstring
     implicit none
     private
@@ -12,6 +12,7 @@ module kwx_dialog
     public :: kwx_dialog_create
     public :: kwx_dialog_set_on_transfer_data_from_window
     public :: kwx_dialog_set_on_transfer_data_to_window
+    public :: kwx_dialog_set_hook_result
 
 contains
 
@@ -44,5 +45,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxDialog_SetOnTransferDataToWindow(self%ptr, pfunction)
     end subroutine kwx_dialog_set_on_transfer_data_to_window
+
+    subroutine kwx_dialog_set_hook_result(self, result)
+        class(kwxdialog_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxDialog_SetHookResult(self%ptr, result)
+    end subroutine kwx_dialog_set_hook_result
 
 end module kwx_dialog

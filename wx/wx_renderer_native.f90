@@ -9,11 +9,11 @@ module wx_renderer_native
     use kwxffi_gdi, only: wxRendererNative_Delete, wxRendererNative_DrawCheckBox,  &
         wxRendererNative_DrawCheckMark, wxRendererNative_DrawChoice,  &
         wxRendererNative_DrawCollapseButton, wxRendererNative_DrawGauge,  &
-        wxRendererNative_DrawHeaderButton, wxRendererNative_DrawItemSelectionRect,  &
-        wxRendererNative_DrawItemText, wxRendererNative_DrawRadioBitmap,  &
-        wxRendererNative_DrawTextCtrl, wxRendererNative_DrawTitleBarBitmap,  &
-        wxRendererNative_DrawTreeItemButton, wxRendererNative_Get,  &
-        wxRendererNative_GetCheckBoxSize, wxRendererNative_GetCheckMarkSize,  &
+        wxRendererNative_DrawHeaderButton, wxRendererNative_DrawHeaderButtonContents,  &
+        wxRendererNative_DrawItemSelectionRect, wxRendererNative_DrawItemText,  &
+        wxRendererNative_DrawRadioBitmap, wxRendererNative_DrawTextCtrl,  &
+        wxRendererNative_DrawTitleBarBitmap, wxRendererNative_DrawTreeItemButton,  &
+        wxRendererNative_Get, wxRendererNative_GetCheckBoxSize, wxRendererNative_GetCheckMarkSize,  &
         wxRendererNative_GetCollapseButtonSize, wxRendererNative_GetDefault,  &
         wxRendererNative_GetExpanderSize, wxRendererNative_GetGeneric,  &
         wxRendererNative_GetHeaderButtonHeight, wxRendererNative_GetVersion, wxRendererNative_Load,  &
@@ -27,6 +27,7 @@ module wx_renderer_native
     public :: wx_renderer_native_set_on_draw_header_button
     public :: wx_renderer_native_set_on_get_version
     public :: wx_renderer_native_draw_header_button
+    public :: wx_renderer_native_draw_header_button_contents
     public :: wx_renderer_native_get_header_button_height
     public :: wx_renderer_native_draw_tree_item_button
     public :: wx_renderer_native_draw_check_box
@@ -79,6 +80,21 @@ contains
         integer(c_int) :: result_value
         result_value = wxRendererNative_DrawHeaderButton(self%ptr, win%ptr, dc%ptr, left, top, width, height, flags, sortarrow, params%ptr)
     end function wx_renderer_native_draw_header_button
+
+    function wx_renderer_native_draw_header_button_contents(self, win, dc, left, top, width, height, flags, sortarrow, params) result(result_value)
+        class(wxrenderernative_t), intent(in) :: self
+        class(wxwindow_t), intent(in) :: win
+        class(wxdc_t), intent(in) :: dc
+        integer(c_int), intent(in) :: left
+        integer(c_int), intent(in) :: top
+        integer(c_int), intent(in) :: width
+        integer(c_int), intent(in) :: height
+        integer(c_int), intent(in) :: flags
+        integer(c_int), intent(in) :: sortarrow
+        class(wxheaderbuttonparams_t), intent(in) :: params
+        integer(c_int) :: result_value
+        result_value = wxRendererNative_DrawHeaderButtonContents(self%ptr, win%ptr, dc%ptr, left, top, width, height, flags, sortarrow, params%ptr)
+    end function wx_renderer_native_draw_header_button_contents
 
     function wx_renderer_native_get_header_button_height(self, win) result(result_value)
         class(wxrenderernative_t), intent(in) :: self

@@ -19,10 +19,10 @@ module wx_menu
         wxMenu_InsertSeparator, wxMenu_InsertSub, wxMenu_IsAttached, wxMenu_IsChecked,  &
         wxMenu_IsEnabled, wxMenu_IsUnlinked, wxMenu_LockAccels, wxMenu_New, wxMenu_Prepend,  &
         wxMenu_PrependCheckItem, wxMenu_PrependItem, wxMenu_PrependRadioItem,  &
-        wxMenu_PrependSeparator, wxMenu_PrependSub, wxMenu_RemoveById, wxMenu_RemoveByItem,  &
-        wxMenu_RemoveItem, wxMenu_ResetMaxAccelWidth, wxMenu_SendEvent, wxMenu_SetClientData,  &
-        wxMenu_SetEventHandler, wxMenu_SetHelpString, wxMenu_SetInvokingWindow, wxMenu_SetLabel,  &
-        wxMenu_SetParent, wxMenu_SetTitle, wxMenu_UpdateUI
+        wxMenu_PrependSeparator, wxMenu_PrependSub, wxMenu_RemoveByItem, wxMenu_RemoveItem,  &
+        wxMenu_ResetMaxAccelWidth, wxMenu_SendEvent, wxMenu_SetClientData, wxMenu_SetEventHandler,  &
+        wxMenu_SetHelpString, wxMenu_SetInvokingWindow, wxMenu_SetLabel, wxMenu_SetParent,  &
+        wxMenu_SetTitle, wxMenu_UpdateUI
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
     private
@@ -80,7 +80,6 @@ module wx_menu
     public :: wx_menu_prepend
     public :: wx_menu_prepend_item
     public :: wx_menu_prepend_sub
-    public :: wx_menu_remove_by_id
     public :: wx_menu_remove_by_item
     public :: wx_menu_set_client_data
     public :: wx_menu_set_event_handler
@@ -520,13 +519,6 @@ contains
         call wxString_Delete(text_ptr)
         call wxString_Delete(help_ptr)
     end subroutine wx_menu_prepend_sub
-
-    subroutine wx_menu_remove_by_id(self, id, item)
-        class(wxmenu_t), intent(in) :: self
-        integer(c_int), intent(in) :: id
-        class(wxmenuitem_t), intent(in) :: item
-        call wxMenu_RemoveById(self%ptr, id, item%ptr)
-    end subroutine wx_menu_remove_by_id
 
     subroutine wx_menu_remove_by_item(self, item)
         class(wxmenu_t), intent(in) :: self

@@ -80,8 +80,8 @@ contains
 
     subroutine wx_rich_tool_tip_set_timeout(self, milliseconds, show_delay)
         class(wxrichtooltip_t), intent(in) :: self
-        integer(c_int), intent(in) :: milliseconds
-        integer(c_int), intent(in) :: show_delay
+        integer(c_int32_t), intent(in) :: milliseconds
+        integer(c_int32_t), intent(in) :: show_delay
         call wxRichToolTip_SetTimeout(self%ptr, milliseconds, show_delay)
     end subroutine wx_rich_tool_tip_set_timeout
 

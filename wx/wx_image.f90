@@ -197,7 +197,7 @@ contains
         class(wximage_t), intent(in) :: self
         integer(c_int), intent(in) :: x
         integer(c_int), intent(in) :: y
-        integer(c_int) :: result_value
+        integer(c_int8_t) :: result_value
         result_value = wxImage_GetAlpha(self%ptr, x, y)
     end function wx_image_get_alpha
 

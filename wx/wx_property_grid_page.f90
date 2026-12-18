@@ -316,7 +316,7 @@ contains
 
     function wx_property_grid_page_get_column_width(self, column) result(result_value)
         class(wxpropertygridpage_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridPage_GetColumnWidth(self%ptr, column)
     end function wx_property_grid_page_get_column_width
@@ -903,7 +903,7 @@ contains
 
     function wx_property_grid_page_set_column_proportion(self, column, proportion) result(result_value)
         class(wxpropertygridpage_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int), intent(in) :: proportion
         logical :: result_value
         result_value = (wxPropertyGridInterface_SetColumnProportion(self%ptr, column, proportion) /= 0)
@@ -911,7 +911,7 @@ contains
 
     function wx_property_grid_page_get_column_proportion(self, column) result(result_value)
         class(wxpropertygridpage_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridInterface_GetColumnProportion(self%ptr, column)
     end function wx_property_grid_page_get_column_proportion

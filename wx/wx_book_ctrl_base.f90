@@ -125,7 +125,7 @@ contains
 
     subroutine wx_book_ctrl_base_set_internal_border(self, border)
         class(wxbookctrlbase_t), intent(in) :: self
-        integer(c_int), intent(in) :: border
+        integer(c_int32_t), intent(in) :: border
         call wxBookCtrlBase_SetInternalBorder(self%ptr, border)
     end subroutine wx_book_ctrl_base_set_internal_border
 

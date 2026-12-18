@@ -194,6 +194,12 @@ module kwxffi_grid
       type(c_ptr), value :: other
     end function
 
+    subroutine wxGridBlockCoords_Delete(pObject) &
+        bind(C, name='wxGridBlockCoords_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxGridCellCoords
 
     type(c_ptr) function wxGridCellCoords_CreateDefault() &
@@ -255,6 +261,13 @@ module kwxffi_grid
     end subroutine
 
     ! wxGridSizesInfo
+
+    type(c_ptr) function wxGridSizesInfo_Create(defSize, allSizes) &
+        bind(C, name='wxGridSizesInfo_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: defSize
+      type(c_ptr), value :: allSizes
+    end function
 
     type(c_ptr) function wxGridSizesInfo_CreateDefault() &
         bind(C, name='wxGridSizesInfo_CreateDefault')
@@ -2561,12 +2574,10 @@ module kwxffi_grid
       type(c_ptr), value :: pObject
     end subroutine
 
-    subroutine wxGrid_DrawAllGridLines(pObject, dc, reg) &
+    subroutine wxGrid_DrawAllGridLines(pObject) &
         bind(C, name='wxGrid_DrawAllGridLines')
       import :: c_ptr
       type(c_ptr), value :: pObject
-      type(c_ptr), value :: dc
-      type(c_ptr), value :: reg
     end subroutine
 
     subroutine wxGrid_DrawCell(pObject, dc, row, col) &
@@ -2610,11 +2621,12 @@ module kwxffi_grid
       type(c_ptr), value :: dc
     end subroutine
 
-    subroutine wxGrid_DrawGridSpace(pObject, dc) &
+    subroutine wxGrid_DrawGridSpace(pObject, dc, gridWindow) &
         bind(C, name='wxGrid_DrawGridSpace')
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: dc
+      type(c_ptr), value :: gridWindow
     end subroutine
 
     subroutine wxGrid_DrawRowLabel(pObject, dc, row) &
@@ -4512,17 +4524,17 @@ module kwxffi_grid
 
     integer(c_int) function wxPropertyGridPageState_GetColumnWidth(pObject, column) &
         bind(C, name='wxPropertyGridPageState_GetColumnWidth')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     integer(c_int) function wxPropertyGridPageState_GetColumnFullWidth(pObject, property, column) &
         bind(C, name='wxPropertyGridPageState_GetColumnFullWidth')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: property
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     integer(c_int) function wxPropertyGridPageState_GetVirtualWidth(pObject) &
@@ -5081,17 +5093,17 @@ module kwxffi_grid
 
     integer(c_int) function wxPropertyGridInterface_SetColumnProportion(pObject, column, proportion) &
         bind(C, name='wxPropertyGridInterface_SetColumnProportion')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
       integer(c_int), value :: proportion
     end function
 
     integer(c_int) function wxPropertyGridInterface_GetColumnProportion(pObject, column) &
         bind(C, name='wxPropertyGridInterface_GetColumnProportion')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     type(c_ptr) function wxPropertyGridInterface_SaveEditableState(pObject, included_states) &
@@ -5668,9 +5680,9 @@ module kwxffi_grid
 
     integer(c_int) function wxPropertyGrid_GetSplitterPosition(pObject, splitter_index) &
         bind(C, name='wxPropertyGrid_GetSplitterPosition')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: splitter_index
+      integer(c_int32_t), value :: splitter_index
     end function
 
     subroutine wxPropertyGrid_SetSplitterLeft(pObject, private_children_too) &
@@ -5715,9 +5727,9 @@ module kwxffi_grid
 
     subroutine wxPropertyGrid_MakeColumnEditable(pObject, column, editable) &
         bind(C, name='wxPropertyGrid_MakeColumnEditable')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
       integer(c_int), value :: editable
     end subroutine
 
@@ -5773,9 +5785,9 @@ module kwxffi_grid
 
     subroutine wxPropertyGrid_BeginLabelEdit(pObject, column) &
         bind(C, name='wxPropertyGrid_BeginLabelEdit')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end subroutine
 
     subroutine wxPropertyGrid_EndLabelEdit(pObject, commit) &
@@ -5910,9 +5922,9 @@ module kwxffi_grid
 
     type(c_ptr) function wxPropertyGrid_GetCommonValueLabel(pObject, index) &
         bind(C, name='wxPropertyGrid_GetCommonValueLabel')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     type(c_ptr) function wxPropertyGrid_GetItemAtY(pObject, y) &
@@ -6139,9 +6151,9 @@ module kwxffi_grid
 
     integer(c_int) function wxPropertyGridPage_GetColumnWidth(pObject, column) &
         bind(C, name='wxPropertyGridPage_GetColumnWidth')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end function
 
     type(c_ptr) function wxPropertyGridPage_GetGrid(pObject) &
@@ -6392,9 +6404,9 @@ module kwxffi_grid
 
     type(c_ptr) function wxPropertyGridManager_GetPage(pObject, index) &
         bind(C, name='wxPropertyGridManager_GetPage')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     integer(c_int) function wxPropertyGridManager_GetPageByName(pObject, name) &
@@ -6571,9 +6583,9 @@ module kwxffi_grid
 
     subroutine wxPropertyGridEvent_SetColumn(pObject, column) &
         bind(C, name='wxPropertyGridEvent_SetColumn')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: column
+      integer(c_int32_t), value :: column
     end subroutine
 
     integer(c_int) function wxPropertyGridEvent_WasVetoed(pObject) &
@@ -6811,6 +6823,13 @@ module kwxffi_grid
       integer(c_int), value :: val2
     end function
 
+    subroutine kwxGridTable_SetHookResult(pObject, result_) &
+        bind(C, name='kwxGridTable_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     subroutine kwxGridTable_SetOnGetTypeName(pObject, pFunction) &
         bind(C, name='kwxGridTable_SetOnGetTypeName')
       import :: c_ptr
@@ -7007,6 +7026,13 @@ module kwxffi_grid
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxGridTableBase_SetHookResult(pObject, result_) &
+        bind(C, name='kwxGridTableBase_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     ! wxGridCellChoiceEditor

@@ -4,7 +4,8 @@ module wx_help_controller
     use kwx_types_controls, only: wxhelpcontroller_from_ptr, wxhelpcontroller_t, wxwindow_from_ptr,  &
         wxwindow_t
     use kwxffi_string, only: wxString_Delete
-    use kwxffi_window, only: wxHelpController_DisplayBlock, wxHelpController_DisplayContents,  &
+    use kwxffi_window, only: wxHelpController_Create, wxHelpController_CreateDefault,  &
+        wxHelpController_Delete, wxHelpController_DisplayBlock, wxHelpController_DisplayContents,  &
         wxHelpController_DisplaySection, wxHelpController_DisplaySectionName,  &
         wxHelpController_GetParentWindow, wxHelpController_Initialize,  &
         wxHelpController_KeywordSearch, wxHelpController_LoadFile, wxHelpController_Quit,  &
@@ -13,6 +14,9 @@ module wx_help_controller
     implicit none
     private
 
+    public :: wx_help_controller_create
+    public :: wx_help_controller_create_default
+    public :: wx_help_controller_delete
     public :: wx_help_controller_initialize
     public :: wx_help_controller_load_file
     public :: wx_help_controller_display_contents
@@ -25,6 +29,28 @@ module wx_help_controller
     public :: wx_help_controller_set_parent_window
 
 contains
+
+    function wx_help_controller_create(parentwindow) result(result_object)
+        class(wxwindow_t), intent(in) :: parentwindow
+        type(wxhelpcontroller_t) :: result_object
+        result_object%ptr = wxHelpController_Create(parentwindow%ptr)
+        result_object%owned = .true.
+    end function wx_help_controller_create
+
+    function wx_help_controller_create_default() result(result_object)
+        type(wxhelpcontroller_t) :: result_object
+        result_object%ptr = wxHelpController_CreateDefault()
+        result_object%owned = .true.
+    end function wx_help_controller_create_default
+
+    subroutine wx_help_controller_delete(self)
+        class(wxhelpcontroller_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxHelpController_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_help_controller_delete
 
     function wx_help_controller_initialize(self, file) result(result_value)
         class(wxhelpcontroller_t), intent(in) :: self

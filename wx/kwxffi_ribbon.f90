@@ -7,6 +7,11 @@ module kwxffi_ribbon
 
     ! wxRibbonAUIArtProvider
 
+    type(c_ptr) function wxRibbonAUIArtProvider_CreateDefault() &
+        bind(C, name='wxRibbonAUIArtProvider_CreateDefault')
+      import :: c_ptr
+    end function
+
     type(c_ptr) function wxRibbonAUIArtProvider_Clone(pObject) &
         bind(C, name='wxRibbonAUIArtProvider_Clone')
       import :: c_ptr
@@ -289,6 +294,12 @@ module kwxffi_ribbon
     end subroutine
 
     ! wxRibbonMSWArtProvider
+
+    type(c_ptr) function wxRibbonMSWArtProvider_CreateDefault(set_colour_scheme) &
+        bind(C, name='wxRibbonMSWArtProvider_CreateDefault')
+      import :: c_int, c_ptr
+      integer(c_int), value :: set_colour_scheme
+    end function
 
     type(c_ptr) function wxRibbonMSWArtProvider_Clone(pObject) &
         bind(C, name='wxRibbonMSWArtProvider_Clone')
@@ -770,6 +781,11 @@ module kwxffi_ribbon
 
     ! wxRibbonMSWFlatArtProvider
 
+    type(c_ptr) function wxRibbonMSWFlatArtProvider_CreateDefault() &
+        bind(C, name='wxRibbonMSWFlatArtProvider_CreateDefault')
+      import :: c_ptr
+    end function
+
     type(c_ptr) function wxRibbonMSWFlatArtProvider_Clone(pObject) &
         bind(C, name='wxRibbonMSWFlatArtProvider_Clone')
       import :: c_ptr
@@ -969,6 +985,20 @@ module kwxffi_ribbon
       type(c_ptr), value :: page
     end subroutine
 
+    type(c_ptr) function wxRibbonBarEvent_Create(command_type, win_id, page) &
+        bind(C, name='wxRibbonBarEvent_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: command_type
+      integer(c_int), value :: win_id
+      type(c_ptr), value :: page
+    end function
+
+    subroutine wxRibbonBarEvent_Delete(pObject) &
+        bind(C, name='wxRibbonBarEvent_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxRibbonButtonBarEvent
 
     type(c_ptr) function wxRibbonButtonBarEvent_GetBar(pObject) &
@@ -1004,6 +1034,21 @@ module kwxffi_ribbon
       type(c_ptr), value :: button
     end subroutine
 
+    type(c_ptr) function wxRibbonButtonBarEvent_Create(command_type, win_id, bar, button) &
+        bind(C, name='wxRibbonButtonBarEvent_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: command_type
+      integer(c_int), value :: win_id
+      type(c_ptr), value :: bar
+      type(c_ptr), value :: button
+    end function
+
+    subroutine wxRibbonButtonBarEvent_Delete(pObject) &
+        bind(C, name='wxRibbonButtonBarEvent_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxRibbonGalleryEvent
 
     type(c_ptr) function wxRibbonGalleryEvent_GetGallery(pObject) &
@@ -1032,6 +1077,21 @@ module kwxffi_ribbon
       type(c_ptr), value :: item
     end subroutine
 
+    type(c_ptr) function wxRibbonGalleryEvent_Create(command_type, win_id, gallery, item) &
+        bind(C, name='wxRibbonGalleryEvent_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: command_type
+      integer(c_int), value :: win_id
+      type(c_ptr), value :: gallery
+      type(c_ptr), value :: item
+    end function
+
+    subroutine wxRibbonGalleryEvent_Delete(pObject) &
+        bind(C, name='wxRibbonGalleryEvent_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
+
     ! wxRibbonPanelEvent
 
     type(c_ptr) function wxRibbonPanelEvent_GetPanel(pObject) &
@@ -1045,6 +1105,20 @@ module kwxffi_ribbon
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: panel
+    end subroutine
+
+    type(c_ptr) function wxRibbonPanelEvent_Create(command_type, win_id, panel) &
+        bind(C, name='wxRibbonPanelEvent_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: command_type
+      integer(c_int), value :: win_id
+      type(c_ptr), value :: panel
+    end function
+
+    subroutine wxRibbonPanelEvent_Delete(pObject) &
+        bind(C, name='wxRibbonPanelEvent_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
     end subroutine
 
     ! wxRibbonToolBarEvent
@@ -1067,6 +1141,20 @@ module kwxffi_ribbon
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: bar
+    end subroutine
+
+    type(c_ptr) function wxRibbonToolBarEvent_Create(command_type, win_id, bar) &
+        bind(C, name='wxRibbonToolBarEvent_Create')
+      import :: c_int, c_ptr
+      integer(c_int), value :: command_type
+      integer(c_int), value :: win_id
+      type(c_ptr), value :: bar
+    end function
+
+    subroutine wxRibbonToolBarEvent_Delete(pObject) &
+        bind(C, name='wxRibbonToolBarEvent_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
     end subroutine
 
     ! wxRibbonArtProvider
@@ -1990,6 +2078,30 @@ module kwxffi_ribbon
       integer(c_int), value :: dropdown
     end subroutine
 
+    type(c_ptr) function wxRibbonGallery_AppendWithLabel(self, bitmap, id, label) &
+        bind(C, name='wxRibbonGallery_AppendWithLabel')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: self
+      type(c_ptr), value :: bitmap
+      integer(c_int), value :: id
+      type(c_ptr), value :: label
+    end function
+
+    type(c_ptr) function wxRibbonGallery_GetItemLabel(self, item) &
+        bind(C, name='wxRibbonGallery_GetItemLabel')
+      import :: c_ptr
+      type(c_ptr), value :: self
+      type(c_ptr), value :: item
+    end function
+
+    subroutine wxRibbonGallery_SetItemLabel(self, item, label) &
+        bind(C, name='wxRibbonGallery_SetItemLabel')
+      import :: c_ptr
+      type(c_ptr), value :: self
+      type(c_ptr), value :: item
+      type(c_ptr), value :: label
+    end subroutine
+
     type(c_ptr) function wxRibbonGallery_Create(parent, id, x, y, width, height, style) &
         bind(C, name='wxRibbonGallery_Create')
       import :: c_int, c_ptr
@@ -2061,9 +2173,9 @@ module kwxffi_ribbon
 
     type(c_ptr) function wxRibbonGallery_GetItem(self, index) &
         bind(C, name='wxRibbonGallery_GetItem')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: self
-      integer(c_int), value :: index
+      integer(c_int32_t), value :: index
     end function
 
     subroutine wxRibbonGallery_SetSelection(self, item) &

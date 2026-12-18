@@ -2,9 +2,11 @@
 module kwx_validator
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxvalidator_from_ptr, kwxvalidator_t
-    use kwxffi_window, only: kwxValidator_Create, kwxValidator_Delete, kwxValidator_SetOnClone,  &
-        kwxValidator_SetOnTransferFromWindow, kwxValidator_SetOnTransferToWindow,  &
-        kwxValidator_SetOnValidate
+    use kwxffi_window, only: kwxValidator_Create, kwxValidator_Delete, kwxValidator_SetCloneResult,  &
+        kwxValidator_SetOnClone, kwxValidator_SetOnTransferFromWindow,  &
+        kwxValidator_SetOnTransferToWindow, kwxValidator_SetOnValidate,  &
+        kwxValidator_SetTransferFromWindowResult, kwxValidator_SetTransferToWindowResult,  &
+        kwxValidator_SetValidateResult
     implicit none
     private
 
@@ -14,6 +16,10 @@ module kwx_validator
     public :: kwx_validator_set_on_validate
     public :: kwx_validator_set_on_transfer_from_window
     public :: kwx_validator_set_on_transfer_to_window
+    public :: kwx_validator_set_clone_result
+    public :: kwx_validator_set_validate_result
+    public :: kwx_validator_set_transfer_from_window_result
+    public :: kwx_validator_set_transfer_to_window_result
 
 contains
 
@@ -55,5 +61,29 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxValidator_SetOnTransferToWindow(self%ptr, pfunction)
     end subroutine kwx_validator_set_on_transfer_to_window
+
+    subroutine kwx_validator_set_clone_result(self, object)
+        class(kwxvalidator_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: object
+        call kwxValidator_SetCloneResult(self%ptr, object)
+    end subroutine kwx_validator_set_clone_result
+
+    subroutine kwx_validator_set_validate_result(self, result)
+        class(kwxvalidator_t), intent(in) :: self
+        logical, intent(in) :: result
+        call kwxValidator_SetValidateResult(self%ptr, merge(1_c_int, 0_c_int, result))
+    end subroutine kwx_validator_set_validate_result
+
+    subroutine kwx_validator_set_transfer_from_window_result(self, result)
+        class(kwxvalidator_t), intent(in) :: self
+        logical, intent(in) :: result
+        call kwxValidator_SetTransferFromWindowResult(self%ptr, merge(1_c_int, 0_c_int, result))
+    end subroutine kwx_validator_set_transfer_from_window_result
+
+    subroutine kwx_validator_set_transfer_to_window_result(self, result)
+        class(kwxvalidator_t), intent(in) :: self
+        logical, intent(in) :: result
+        call kwxValidator_SetTransferToWindowResult(self%ptr, merge(1_c_int, 0_c_int, result))
+    end subroutine kwx_validator_set_transfer_to_window_result
 
 end module kwx_validator

@@ -76,21 +76,21 @@ contains
 
     subroutine wx_control_with_items_set_client_object(self, n, clientdata)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         class(wxclientdata_t), intent(in) :: clientdata
         call wxItemContainer_SetClientObject(self%ptr, n, clientdata%ptr)
     end subroutine wx_control_with_items_set_client_object
 
     function wx_control_with_items_get_client_object(self, n) result(result_object)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_GetClientObject(self%ptr, n), .false.)
     end function wx_control_with_items_get_client_object
 
     function wx_control_with_items_detach_client_object(self, n) result(result_object)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(wxclientdata_t) :: result_object
         result_object = wxclientdata_from_ptr(wxItemContainer_DetachClientObject(self%ptr, n), .false.)
     end function wx_control_with_items_detach_client_object
@@ -133,7 +133,7 @@ contains
 
     function wx_control_with_items_get_string(self, n) result(result_text)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxItemContainer_GetString(self%ptr, n)
@@ -143,7 +143,7 @@ contains
 
     subroutine wx_control_with_items_set_string(self, n, s)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         character(len=*), intent(in) :: s
         type(c_ptr) :: s_ptr
         s_ptr = to_wxstring(s)
@@ -238,7 +238,7 @@ contains
     function wx_control_with_items_insert(self, item, pos) result(result_value)
         class(wxcontrolwithitems_t), intent(in) :: self
         character(len=*), intent(in) :: item
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         type(c_ptr) :: item_ptr
         integer(c_int) :: result_value
         item_ptr = to_wxstring(item)
@@ -250,7 +250,7 @@ contains
         class(wxcontrolwithitems_t), intent(in) :: self
         integer(c_int), intent(in) :: count
         type(c_ptr), intent(in), value :: items
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer(c_int) :: result_value
         result_value = wxItemContainer_InsertItems(self%ptr, count, items, pos)
     end function wx_control_with_items_insert_items
@@ -258,7 +258,7 @@ contains
     subroutine wx_control_with_items_insert_strings(self, arg, pos)
         class(wxcontrolwithitems_t), intent(in) :: self
         character(len=*), intent(in) :: arg(:)
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         integer :: arg_count, arg_index, arg_maxlen
         character(kind=c_char, len=:), allocatable, target :: arg_buffer(:)
         type(c_ptr), allocatable, target :: arg_ptrs(:)
@@ -306,7 +306,7 @@ contains
 
     subroutine wx_control_with_items_delete(self, pos)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: pos
+        integer(c_int32_t), intent(in) :: pos
         call wxItemContainer_Delete(self%ptr, pos)
     end subroutine wx_control_with_items_delete
 
@@ -318,14 +318,14 @@ contains
 
     subroutine wx_control_with_items_set_client_data(self, n, clientdata)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr), intent(in), value :: clientdata
         call wxItemContainer_SetClientData(self%ptr, n, clientdata)
     end subroutine wx_control_with_items_set_client_data
 
     function wx_control_with_items_get_client_data(self, n) result(result_value)
         class(wxcontrolwithitems_t), intent(in) :: self
-        integer(c_int), intent(in) :: n
+        integer(c_int32_t), intent(in) :: n
         type(c_ptr) :: result_value
         result_value = wxItemContainer_GetClientData(self%ptr, n)
     end function wx_control_with_items_get_client_data

@@ -124,7 +124,7 @@ contains
 
     subroutine wx_protocol_set_default_timeout(self, seconds)
         class(wxprotocol_t), intent(in) :: self
-        integer(c_int), intent(in) :: seconds
+        integer(c_int32_t), intent(in) :: seconds
         call wxProtocol_SetDefaultTimeout(self%ptr, seconds)
     end subroutine wx_protocol_set_default_timeout
 

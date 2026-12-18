@@ -7,6 +7,13 @@ module kwxffi_window
 
     ! wxBestHelpController
 
+    type(c_ptr) function wxBestHelpController_CreateDefault(parentWindow, style) &
+        bind(C, name='wxBestHelpController_CreateDefault')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: parentWindow
+      integer(c_int), value :: style
+    end function
+
     integer(c_int) function wxBestHelpController_Initialize(pObject, file) &
         bind(C, name='wxBestHelpController_Initialize')
       import :: c_int, c_ptr
@@ -113,6 +120,12 @@ module kwxffi_window
 
     ! wxCHMHelpController
 
+    type(c_ptr) function wxCHMHelpController_CreateDefault(parentWindow) &
+        bind(C, name='wxCHMHelpController_CreateDefault')
+      import :: c_ptr
+      type(c_ptr), value :: parentWindow
+    end function
+
     integer(c_int) function wxCHMHelpController_Initialize(pObject, file) &
         bind(C, name='wxCHMHelpController_Initialize')
       import :: c_int, c_ptr
@@ -209,8 +222,29 @@ module kwxffi_window
 
     ! wxFileDialogBase
 
-    integer(c_int) function wxFileDialogBase_Create(pObject, parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name) &
+    type(c_ptr) function wxFileDialogBase_CreateDefault() &
+        bind(C, name='wxFileDialogBase_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxFileDialogBase_Create(parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name) &
         bind(C, name='wxFileDialogBase_Create')
+      import :: c_int, c_long, c_ptr
+      type(c_ptr), value :: parent
+      type(c_ptr), value :: message
+      type(c_ptr), value :: defaultDir
+      type(c_ptr), value :: defaultFile
+      type(c_ptr), value :: wildCard
+      integer(c_long), value :: style
+      integer(c_int), value :: x
+      integer(c_int), value :: y
+      integer(c_int), value :: width
+      integer(c_int), value :: height
+      type(c_ptr), value :: name
+    end function
+
+    integer(c_int) function wxFileDialogBase_CreateOnExisting(pObject, parent, message, defaultDir, defaultFile, wildCard, style, x, y, width, height, name) &
+        bind(C, name='wxFileDialogBase_CreateOnExisting')
       import :: c_int, c_long, c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: parent
@@ -487,6 +521,13 @@ module kwxffi_window
 
     ! wxGenericPageSetupDialog
 
+    type(c_ptr) function wxGenericPageSetupDialog_CreateDefault(parent, data_) &
+        bind(C, name='wxGenericPageSetupDialog_CreateDefault')
+      import :: c_ptr
+      type(c_ptr), value :: parent
+      type(c_ptr), value :: data_
+    end function
+
     integer(c_int) function wxGenericPageSetupDialog_TransferDataFromWindow(pObject) &
         bind(C, name='wxGenericPageSetupDialog_TransferDataFromWindow')
       import :: c_int, c_ptr
@@ -521,6 +562,20 @@ module kwxffi_window
     end function
 
     ! wxMessageDialogBase
+
+    type(c_ptr) function wxMessageDialogBase_CreateDefault() &
+        bind(C, name='wxMessageDialogBase_CreateDefault')
+      import :: c_ptr
+    end function
+
+    type(c_ptr) function wxMessageDialogBase_Create(parent, message, caption, style) &
+        bind(C, name='wxMessageDialogBase_Create')
+      import :: c_long, c_ptr
+      type(c_ptr), value :: parent
+      type(c_ptr), value :: message
+      type(c_ptr), value :: caption
+      integer(c_long), value :: style
+    end function
 
     type(c_ptr) function wxMessageDialogBase_GetCaption(pObject) &
         bind(C, name='wxMessageDialogBase_GetCaption')
@@ -2105,16 +2160,20 @@ module kwxffi_window
       integer(c_int), value :: force
     end function
 
-    type(c_ptr) function wxWindow_ConvertDialogToPixels(pObject) &
+    type(c_ptr) function wxWindow_ConvertDialogToPixels(pObject, x, y) &
         bind(C, name='wxWindow_ConvertDialogToPixels')
-      import :: c_ptr
+      import :: c_int, c_ptr
       type(c_ptr), value :: pObject
+      integer(c_int), value :: x
+      integer(c_int), value :: y
     end function
 
-    type(c_ptr) function wxWindow_ConvertPixelsToDialog(pObject) &
+    type(c_ptr) function wxWindow_ConvertPixelsToDialog(pObject, x, y) &
         bind(C, name='wxWindow_ConvertPixelsToDialog')
-      import :: c_ptr
+      import :: c_int, c_ptr
       type(c_ptr), value :: pObject
+      integer(c_int), value :: x
+      integer(c_int), value :: y
     end function
 
     type(c_ptr) function wxWindow_Create(parent, id, x, y, width, height, style) &
@@ -4519,14 +4578,6 @@ module kwxffi_window
       type(c_ptr), value :: help
     end subroutine
 
-    subroutine wxMenu_RemoveById(pObject, id, item) &
-        bind(C, name='wxMenu_RemoveById')
-      import :: c_int, c_ptr
-      type(c_ptr), value :: pObject
-      integer(c_int), value :: id
-      type(c_ptr), value :: item
-    end subroutine
-
     subroutine wxMenu_RemoveByItem(pObject, item) &
         bind(C, name='wxMenu_RemoveByItem')
       import :: c_ptr
@@ -5284,9 +5335,9 @@ module kwxffi_window
 
     subroutine wxNotebook_SetInternalBorder(pObject, border) &
         bind(C, name='wxNotebook_SetInternalBorder')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: border
+      integer(c_int32_t), value :: border
     end subroutine
 
     subroutine wxNotebook_SetControlMargin(pObject, margin) &
@@ -7060,9 +7111,9 @@ module kwxffi_window
 
     subroutine wxVListBoxComboPopup_Remove(pObject, item) &
         bind(C, name='wxVListBoxComboPopup_Remove')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
     end subroutine
 
     integer(c_int) function wxVListBoxComboPopup_GetCount(pObject) &
@@ -7073,16 +7124,16 @@ module kwxffi_window
 
     type(c_ptr) function wxVListBoxComboPopup_GetString(pObject, item) &
         bind(C, name='wxVListBoxComboPopup_GetString')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
     end function
 
     subroutine wxVListBoxComboPopup_SetString(pObject, item, text) &
         bind(C, name='wxVListBoxComboPopup_SetString')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: item
+      integer(c_int32_t), value :: item
       type(c_ptr), value :: text
     end subroutine
 
@@ -8114,18 +8165,18 @@ module kwxffi_window
 
     type(c_ptr) function wxIntegerValidator_Create(min_value, max_value, style) &
         bind(C, name='wxIntegerValidator_Create')
-      import :: c_int, c_ptr
-      integer(c_int), value :: min_value
-      integer(c_int), value :: max_value
+      import :: c_int, c_int32_t, c_ptr
+      integer(c_int32_t), value :: min_value
+      integer(c_int32_t), value :: max_value
       integer(c_int), value :: style
     end function
 
     type(c_ptr) function wxIntegerValidator_CreateWithValue(value_, min_value, max_value, style) &
         bind(C, name='wxIntegerValidator_CreateWithValue')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: value_
-      integer(c_int), value :: min_value
-      integer(c_int), value :: max_value
+      integer(c_int32_t), value :: min_value
+      integer(c_int32_t), value :: max_value
       integer(c_int), value :: style
     end function
 
@@ -8159,18 +8210,18 @@ module kwxffi_window
       type(c_ptr), value :: pObject
     end function
 
-    integer(c_int) function wxIntegerValidator_GetValue(pObject) &
+    integer(c_int32_t) function wxIntegerValidator_GetValue(pObject) &
         bind(C, name='wxIntegerValidator_GetValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
     end function
 
     subroutine wxIntegerValidator_SetRange(pObject, min_value, max_value) &
         bind(C, name='wxIntegerValidator_SetRange')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: min_value
-      integer(c_int), value :: max_value
+      integer(c_int32_t), value :: min_value
+      integer(c_int32_t), value :: max_value
     end subroutine
 
     subroutine wxIntegerValidator_SetStyle(pObject, style) &
@@ -8182,9 +8233,9 @@ module kwxffi_window
 
     subroutine wxIntegerValidator_SetValue(pObject, value_) &
         bind(C, name='wxIntegerValidator_SetValue')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: value_
+      integer(c_int32_t), value :: value_
     end subroutine
 
     ! wxRichMessageDialog
@@ -8655,6 +8706,13 @@ module kwxffi_window
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxPanel_SetHookResult(pObject, result_) &
+        bind(C, name='kwxPanel_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     subroutine kwxPanel_SetOnDoGetBestClientSize(pObject, pFunction) &
         bind(C, name='kwxPanel_SetOnDoGetBestClientSize')
       import :: c_ptr
@@ -8719,6 +8777,13 @@ module kwxffi_window
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxScrolledWindow_SetHookResult(pObject, result_) &
+        bind(C, name='kwxScrolledWindow_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     subroutine kwxScrolledWindow_SetOnScrollWindow(pObject, pFunction) &
         bind(C, name='kwxScrolledWindow_SetOnScrollWindow')
       import :: c_ptr
@@ -8754,6 +8819,13 @@ module kwxffi_window
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxDialog_SetHookResult(pObject, result_) &
+        bind(C, name='kwxDialog_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     ! kwxNativeWindow
@@ -8835,6 +8907,13 @@ module kwxffi_window
       type(c_ptr), value :: pObject
       type(c_ptr), value :: result_
       integer(c_size_t), value :: value_
+    end subroutine
+
+    subroutine kwxNativeWindow_SetHookResult(pObject, result_) &
+        bind(C, name='kwxNativeWindow_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     ! kwxFrame
@@ -8957,6 +9036,34 @@ module kwxffi_window
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxValidator_SetCloneResult(pObject, object) &
+        bind(C, name='kwxValidator_SetCloneResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: object
+    end subroutine
+
+    subroutine kwxValidator_SetValidateResult(pObject, result_) &
+        bind(C, name='kwxValidator_SetValidateResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: result_
+    end subroutine
+
+    subroutine kwxValidator_SetTransferFromWindowResult(pObject, result_) &
+        bind(C, name='kwxValidator_SetTransferFromWindowResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: result_
+    end subroutine
+
+    subroutine kwxValidator_SetTransferToWindowResult(pObject, result_) &
+        bind(C, name='kwxValidator_SetTransferToWindowResult')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: result_
+    end subroutine
+
     ! kwxModalDialogHook
 
     type(c_ptr) function kwxModalDialogHook_Create(pObject) &
@@ -8983,6 +9090,13 @@ module kwxffi_window
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxModalDialogHook_SetHookResult(pObject, result_) &
+        bind(C, name='kwxModalDialogHook_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     subroutine kwxModalDialogHook_CaptureEnterDialog(pObject, capture) &
@@ -9160,6 +9274,13 @@ module kwxffi_window
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxWizardPage_SetHookResult(pObject, result_) &
+        bind(C, name='kwxWizardPage_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     ! kwxWizardPageSimple
 
     type(c_ptr) function kwxWizardPageSimple_Create(pObject, parent, prev, next, bitmap) &
@@ -9234,6 +9355,13 @@ module kwxffi_window
       type(c_ptr), value :: pFunction
     end subroutine
 
+    subroutine kwxWizardPageSimple_SetHookResult(pObject, result_) &
+        bind(C, name='kwxWizardPageSimple_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
+    end subroutine
+
     ! kwxPopupTransientWindow
 
     type(c_ptr) function kwxPopupTransientWindow_Create(pObject, parent, style) &
@@ -9276,6 +9404,13 @@ module kwxffi_window
       import :: c_ptr
       type(c_ptr), value :: pObject
       type(c_ptr), value :: pFunction
+    end subroutine
+
+    subroutine kwxPopupTransientWindow_SetHookResult(pObject, result_) &
+        bind(C, name='kwxPopupTransientWindow_SetHookResult')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+      type(c_ptr), value :: result_
     end subroutine
 
     subroutine kwxPopupTransientWindow_CallBasePopup(pObject, focus) &
@@ -9896,11 +10031,10 @@ module kwxffi_window
       integer(c_int), value :: recursive_
     end function
 
-    integer(c_int) function wxSizer_Show(pObject, sizer, index, show) &
+    integer(c_int) function wxSizer_Show(pObject, index, show) &
         bind(C, name='wxSizer_Show')
       import :: c_int, c_ptr
       type(c_ptr), value :: pObject
-      type(c_ptr), value :: sizer
       integer(c_int), value :: index
       integer(c_int), value :: show
     end function
@@ -11245,6 +11379,13 @@ module kwxffi_window
       integer(c_int), value :: width
     end subroutine
 
+    subroutine wxSplitterWindow_SetSashSize(pObject, width) &
+        bind(C, name='wxSplitterWindow_SetSashSize')
+      import :: c_int, c_ptr
+      type(c_ptr), value :: pObject
+      integer(c_int), value :: width
+    end subroutine
+
     subroutine wxSplitterWindow_SetMinimumPaneSize(pObject, min) &
         bind(C, name='wxSplitterWindow_SetMinimumPaneSize')
       import :: c_int, c_ptr
@@ -12054,9 +12195,9 @@ module kwxffi_window
 
     subroutine wxBookCtrlBase_SetInternalBorder(pObject, border) &
         bind(C, name='wxBookCtrlBase_SetInternalBorder')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: border
+      integer(c_int32_t), value :: border
     end subroutine
 
     subroutine wxBookCtrlBase_TakeOwnership(pObject) &
@@ -12934,9 +13075,9 @@ module kwxffi_window
 
     subroutine wxSimplebook_SetEffectTimeout(pObject, timeout) &
         bind(C, name='wxSimplebook_SetEffectTimeout')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: timeout
+      integer(c_int32_t), value :: timeout
     end subroutine
 
     ! wxControlWithItems
@@ -14423,6 +14564,23 @@ module kwxffi_window
     end function
 
     ! wxHelpController
+
+    type(c_ptr) function wxHelpController_Create(parentWindow) &
+        bind(C, name='wxHelpController_Create')
+      import :: c_ptr
+      type(c_ptr), value :: parentWindow
+    end function
+
+    type(c_ptr) function wxHelpController_CreateDefault() &
+        bind(C, name='wxHelpController_CreateDefault')
+      import :: c_ptr
+    end function
+
+    subroutine wxHelpController_Delete(pObject) &
+        bind(C, name='wxHelpController_Delete')
+      import :: c_ptr
+      type(c_ptr), value :: pObject
+    end subroutine
 
     integer(c_int) function wxHelpController_Initialize(pObject, file) &
         bind(C, name='wxHelpController_Initialize')

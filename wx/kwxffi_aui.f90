@@ -2389,9 +2389,9 @@ module kwxffi_aui
 
     subroutine wxAuiNotebook_SetManagerFlags(pObject, flags) &
         bind(C, name='wxAuiNotebook_SetManagerFlags')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: flags
+      integer(c_int32_t), value :: flags
     end subroutine
 
     integer(c_int) function wxAuiNotebook_SetPageKind(pObject, pageIdx, kind_) &
@@ -3294,9 +3294,9 @@ module kwxffi_aui
 
     integer(c_int) function wxAuiTabCtrl_IsFlagSet(pObject, flag) &
         bind(C, name='wxAuiTabCtrl_IsFlagSet')
-      import :: c_int, c_ptr
+      import :: c_int, c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: flag
+      integer(c_int32_t), value :: flag
     end function
 
     subroutine wxAuiTabCtrl_RemoveAll(pObject) &
@@ -3795,9 +3795,9 @@ module kwxffi_aui
 
     subroutine wxAuiManager_SetDocksForMinPanesStyle(pObject, style) &
         bind(C, name='wxAuiManager_SetDocksForMinPanesStyle')
-      import :: c_int, c_ptr
+      import :: c_int32_t, c_ptr
       type(c_ptr), value :: pObject
-      integer(c_int), value :: style
+      integer(c_int32_t), value :: style
     end subroutine
 
     subroutine wxAuiManager_Delete(pObject) &

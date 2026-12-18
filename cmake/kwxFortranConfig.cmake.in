@@ -1,0 +1,191 @@
+@PACKAGE_INIT@
+
+# kwxFortran CMake package configuration.
+#
+# Provides the imported target kwxFortran::kwxFortran carrying the Fortran module
+# path, compile options and every link library a wxWidgets program needs
+# (kwxFortran, kwxFFI, each wxWidgets static archive, the bundled static runtimes
+# and the Windows system libraries).
+#
+# Typical use:
+#   find_package(kwxFortran REQUIRED)
+#   target_link_libraries(myapp PRIVATE kwxFortran::kwxFortran)
+#   set_target_properties(myapp PROPERTIES LINKER_LANGUAGE CXX)
+#
+# Variables:
+#   KWXFORTRAN_VERSION          SDK version (PROJECT_VERSION)
+#   KWXFORTRAN_MODULES_DIR      precompiled Fortran .mod directory
+#   KWXFORTRAN_WX_LIB_DIR       wxWidgets static archive directory
+#   KWXFORTRAN_RUNTIME_DIR      bundled static runtime archive directory
+#   KWXFORTRAN_RC_FILE          Win32 manifest resource (Common Controls v6 + DPI)
+#   KWXFORTRAN_TOOLCHAIN_FILE   gfortran + clang toolchain file
+#   KWXFORTRAN_INCLUDE_DIRS     include/module directories used by the target
+#   KWXFORTRAN_LIBRARIES        kwxFortran::kwxFortran
+#
+# Option:
+#   KWXFORTRAN_STATIC_RUNTIME   (default ON) link the bundled libgfortran,
+#                               libquadmath, libgcc and libc++ static archives so
+#                               the executable needs no runtime DLLs beside it.
+
+set(KWXFORTRAN_VERSION "@PROJECT_VERSION@")
+set(KWXFORTRAN_BUILT_WITH_FORTRAN "@CMAKE_Fortran_COMPILER_ID@ @CMAKE_Fortran_COMPILER_VERSION@")
+set(KWXFORTRAN_BUILT_WITH_CXX "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@")
+set(KWXFORTRAN_MSVC_ABI "@KWXF_MSVC_ABI@")
+set(KWXFORTRAN_MODULES_DIR "${PACKAGE_PREFIX_DIR}/modules")
+set(KWXFORTRAN_RC_FILE "${PACKAGE_PREFIX_DIR}/rc/kwxFortran.rc")
+set(KWXFORTRAN_RUNTIME_DIR "${PACKAGE_PREFIX_DIR}/runtime")
+set(KWXFORTRAN_TOOLCHAIN_FILE "${PACKAGE_PREFIX_DIR}/cmake/gfortran-toolchain.cmake")
+
+option(KWXFORTRAN_STATIC_RUNTIME
+    "Link the bundled Fortran and C++ static runtimes (standalone executable)" ON)
+
+# --- Compiler compatibility ---------------------------------------------------
+# Fortran module files are compiler-generated and not portable between compiler
+# families or between gfortran major versions.
+if(CMAKE_Fortran_COMPILER_ID AND NOT CMAKE_Fortran_COMPILER_ID STREQUAL "@CMAKE_Fortran_COMPILER_ID@")
+    message(FATAL_ERROR
+        "kwxFortran was built with ${KWXFORTRAN_BUILT_WITH_FORTRAN}, but this project "
+        "uses ${CMAKE_Fortran_COMPILER_ID} ${CMAKE_Fortran_COMPILER_VERSION}. "
+        "Fortran .mod files cannot be read by a different compiler.")
+endif()
+if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU" AND CMAKE_Fortran_COMPILER_VERSION)
+    string(REGEX MATCH "^[0-9]+" _kwxf_consumer_major "${CMAKE_Fortran_COMPILER_VERSION}")
+    if(NOT _kwxf_consumer_major STREQUAL "@_kwxf_fortran_major@")
+        message(FATAL_ERROR
+            "kwxFortran's .mod files were produced by gfortran @CMAKE_Fortran_COMPILER_VERSION@, "
+            "but this project uses gfortran ${CMAKE_Fortran_COMPILER_VERSION}. Use the bundled "
+            "toolchain or rebuild the SDK with the same gfortran major version.")
+    endif()
+    unset(_kwxf_consumer_major)
+endif()
+if(CMAKE_CXX_COMPILER_ID AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "@CMAKE_CXX_COMPILER_ID@")
+    message(FATAL_ERROR
+        "kwxFortran was built with ${KWXFORTRAN_BUILT_WITH_CXX}, but this project uses "
+        "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}. The static archives must "
+        "be linked with the matching C++ toolchain.")
+endif()
+
+# --- Locate the packaged files ------------------------------------------------
+file(GLOB _kwxf_wx_lib_dirs "${PACKAGE_PREFIX_DIR}/wx/lib/*")
+set(KWXFORTRAN_WX_LIB_DIR "")
+foreach(_kwxf_dir IN LISTS _kwxf_wx_lib_dirs)
+    if(IS_DIRECTORY "${_kwxf_dir}")
+        file(GLOB _kwxf_probe "${_kwxf_dir}/wx*.a" "${_kwxf_dir}/wx*.lib")
+        if(_kwxf_probe)
+            set(KWXFORTRAN_WX_LIB_DIR "${_kwxf_dir}")
+            break()
+        endif()
+    endif()
+endforeach()
+unset(_kwxf_wx_lib_dirs)
+unset(_kwxf_dir)
+unset(_kwxf_probe)
+
+set(_kwxf_missing "")
+set(_kwxf_fortran_archive "${PACKAGE_PREFIX_DIR}/lib/@_kwxf_fortran_lib_name@")
+set(_kwxf_ffi_archive "${PACKAGE_PREFIX_DIR}/lib/@_kwxf_ffi_lib_name@")
+foreach(_kwxf_required IN ITEMS
+    "${_kwxf_fortran_archive}" "${_kwxf_ffi_archive}" "${KWXFORTRAN_MODULES_DIR}")
+    if(NOT EXISTS "${_kwxf_required}")
+        list(APPEND _kwxf_missing "${_kwxf_required}")
+    endif()
+endforeach()
+if(NOT KWXFORTRAN_WX_LIB_DIR)
+    list(APPEND _kwxf_missing "a wxWidgets archive directory under ${PACKAGE_PREFIX_DIR}/wx/lib")
+endif()
+if(_kwxf_missing)
+    message(FATAL_ERROR "kwxFortran SDK at ${PACKAGE_PREFIX_DIR} is incomplete; missing:\n  ${_kwxf_missing}")
+endif()
+
+file(GLOB _kwxf_wx_archives
+    "${KWXFORTRAN_WX_LIB_DIR}/wx*.a"
+    "${KWXFORTRAN_WX_LIB_DIR}/wx*.lib")
+
+# --- Link interface -----------------------------------------------------------
+set(_kwxf_system_libs "")
+if(WIN32)
+    set(_kwxf_system_libs
+        winhttp opengl32 glu32 windowscodecs
+        kernel32 user32 gdi32 gdiplus msimg32 comdlg32 winspool winmm shell32
+        shlwapi comctl32 ole32 oleaut32 uuid rpcrt4 advapi32 version ws2_32
+        wininet oleacc uxtheme)
+endif()
+
+set(_kwxf_linker_group_items ${_kwxf_fortran_archive} ${_kwxf_ffi_archive} ${_kwxf_wx_archives})
+if(KWXFORTRAN_STATIC_RUNTIME)
+    file(GLOB _kwxf_runtime_archives "${KWXFORTRAN_RUNTIME_DIR}/*.a")
+    if(_kwxf_runtime_archives)
+        list(APPEND _kwxf_linker_group_items ${_kwxf_runtime_archives})
+    else()
+        message(WARNING
+            "KWXFORTRAN_STATIC_RUNTIME is ON but ${KWXFORTRAN_RUNTIME_DIR} contains no static "
+            "runtime archives; the executable will import the compiler's runtime DLLs.")
+    endif()
+endif()
+list(APPEND _kwxf_linker_group_items ${_kwxf_system_libs})
+
+if(KWXFORTRAN_MSVC_ABI)
+    # MSVC link.exe resolves static archive cycles on its own.
+    set(_kwxf_link_libraries ${_kwxf_linker_group_items})
+else()
+    # The Fortran, C++ and wxWidgets archives reference each other cyclically;
+    # GNU ld needs --start-group/--end-group around the whole set.
+    string(JOIN "," _kwxf_group_args ${_kwxf_linker_group_items})
+    set(_kwxf_link_libraries "$<LINK_GROUP:RESCAN,${_kwxf_group_args}>")
+endif()
+
+set(_kwxf_include_dirs "${KWXFORTRAN_MODULES_DIR}")
+if(EXISTS "${PACKAGE_PREFIX_DIR}/wx/include")
+    list(APPEND _kwxf_include_dirs "${PACKAGE_PREFIX_DIR}/wx/include")
+endif()
+if(EXISTS "${KWXFORTRAN_WX_LIB_DIR}/mswu")
+    list(APPEND _kwxf_include_dirs "${KWXFORTRAN_WX_LIB_DIR}/mswu")
+endif()
+
+set(_kwxf_compile_options "")
+set(_kwxf_link_options "")
+if(KWXFORTRAN_MSVC_ABI)
+    set(_kwxf_link_options "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
+elseif(WIN32)
+    # FFI interface statements exceed free-form Fortran's 132-column limit.
+    set(_kwxf_compile_options "$<$<COMPILE_LANGUAGE:Fortran>:-ffree-line-length-none>")
+    # GUI subsystem, linked through the C++ driver (kwxFFI contains C++).
+    set(_kwxf_link_options "-mwindows")
+endif()
+
+# --- Imported target ----------------------------------------------------------
+if(NOT TARGET kwxFortran::kwxFortran)
+    add_library(kwxFortran::kwxFortran STATIC IMPORTED)
+    set_target_properties(kwxFortran::kwxFortran PROPERTIES
+        IMPORTED_LOCATION "${_kwxf_fortran_archive}"
+        INTERFACE_INCLUDE_DIRECTORIES "${_kwxf_include_dirs}"
+        INTERFACE_LINK_LIBRARIES "${_kwxf_link_libraries}"
+    )
+    if(_kwxf_compile_options)
+        set_property(TARGET kwxFortran::kwxFortran APPEND PROPERTY
+            INTERFACE_COMPILE_OPTIONS "${_kwxf_compile_options}")
+    endif()
+    if(_kwxf_link_options)
+        set_property(TARGET kwxFortran::kwxFortran APPEND PROPERTY
+            INTERFACE_LINK_OPTIONS "${_kwxf_link_options}")
+    endif()
+endif()
+
+set(KWXFORTRAN_LIBRARIES kwxFortran::kwxFortran)
+set(KWXFORTRAN_INCLUDE_DIRS "${_kwxf_include_dirs}")
+
+unset(_kwxf_missing)
+unset(_kwxf_required)
+unset(_kwxf_fortran_archive)
+unset(_kwxf_ffi_archive)
+unset(_kwxf_wx_archives)
+unset(_kwxf_system_libs)
+unset(_kwxf_linker_group_items)
+unset(_kwxf_runtime_archives)
+unset(_kwxf_group_args)
+unset(_kwxf_link_libraries)
+unset(_kwxf_include_dirs)
+unset(_kwxf_compile_options)
+unset(_kwxf_link_options)
+
+check_required_components(kwxFortran)

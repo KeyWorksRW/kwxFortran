@@ -33,6 +33,9 @@ module kwx_types_dataview
     type, extends(wxobject_t), public :: wxtreelistitemcomparator_t
     end type wxtreelistitemcomparator_t
 
+    type, extends(wxobject_t), public :: wxtreelistitems_t
+    end type wxtreelistitems_t
+
     type, extends(wxdataviewicontext_t), public :: wxdataviewcheckicontext_t
     end type wxdataviewcheckicontext_t
 
@@ -68,6 +71,9 @@ module kwx_types_dataview
 
     type, extends(wxdataviewrenderer_t), public :: wxdataviewtogglerenderer_t
     end type wxdataviewtogglerenderer_t
+
+    type, extends(wxtreelistitemcomparator_t), public :: kwxtreelistitemcomparator_t
+    end type kwxtreelistitemcomparator_t
 
     type, extends(wxdataviewcustomrenderer_t), public :: wxdataviewcheckicontextrenderer_t
     end type wxdataviewcheckicontextrenderer_t
@@ -108,6 +114,7 @@ module kwx_types_dataview
     public :: wxdataviewrenderer_from_ptr
     public :: wxtreelistitem_from_ptr
     public :: wxtreelistitemcomparator_from_ptr
+    public :: wxtreelistitems_from_ptr
     public :: wxdataviewcheckicontext_from_ptr
     public :: wxdataviewindexlistmodel_from_ptr
     public :: wxdataviewliststore_from_ptr
@@ -120,6 +127,7 @@ module kwx_types_dataview
     public :: wxdataviewprogressrenderer_from_ptr
     public :: wxdataviewtextrenderer_from_ptr
     public :: wxdataviewtogglerenderer_from_ptr
+    public :: kwxtreelistitemcomparator_from_ptr
     public :: wxdataviewcheckicontextrenderer_from_ptr
     public :: wxdataviewchoicerenderer_from_ptr
     public :: wxdataviewspinrenderer_from_ptr
@@ -204,6 +212,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function wxtreelistitemcomparator_from_ptr
+
+    function wxtreelistitems_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(wxtreelistitems_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function wxtreelistitems_from_ptr
 
     function wxdataviewcheckicontext_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr
@@ -300,6 +316,14 @@ contains
         obj%ptr = ptr
         if (present(owned)) obj%owned = owned
     end function wxdataviewtogglerenderer_from_ptr
+
+    function kwxtreelistitemcomparator_from_ptr(ptr, owned) result(obj)
+        type(c_ptr), intent(in), value :: ptr
+        logical, intent(in), optional :: owned
+        type(kwxtreelistitemcomparator_t) :: obj
+        obj%ptr = ptr
+        if (present(owned)) obj%owned = owned
+    end function kwxtreelistitemcomparator_from_ptr
 
     function wxdataviewcheckicontextrenderer_from_ptr(ptr, owned) result(obj)
         type(c_ptr), intent(in), value :: ptr

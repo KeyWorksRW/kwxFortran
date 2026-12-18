@@ -20,7 +20,7 @@ contains
     function wx_u_int_property_create(label, name, value) result(result_object)
         character(len=*), intent(in) :: label
         character(len=*), intent(in) :: name
-        integer(c_long), intent(in) :: value
+        integer(c_int64_t), intent(in) :: value
         type(c_ptr) :: label_ptr
         type(c_ptr) :: name_ptr
         type(wxuintproperty_t) :: result_object

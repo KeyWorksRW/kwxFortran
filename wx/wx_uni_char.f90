@@ -2,10 +2,10 @@
 module wx_uni_char
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxunichar_from_ptr, wxunichar_t
-    use kwxffi_core, only: wxUniChar_Create2, wxUniChar_CreateDefault, wxUniChar_GetAsChar,  &
-        wxUniChar_GetValue, wxUniChar_HighSurrogate, wxUniChar_HighSurrogate2, wxUniChar_IsAscii,  &
-        wxUniChar_IsBMP, wxUniChar_IsBMP2, wxUniChar_IsSupplementary, wxUniChar_IsSupplementary2,  &
-        wxUniChar_LowSurrogate, wxUniChar_LowSurrogate2
+    use kwxffi_core, only: wxUniChar_Create2, wxUniChar_CreateDefault, wxUniChar_Delete,  &
+        wxUniChar_GetAsChar, wxUniChar_GetValue, wxUniChar_HighSurrogate, wxUniChar_HighSurrogate2,  &
+        wxUniChar_IsAscii, wxUniChar_IsBMP, wxUniChar_IsBMP2, wxUniChar_IsSupplementary,  &
+        wxUniChar_IsSupplementary2, wxUniChar_LowSurrogate, wxUniChar_LowSurrogate2
     implicit none
     private
 
@@ -22,6 +22,7 @@ module wx_uni_char
     public :: wx_uni_char_is_supplementary2
     public :: wx_uni_char_high_surrogate2
     public :: wx_uni_char_low_surrogate2
+    public :: wx_uni_char_delete
 
 contains
 
@@ -58,26 +59,26 @@ contains
     end function wx_uni_char_get_as_char
 
     function wx_uni_char_is_bmp(value) result(result_value)
-        integer(c_int), intent(in) :: value
+        integer(c_int32_t), intent(in) :: value
         logical :: result_value
         result_value = (wxUniChar_IsBMP(value) /= 0)
     end function wx_uni_char_is_bmp
 
     function wx_uni_char_is_supplementary(value) result(result_value)
-        integer(c_int), intent(in) :: value
+        integer(c_int32_t), intent(in) :: value
         logical :: result_value
         result_value = (wxUniChar_IsSupplementary(value) /= 0)
     end function wx_uni_char_is_supplementary
 
     function wx_uni_char_high_surrogate(value) result(result_value)
-        integer(c_int), intent(in) :: value
-        integer(c_int) :: result_value
+        integer(c_int32_t), intent(in) :: value
+        integer(c_int16_t) :: result_value
         result_value = wxUniChar_HighSurrogate(value)
     end function wx_uni_char_high_surrogate
 
     function wx_uni_char_low_surrogate(value) result(result_value)
-        integer(c_int), intent(in) :: value
-        integer(c_int) :: result_value
+        integer(c_int32_t), intent(in) :: value
+        integer(c_int16_t) :: result_value
         result_value = wxUniChar_LowSurrogate(value)
     end function wx_uni_char_low_surrogate
 
@@ -95,14 +96,23 @@ contains
 
     function wx_uni_char_high_surrogate2(self) result(result_value)
         class(wxunichar_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxUniChar_HighSurrogate2(self%ptr)
     end function wx_uni_char_high_surrogate2
 
     function wx_uni_char_low_surrogate2(self) result(result_value)
         class(wxunichar_t), intent(in) :: self
-        integer(c_int) :: result_value
+        integer(c_int16_t) :: result_value
         result_value = wxUniChar_LowSurrogate2(self%ptr)
     end function wx_uni_char_low_surrogate2
+
+    subroutine wx_uni_char_delete(self)
+        class(wxunichar_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxUniChar_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_uni_char_delete
 
 end module wx_uni_char

@@ -2,8 +2,8 @@
 module kwx_variant_data
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: kwxvariantdata_from_ptr, kwxvariantdata_t
-    use kwxffi_core, only: kwxVariantData_Create, kwxVariantData_Delete, kwxVariantData_SetOnEq,  &
-        kwxVariantData_SetOnGetType
+    use kwxffi_core, only: kwxVariantData_Create, kwxVariantData_Delete,  &
+        kwxVariantData_SetHookResult, kwxVariantData_SetOnEq, kwxVariantData_SetOnGetType
     implicit none
     private
 
@@ -11,6 +11,7 @@ module kwx_variant_data
     public :: kwx_variant_data_delete
     public :: kwx_variant_data_set_on_eq
     public :: kwx_variant_data_set_on_get_type
+    public :: kwx_variant_data_set_hook_result
 
 contains
 
@@ -40,5 +41,11 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxVariantData_SetOnGetType(self%ptr, pfunction)
     end subroutine kwx_variant_data_set_on_get_type
+
+    subroutine kwx_variant_data_set_hook_result(self, result)
+        class(kwxvariantdata_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxVariantData_SetHookResult(self%ptr, result)
+    end subroutine kwx_variant_data_set_hook_result
 
 end module kwx_variant_data

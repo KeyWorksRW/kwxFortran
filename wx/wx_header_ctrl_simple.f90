@@ -46,20 +46,20 @@ contains
 
     subroutine wx_header_ctrl_simple_delete_column(self, idx)
         class(wxheaderctrlsimple_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxHeaderCtrlSimple_DeleteColumn(self%ptr, idx)
     end subroutine wx_header_ctrl_simple_delete_column
 
     subroutine wx_header_ctrl_simple_hide_column(self, idx)
         class(wxheaderctrlsimple_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxHeaderCtrlSimple_HideColumn(self%ptr, idx)
     end subroutine wx_header_ctrl_simple_hide_column
 
     subroutine wx_header_ctrl_simple_insert_column(self, col, idx)
         class(wxheaderctrlsimple_t), intent(in) :: self
         class(wxheadercolumnsimple_t), intent(in) :: col
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         call wxHeaderCtrlSimple_InsertColumn(self%ptr, col%ptr, idx)
     end subroutine wx_header_ctrl_simple_insert_column
 
@@ -76,21 +76,21 @@ contains
 
     subroutine wx_header_ctrl_simple_set_column(self, idx, col)
         class(wxheaderctrlsimple_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         class(wxheadercolumnsimple_t), intent(in) :: col
         call wxHeaderCtrlSimple_SetColumn(self%ptr, idx, col%ptr)
     end subroutine wx_header_ctrl_simple_set_column
 
     subroutine wx_header_ctrl_simple_show_column(self, idx, show)
         class(wxheaderctrlsimple_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         logical, intent(in) :: show
         call wxHeaderCtrlSimple_ShowColumn(self%ptr, idx, merge(1_c_int, 0_c_int, show))
     end subroutine wx_header_ctrl_simple_show_column
 
     subroutine wx_header_ctrl_simple_show_sort_indicator(self, idx, ascending)
         class(wxheaderctrlsimple_t), intent(in) :: self
-        integer(c_int), intent(in) :: idx
+        integer(c_int32_t), intent(in) :: idx
         logical, intent(in) :: ascending
         call wxHeaderCtrlSimple_ShowSortIndicator(self%ptr, idx, merge(1_c_int, 0_c_int, ascending))
     end subroutine wx_header_ctrl_simple_show_sort_indicator

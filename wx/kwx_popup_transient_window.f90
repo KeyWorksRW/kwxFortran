@@ -6,9 +6,9 @@ module kwx_popup_transient_window
     use kwxffi_window, only: kwxPopupTransientWindow_CallBaseOnDismiss,  &
         kwxPopupTransientWindow_CallBasePopup, kwxPopupTransientWindow_CallBaseProcessLeftDown,  &
         kwxPopupTransientWindow_CallBaseShow, kwxPopupTransientWindow_Create,  &
-        kwxPopupTransientWindow_Delete, kwxPopupTransientWindow_SetOnOnDismiss,  &
-        kwxPopupTransientWindow_SetOnPopup, kwxPopupTransientWindow_SetOnProcessLeftDown,  &
-        kwxPopupTransientWindow_SetOnShow
+        kwxPopupTransientWindow_Delete, kwxPopupTransientWindow_SetHookResult,  &
+        kwxPopupTransientWindow_SetOnOnDismiss, kwxPopupTransientWindow_SetOnPopup,  &
+        kwxPopupTransientWindow_SetOnProcessLeftDown, kwxPopupTransientWindow_SetOnShow
     implicit none
     private
 
@@ -18,6 +18,7 @@ module kwx_popup_transient_window
     public :: kwx_popup_transient_window_set_on_show
     public :: kwx_popup_transient_window_set_on_process_left_down
     public :: kwx_popup_transient_window_set_on_on_dismiss
+    public :: kwx_popup_transient_window_set_hook_result
     public :: kwx_popup_transient_window_call_base_popup
     public :: kwx_popup_transient_window_call_base_show
     public :: kwx_popup_transient_window_call_base_process_left_down
@@ -66,6 +67,12 @@ contains
         type(c_ptr), intent(in), value :: pfunction
         call kwxPopupTransientWindow_SetOnOnDismiss(self%ptr, pfunction)
     end subroutine kwx_popup_transient_window_set_on_on_dismiss
+
+    subroutine kwx_popup_transient_window_set_hook_result(self, result)
+        class(kwxpopuptransientwindow_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxPopupTransientWindow_SetHookResult(self%ptr, result)
+    end subroutine kwx_popup_transient_window_set_hook_result
 
     subroutine kwx_popup_transient_window_call_base_popup(self, focus)
         class(kwxpopuptransientwindow_t), intent(in) :: self

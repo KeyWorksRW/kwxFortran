@@ -16,7 +16,7 @@ contains
     function wx_tree_list_item_comparator_compare(self, treelist, column, first, second) result(result_value)
         class(wxtreelistitemcomparator_t), intent(in) :: self
         class(wxtreelistctrl_t), intent(in) :: treelist
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         class(wxtreelistitem_t), intent(in) :: first
         class(wxtreelistitem_t), intent(in) :: second
         integer(c_int) :: result_value

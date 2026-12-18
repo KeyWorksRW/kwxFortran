@@ -3,7 +3,7 @@ module kwx_grid_table
     use, intrinsic :: iso_c_binding
     use kwx_types_grid, only: kwxgridtable_from_ptr, kwxgridtable_t, wxgrid_from_ptr, wxgrid_t
     use kwxffi_grid, only: kwxGridTable_Create, kwxGridTable_Delete, kwxGridTable_GetView,  &
-        kwxGridTable_SendTableMessage, kwxGridTable_SetOnCanGetValueAs,  &
+        kwxGridTable_SendTableMessage, kwxGridTable_SetHookResult, kwxGridTable_SetOnCanGetValueAs,  &
         kwxGridTable_SetOnCanSetValueAs, kwxGridTable_SetOnGetColLabelValue,  &
         kwxGridTable_SetOnGetNumberCols, kwxGridTable_SetOnGetNumberRows,  &
         kwxGridTable_SetOnGetTypeName, kwxGridTable_SetOnGetValue,  &
@@ -18,6 +18,7 @@ module kwx_grid_table
     public :: kwx_grid_table_delete
     public :: kwx_grid_table_get_view
     public :: kwx_grid_table_send_table_message
+    public :: kwx_grid_table_set_hook_result
     public :: kwx_grid_table_set_on_get_type_name
     public :: kwx_grid_table_set_on_can_get_value_as
     public :: kwx_grid_table_set_on_can_set_value_as
@@ -85,6 +86,12 @@ contains
         type(c_ptr) :: result_value
         result_value = kwxGridTable_SendTableMessage(self%ptr, id, val1, val2)
     end function kwx_grid_table_send_table_message
+
+    subroutine kwx_grid_table_set_hook_result(self, result)
+        class(kwxgridtable_t), intent(in) :: self
+        type(c_ptr), intent(in), value :: result
+        call kwxGridTable_SetHookResult(self%ptr, result)
+    end subroutine kwx_grid_table_set_hook_result
 
     subroutine kwx_grid_table_set_on_get_type_name(self, pfunction)
         class(kwxgridtable_t), intent(in) :: self

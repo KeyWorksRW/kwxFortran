@@ -6,7 +6,7 @@ module wx_info_dc
     use kwx_types_gdi, only: wxaffinematrix2d_from_ptr, wxaffinematrix2d_t, wxfont_from_ptr,  &
         wxfont_t, wxfontmetrics_from_ptr, wxfontmetrics_t, wxinfodc_from_ptr, wxinfodc_t
     use kwxffi_gdi, only: wxInfoDC_CanDrawBitmap, wxInfoDC_CanGetTextExtent,  &
-        wxInfoDC_CanUseTransformMatrix, wxInfoDC_Create, wxInfoDC_DeviceToLogical,  &
+        wxInfoDC_CanUseTransformMatrix, wxInfoDC_Create, wxInfoDC_Delete, wxInfoDC_DeviceToLogical,  &
         wxInfoDC_DeviceToLogical2, wxInfoDC_DeviceToLogicalRel, wxInfoDC_DeviceToLogicalRel2,  &
         wxInfoDC_DeviceToLogicalX, wxInfoDC_DeviceToLogicalXRel, wxInfoDC_DeviceToLogicalY,  &
         wxInfoDC_DeviceToLogicalYRel, wxInfoDC_FromDIP, wxInfoDC_FromDIP2, wxInfoDC_FromDIP3,  &
@@ -96,6 +96,7 @@ module wx_info_dc
     public :: wx_info_dc_get_transform_matrix
     public :: wx_info_dc_reset_transform_matrix
     public :: wx_info_dc_set_device_local_origin
+    public :: wx_info_dc_delete
 
 contains
 
@@ -563,5 +564,14 @@ contains
         integer(c_int), intent(in) :: y
         call wxInfoDC_SetDeviceLocalOrigin(self%ptr, x, y)
     end subroutine wx_info_dc_set_device_local_origin
+
+    subroutine wx_info_dc_delete(self)
+        class(wxinfodc_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxInfoDC_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_info_dc_delete
 
 end module wx_info_dc

@@ -74,7 +74,7 @@ contains
 
     function wx_property_grid_page_state_get_column_width(self, column) result(result_value)
         class(wxpropertygridpagestate_t), intent(in) :: self
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridPageState_GetColumnWidth(self%ptr, column)
     end function wx_property_grid_page_state_get_column_width
@@ -82,7 +82,7 @@ contains
     function wx_property_grid_page_state_get_column_full_width(self, property, column) result(result_value)
         class(wxpropertygridpagestate_t), intent(in) :: self
         class(wxpgproperty_t), intent(in) :: property
-        integer(c_int), intent(in) :: column
+        integer(c_int32_t), intent(in) :: column
         integer(c_int) :: result_value
         result_value = wxPropertyGridPageState_GetColumnFullWidth(self%ptr, property%ptr, column)
     end function wx_property_grid_page_state_get_column_full_width

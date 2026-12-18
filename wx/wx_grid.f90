@@ -4,7 +4,7 @@ module wx_grid
     use kwx_types_controls, only: wxevent_from_ptr, wxevent_t, wxheaderctrl_from_ptr,  &
         wxheaderctrl_t, wxrect_from_ptr, wxrect_t, wxwindow_from_ptr, wxwindow_t
     use kwx_types_gdi, only: wxcolour_from_ptr, wxcolour_t, wxdc_from_ptr, wxdc_t, wxfont_from_ptr,  &
-        wxfont_t, wxpen_from_ptr, wxpen_t, wxregion_from_ptr, wxregion_t
+        wxfont_t, wxpen_from_ptr, wxpen_t
     use kwx_types_grid, only: wxgrid_from_ptr, wxgrid_t, wxgridblockcoordsarray_from_ptr,  &
         wxgridblockcoordsarray_t, wxgridcellattr_from_ptr, wxgridcellattr_t,  &
         wxgridcellcoords_from_ptr, wxgridcellcoords_t, wxgridcellcoordsarray_from_ptr,  &
@@ -1151,11 +1151,9 @@ contains
         call wxGrid_DisableDragRowSize(self%ptr)
     end subroutine wx_grid_disable_drag_row_size
 
-    subroutine wx_grid_draw_all_grid_lines(self, dc, reg)
+    subroutine wx_grid_draw_all_grid_lines(self)
         class(wxgrid_t), intent(in) :: self
-        class(wxdc_t), intent(in) :: dc
-        class(wxregion_t), intent(in) :: reg
-        call wxGrid_DrawAllGridLines(self%ptr, dc%ptr, reg%ptr)
+        call wxGrid_DrawAllGridLines(self%ptr)
     end subroutine wx_grid_draw_all_grid_lines
 
     subroutine wx_grid_draw_cell(self, dc, row, col)
@@ -1194,10 +1192,11 @@ contains
         call wxGrid_DrawColLabels(self%ptr, dc%ptr)
     end subroutine wx_grid_draw_col_labels
 
-    subroutine wx_grid_draw_grid_space(self, dc)
+    subroutine wx_grid_draw_grid_space(self, dc, gridwindow)
         class(wxgrid_t), intent(in) :: self
         class(wxdc_t), intent(in) :: dc
-        call wxGrid_DrawGridSpace(self%ptr, dc%ptr)
+        class(wxwindow_t), intent(in) :: gridwindow
+        call wxGrid_DrawGridSpace(self%ptr, dc%ptr, gridwindow%ptr)
     end subroutine wx_grid_draw_grid_space
 
     subroutine wx_grid_draw_row_label(self, dc, row)

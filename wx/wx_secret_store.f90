@@ -2,7 +2,7 @@
 module wx_secret_store
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxsecretstore_from_ptr, wxsecretstore_t, wxsecretvalue_from_ptr,  &
-        wxsecretvalue_t
+        wxsecretvalue_t, wxstring_from_ptr, wxstring_t
     use kwxffi_core, only: wxSecretStore_Delete, wxSecretStore_DeleteSecret,  &
         wxSecretStore_GetDefault, wxSecretStore_IsOk, wxSecretStore_IsOkWithError,  &
         wxSecretStore_Load, wxSecretStore_Save
@@ -43,12 +43,9 @@ contains
 
     function wx_secret_store_is_ok_with_error(self, error_message) result(result_value)
         class(wxsecretstore_t), intent(in) :: self
-        character(len=*), intent(in) :: error_message
-        type(c_ptr) :: error_message_ptr
+        class(wxstring_t), intent(inout) :: error_message
         logical :: result_value
-        error_message_ptr = to_wxstring(error_message)
-        result_value = (wxSecretStore_IsOkWithError(self%ptr, error_message_ptr) /= 0)
-        call wxString_Delete(error_message_ptr)
+        result_value = (wxSecretStore_IsOkWithError(self%ptr, error_message%ptr) /= 0)
     end function wx_secret_store_is_ok_with_error
 
     function wx_secret_store_save(self, service, username, password) result(result_value)
@@ -69,16 +66,13 @@ contains
     function wx_secret_store_load(self, service, username, password) result(result_value)
         class(wxsecretstore_t), intent(in) :: self
         character(len=*), intent(in) :: service
-        character(len=*), intent(in) :: username
-        class(wxsecretvalue_t), intent(in) :: password
+        class(wxstring_t), intent(inout) :: username
+        class(wxsecretvalue_t), intent(inout) :: password
         type(c_ptr) :: service_ptr
-        type(c_ptr) :: username_ptr
         logical :: result_value
         service_ptr = to_wxstring(service)
-        username_ptr = to_wxstring(username)
-        result_value = (wxSecretStore_Load(self%ptr, service_ptr, username_ptr, password%ptr) /= 0)
+        result_value = (wxSecretStore_Load(self%ptr, service_ptr, username%ptr, password%ptr) /= 0)
         call wxString_Delete(service_ptr)
-        call wxString_Delete(username_ptr)
     end function wx_secret_store_load
 
     function wx_secret_store_delete_secret(self, service) result(result_value)

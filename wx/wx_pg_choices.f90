@@ -59,7 +59,7 @@ contains
 
     function wx_pg_choices_get_label(self, index) result(result_text)
         class(wxpgchoices_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(c_ptr) :: result_text_ptr
         character(len=:), allocatable :: result_text
         result_text_ptr = wxPGChoices_GetLabel(self%ptr, index)
@@ -69,14 +69,14 @@ contains
 
     function wx_pg_choices_get_value(self, index) result(result_value)
         class(wxpgchoices_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         integer(c_int) :: result_value
         result_value = wxPGChoices_GetValue(self%ptr, index)
     end function wx_pg_choices_get_value
 
     function wx_pg_choices_item(self, index) result(result_object)
         class(wxpgchoices_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
+        integer(c_int32_t), intent(in) :: index
         type(wxpgchoiceentry_t) :: result_object
         result_object = wxpgchoiceentry_from_ptr(wxPGChoices_Item(self%ptr, index), .false.)
     end function wx_pg_choices_item
@@ -119,8 +119,8 @@ contains
 
     subroutine wx_pg_choices_remove_at(self, index, count)
         class(wxpgchoices_t), intent(in) :: self
-        integer(c_int), intent(in) :: index
-        integer(c_int), intent(in) :: count
+        integer(c_int32_t), intent(in) :: index
+        integer(c_int32_t), intent(in) :: count
         call wxPGChoices_RemoveAt(self%ptr, index, count)
     end subroutine wx_pg_choices_remove_at
 

@@ -3,8 +3,8 @@ module wx_web_credentials
     use, intrinsic :: iso_c_binding
     use kwx_types_controls, only: wxsecretvalue_from_ptr, wxsecretvalue_t,  &
         wxwebcredentials_from_ptr, wxwebcredentials_t
-    use kwxffi_core, only: wxWebCredentials_CreateDefault, wxWebCredentials_GetPassword,  &
-        wxWebCredentials_GetUser, wxWebCredentials_IsOk
+    use kwxffi_core, only: wxWebCredentials_CreateDefault, wxWebCredentials_Delete,  &
+        wxWebCredentials_GetPassword, wxWebCredentials_GetUser, wxWebCredentials_IsOk
     use kwxffi_string, only: wxString_Delete
     use wx_string, only: to_wxstring, from_wxstring
     implicit none
@@ -14,6 +14,7 @@ module wx_web_credentials
     public :: wx_web_credentials_is_ok
     public :: wx_web_credentials_get_user
     public :: wx_web_credentials_get_password
+    public :: wx_web_credentials_delete
 
 contains
 
@@ -48,5 +49,14 @@ contains
         type(wxsecretvalue_t) :: result_object
         result_object = wxsecretvalue_from_ptr(wxWebCredentials_GetPassword(self%ptr), .false.)
     end function wx_web_credentials_get_password
+
+    subroutine wx_web_credentials_delete(self)
+        class(wxwebcredentials_t), intent(inout) :: self
+        if (self%owned .and. c_associated(self%ptr)) then
+            call wxWebCredentials_Delete(self%ptr)
+        end if
+        self%ptr = c_null_ptr
+        self%owned = .false.
+    end subroutine wx_web_credentials_delete
 
 end module wx_web_credentials

@@ -94,7 +94,7 @@ jobs:
         env:
           KWXFFI_PREBUILT_BUNDLE: ${{ runner.temp }}/kwxffi-prebuilt/bundle
         run: |
-          $configureArgs = @('--preset', 'ninja-gfortran')
+          $configureArgs = @('--preset', 'ninja-gfortran-debug')
           if ('${{ inputs.use_prebuilt }}' -eq 'true') {
             if (-not (Test-Path "$env:KWXFFI_PREBUILT_BUNDLE/kwx-prebuilt-targets.cmake")) {
               throw "Prebuilt bundle was not extracted to $env:KWXFFI_PREBUILT_BUNDLE."
@@ -108,7 +108,7 @@ jobs:
 
       - name: Build library and bindings (Debug)
         working-directory: kwxFortran
-        run: cmake --build build --config Debug
+        run: cmake --build build-debug
 
       - name: Build tests/quick_port when present
         if: ${{ !inputs.use_prebuilt }}

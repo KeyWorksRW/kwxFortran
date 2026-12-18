@@ -1,0 +1,48 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 30,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "description": "gfortran + clang/clang++ against the kwxFortran SDK named by KWXFORTRAN_SDK",
+            "generator": "Ninja",
+            "toolchainFile": "$env{KWXFORTRAN_SDK}/cmake/gfortran-toolchain.cmake",
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "$env{KWXFORTRAN_SDK}"
+            }
+        },
+        {
+            "name": "ninja-release",
+            "displayName": "Release (gfortran + clang)",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ninja-debug",
+            "displayName": "Debug (gfortran + clang)",
+            "inherits": "base",
+            "binaryDir": "${sourceDir}/build-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "ninja-release",
+            "configurePreset": "ninja-release"
+        },
+        {
+            "name": "ninja-debug",
+            "configurePreset": "ninja-debug"
+        }
+    ]
+}
